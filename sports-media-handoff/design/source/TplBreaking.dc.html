@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breaking news template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{label}}: {{headline}}" style="width: 1080px; height: 1350px; box-sizing: border-box; background: #F4F4F1; color: #15171A; font-family: Archivo, Inter, sans-serif; position: relative; overflow: hidden; padding: 88px; display: flex; flex-direction: column; justify-content: space-between">
+  <div style="position: absolute; left: 0; top: 0; width: 64px; height: 100%; background: #15171A"></div>
+  <div style="position: absolute; left: 64px; top: 0; width: 64px; height: 260px; background: {{accent}}"></div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 72px; position: relative">
+    <span style="display: flex; align-items: center; gap: 16px; background: {{accent}}; color: #15171A; padding: 16px 24px; font-size: 36px; font-weight: 900; letter-spacing: 0.14em"><span style="width: 18px; height: 18px; background: #15171A"></span>{{label}}</span>
+    <span style="font-family: Inter, sans-serif; font-size: 28px; font-weight: 600; color: #3A3D42">{{date}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 40px; padding-left: 72px; position: relative">
+    <h1 style="margin: 0; font-size: 104px; font-weight: 900; line-height: 0.98; letter-spacing: -0.025em">{{headline}}</h1>
+    <p style="margin: 0; font-family: Inter, sans-serif; font-size: 38px; font-weight: 500; line-height: 1.35; color: #3A3D42; max-width: 800px">{{sub}}</p>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 72px; position: relative; border-top: 4px solid #15171A; padding-top: 32px">
+    <span style="font-family: Inter, sans-serif; font-size: 26px; font-weight: 600; color: #3A3D42">{{source}}</span>
+    <span style="display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 800">
+      <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4z" fill="#15171A"></path><path d="M14 4h6v7h-6z" fill="{{accent}}"></path></svg>SPORTS MEDIA</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"enum","options":["BREAKING","CONFIRMED","DEVELOPING","OFFICIAL"],"default":"CONFIRMED","section":"Template fields"},"headline":{"editor":"text","default":"Riverside Rovers complete loan move for first-choice goalkeeper","section":"Template fields"},"sub":{"editor":"text","default":"Club statement confirms a season-long loan with no option to buy.","section":"Template fields"},"date":{"editor":"text","default":"SUN 6 DEC 2026","section":"Template fields"},"source":{"editor":"text","default":"Source: Riverside Rovers club statement","section":"Template fields"},"accent":{"editor":"color","default":"#12A89D","options":["#12A89D","#F2A93B","#E4572E"]},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return {
+      label: p.label ?? 'CONFIRMED',
+      headline: p.headline ?? 'Riverside Rovers complete loan move for first-choice goalkeeper',
+      sub: p.sub ?? 'Club statement confirms a season-long loan with no option to buy.',
+      date: p.date ?? 'SUN 6 DEC 2026',
+      source: p.source ?? 'Source: Riverside Rovers club statement',
+      accent: p.accent ?? '#12A89D'
+    };
+  }
+}
+</script>
+</body>
+</html>

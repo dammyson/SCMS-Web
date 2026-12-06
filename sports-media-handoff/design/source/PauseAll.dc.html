@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pause all publishing · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; position: relative">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="queue" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" paused="{{paused}}" hint-size="100%,64px"></dc-import>
+    <div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+      <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="padding: 18px 20px; border-radius: 14px; background: #FDECEC; border: 1px solid #F3C6C6; color: #5B1515; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+          <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 16px; color: #8E1C1C">Publishing paused by Priya R. at 13:18 CST</strong><span>12 scheduled jobs are held. Nothing will post until someone resumes.</span></span>
+          <button onClick="{{resume}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15171A; color: #FFFFFF; font: 600 14px Inter, sans-serif">Resume publishing…</button>
+        </div>
+      </sc-if>
+      <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 12px">
+        <div style="height: 40px; width: 260px; border-radius: 10px; background: #E6E6E1"></div>
+        <div style="height: 120px; border-radius: 16px; background: #FFFFFF"></div>
+        <div style="height: 360px; border-radius: 16px; background: #FFFFFF"></div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; background: rgba(21,23,26,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 120px 16px 16px">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="pa-h" aria-describedby="pa-d" style="width: 100%; max-width: 520px; background: #FFFFFF; border-radius: 18px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.35)">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: #FDECEC; color: #B3261E; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <h2 id="pa-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 24px; font-weight: 800">Pause all publishing?</h2>
+          <p id="pa-d" style="margin: 0; color: #3A3D42; line-height: 1.5">Every account stops posting right away. Use this for errors, legal holds or a compromised account.</p>
+        </div>
+        <ul style="margin: 0; padding: 14px 16px; list-style: none; background: #F7F7F4; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <li style="display: flex; justify-content: space-between"><span>Scheduled jobs held</span><strong style="font-variant-numeric: tabular-nums">12</strong></li>
+          <li style="display: flex; justify-content: space-between"><span>Publishing right now (can’t be recalled)</span><strong style="font-variant-numeric: tabular-nums">1</strong></li>
+          <li style="display: flex; justify-content: space-between"><span>Accounts affected</span><strong>X · Instagram · Facebook</strong></li>
+        </ul>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Reason (logged in Activity)<select style="height: 44px; padding: 0 10px; border: 1px solid #CFCFC8; border-radius: 10px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>Incorrect information published</option><option>Legal or rights hold</option><option>Account security concern</option><option>Other</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Type PAUSE to confirm
+          <input value="{{typed}}" onChange="{{onType}}" autocomplete="off" style="height: 44px; padding: 0 12px; border: 1px solid #CFCFC8; border-radius: 10px; font: 600 15px Inter, sans-serif; letter-spacing: 0.08em"></label>
+        <div style="display: flex; justify-content: flex-end; gap: 8px">
+          <button onClick="{{close}}" style="height: 46px; padding: 0 16px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Keep publishing</button>
+          <button onClick="{{confirm}}" disabled="{{notReady}}" style="height: 46px; padding: 0 18px; border: 0; border-radius: 10px; background: {{btnBg}}; color: #FFFFFF; font: 700 14px Inter, sans-serif">Pause everything</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: true, paused: false, typed: '' }; }
+  renderVals() {
+    const ready = this.state.typed.trim().toUpperCase() === 'PAUSE';
+    return {
+      open: this.state.open, paused: this.state.paused, typed: this.state.typed,
+      onType: (e) => this.setState({ typed: e.target.value }),
+      notReady: !ready, btnBg: ready ? '#B3261E' : '#E6B9B6',
+      close: () => this.setState({ open: false }),
+      confirm: () => { if (ready) this.setState({ open: false, paused: true }); },
+      resume: () => this.setState({ paused: false, open: false, typed: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

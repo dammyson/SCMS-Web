@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two-step verification · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; box-sizing: border-box; gap: 28px">
+  <span style="display: flex; align-items: center; gap: 10px; font: 800 18px Archivo, sans-serif">
+    <span style="width: 34px; height: 34px; border-radius: 10px; background: #15171A; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 4h7v16H4z" fill="#12A89D"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg></span>Sports Media</span>
+
+  <form aria-labelledby="tf-h" style="width: 100%; max-width: 460px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; align-items: stretch">
+    <span style="width: 56px; height: 56px; border-radius: 16px; background: #E3F3F1; color: #0B7F78; display: flex; align-items: center; justify-content: center; align-self: flex-start" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"></path></svg></span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 id="tf-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 28px; font-weight: 800">Enter your 6-digit code</h1>
+      <p style="margin: 0; color: #5B5F66; line-height: 1.5">Open your authenticator app for <strong style="color: #1A1C1F">Sports Media · priya@…</strong>. Required for everyone who can approve or publish.</p>
+    </div>
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Verification code</legend>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{digits}}" as="d" hint-placeholder-count="6">
+          <input inputmode="numeric" maxlength="1" aria-label="Digit {{d.n}}" value="{{d.v}}" style="height: 60px; min-width: 0; text-align: center; border: {{d.border}}; border-radius: 12px; font: 800 26px Archivo, sans-serif; font-variant-numeric: tabular-nums; color: #1A1C1F; background: #FFFFFF">
+        </sc-for>
+      </div>
+    </fieldset>
+    <label style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #0B7F78">Trust this browser for 30 days</label>
+    <a href="Main.dc.html" style="height: 50px; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 700 15px Inter, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Verify &amp; open newsroom</a>
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px">
+      <a href="#" style="font-weight: 600">Use a recovery code</a>
+      <a href="Login.dc.html" style="font-weight: 600; color: #3A3D42">Back to sign in</a>
+    </div>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = ['4', '8', '2', '0', '', ''];
+    return { digits: v.map((x, i) => ({ n: i + 1, v: x, border: i === 4 ? '2px solid #0B7F78' : '1px solid #CFCFC8' })) };
+  }
+}
+</script>
+</body>
+</html>

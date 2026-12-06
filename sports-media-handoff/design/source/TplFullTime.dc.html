@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full-time result template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Full time: {{home}} {{homeScore}}, {{away}} {{awayScore}}, {{competition}}" style="width: 1080px; height: 1350px; box-sizing: border-box; background: #15171A; color: #FFFFFF; font-family: Archivo, Inter, sans-serif; position: relative; overflow: hidden; padding: 96px 88px 88px; display: flex; flex-direction: column; justify-content: space-between">
+  <div style="position: absolute; top: 0; right: 0; width: 300px; height: 620px; background: {{accent}}"></div>
+  <div style="position: absolute; top: 640px; right: 0; width: 180px; height: 180px; background: #FFFFFF"></div>
+
+  <div style="display: flex; flex-direction: column; gap: 28px; position: relative">
+    <span style="align-self: flex-start; background: #FFFFFF; color: #15171A; padding: 14px 22px; font-size: 34px; font-weight: 900; letter-spacing: 0.14em">FULL TIME</span>
+    <span style="font-family: Inter, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.08em; color: #C9CBCF">{{competition}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 36px; position: relative; max-width: 820px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 32px">
+      <span style="font-size: 96px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase">{{home}}</span>
+      <span style="font-size: 220px; font-weight: 900; line-height: 0.85; font-variant-numeric: tabular-nums; color: {{accent}}">{{homeScore}}</span>
+    </div>
+    <div style="height: 4px; background: #3A3D42"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 32px">
+      <span style="font-size: 96px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: #C9CBCF">{{away}}</span>
+      <span style="font-size: 220px; font-weight: 900; line-height: 0.85; font-variant-numeric: tabular-nums; color: #C9CBCF">{{awayScore}}</span>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; position: relative; font-family: Inter, sans-serif">
+    <span style="font-size: 28px; font-weight: 600; color: #A9ADB3; letter-spacing: 0.06em">{{date}}</span>
+    <span style="display: flex; align-items: center; gap: 14px; font-family: Archivo, sans-serif; font-size: 32px; font-weight: 800">
+      <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4z" fill="{{accent}}"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg>SPORTS MEDIA</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"home":{"editor":"text","default":"North City","section":"Template fields"},"away":{"editor":"text","default":"East United","section":"Template fields"},"homeScore":{"editor":"text","default":"2","section":"Template fields"},"awayScore":{"editor":"text","default":"1","section":"Template fields"},"competition":{"editor":"text","default":"CONTINENTAL LEAGUE · MATCHWEEK 15","section":"Template fields"},"date":{"editor":"text","default":"SAT 5 DEC 2026","section":"Template fields"},"accent":{"editor":"color","default":"#12A89D","options":["#12A89D","#F2A93B","#E4572E","#FFFFFF"]},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return {
+      home: p.home ?? 'North City', away: p.away ?? 'East United',
+      homeScore: p.homeScore ?? '2', awayScore: p.awayScore ?? '1',
+      competition: p.competition ?? 'CONTINENTAL LEAGUE · MATCHWEEK 15',
+      date: p.date ?? 'SAT 5 DEC 2026', accent: p.accent ?? '#12A89D'
+    };
+  }
+}
+</script>
+</body>
+</html>

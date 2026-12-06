@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="none" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 960px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Notifications</h1>
+          <p style="margin: 0; color: #5B5F66">{{unreadText}}</p>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button onClick="{{markAll}}" style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Mark all as read</button>
+          <a href="Settings.dc.html" style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1A1C1F; text-decoration: none; display: flex; align-items: center">Preferences</a>
+        </div>
+      </div>
+
+      <div role="tablist" aria-label="Filter notifications" style="display: flex; gap: 6px; flex-wrap: wrap">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+          <button role="tab" aria-selected="{{f.sel}}" onClick="{{f.pick}}" style="height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font: 600 13px Inter, sans-serif; display: inline-flex; align-items: center; gap: 6px">{{f.label}}<span style="font-variant-numeric: tabular-nums; opacity: 0.75">{{f.n}}</span></button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <div style="background: #FFFFFF; border: 1px dashed #CFCFC8; border-radius: 16px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center">
+          <span style="font-weight: 700">Nothing here</span><span style="color: #5B5F66">No notifications match this filter.</span>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+        <section style="display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5F66">{{g.name}}</h2>
+          <ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; overflow: hidden">
+            <sc-for list="{{g.items}}" as="n" hint-placeholder-count="3">
+              <li style="display: flex; gap: 14px; padding: 16px 18px; border-top: 1px solid #EFEFEA; background: {{n.rowBg}}; align-items: flex-start">
+                <span style="width: 38px; height: 38px; border-radius: 11px; flex: none; display: flex; align-items: center; justify-content: center; background: {{n.ibg}}; color: {{n.ifg}}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg></span>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                  <span style="line-height: 1.45"><strong style="font-weight: 700">{{n.title}}</strong> <span style="color: #3A3D42">{{n.body}}</span></span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+                    <span style="font-size: 12px; color: #5B5F66; font-variant-numeric: tabular-nums">{{n.time}}</span>
+                    <sc-if value="{{n.hasAction}}" hint-placeholder-val="{{ true }}">
+                      <a href="{{n.href}}" style="height: 32px; padding: 0 12px; border-radius: 8px; background: {{n.abg}}; color: {{n.afg}}; border: 1px solid {{n.aborder}}; font: 600 12px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">{{n.action}}</a>
+                    </sc-if>
+                  </span>
+                </div>
+                <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}">
+                  <span style="width: 10px; height: 10px; border-radius: 999px; background: #0B7F78; margin-top: 6px; flex: none"></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Unread</span>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </sc-for>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'all', allRead: false }; }
+  renderVals() {
+    const I = {
+      fail: 'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
+      approve: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+      mention: 'M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      system: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
+      ok: 'M20 6L9 17l-5-5'
+    };
+    const K = {
+      failures: { ibg: '#FDECEC', ifg: '#B3261E', abg: '#B3261E', afg: '#FFFFFF', aborder: '#B3261E' },
+      approvals: { ibg: '#E3F3F1', ifg: '#0B7F78', abg: '#0B7F78', afg: '#FFFFFF', aborder: '#0B7F78' },
+      mentions: { ibg: '#E8EEF9', ifg: '#2D5DB8', abg: '#FFFFFF', afg: '#1A1C1F', aborder: '#DCDCD6' },
+      system: { ibg: '#FFF1D6', ifg: '#8A5300', abg: '#FFFFFF', afg: '#1A1C1F', aborder: '#DCDCD6' }
+    };
+    const all = [
+      { g: 'Today', kind: 'failures', icon: I.fail, title: 'Instagram delivery failed', body: 'for “Weekend roundup”. X and Facebook published.', time: '10:06', action: 'Open queue', href: 'PublishQueue.dc.html', unread: true },
+      { g: 'Today', kind: 'approvals', icon: I.approve, title: 'Dana K. submitted for review:', body: '“North City edge East United 2–1”.', time: '10:29', action: 'Review', href: 'Approvals.dc.html', unread: true },
+      { g: 'Today', kind: 'mentions', icon: I.mention, title: 'Sam O. mentioned you', body: 'on Riverside Rovers loan: “Priya, club statement is live — ok to verify?”', time: '09:47', action: 'Reply', href: 'Story.dc.html', unread: true },
+      { g: 'Today', kind: 'system', icon: I.fail, title: 'Source unreachable:', body: 'Club Press RSS — Harbor (HTTP 503 since 09:20).', time: '09:22', action: 'View source', href: 'Sources.dc.html', unread: false },
+      { g: 'Today', kind: 'system', icon: I.system, title: 'Instagram token expires in 3 days.', body: 'Reconnect to keep scheduled posts going.', time: '08:00', action: 'Reconnect', href: 'SocialAccounts.dc.html', unread: false },
+      { g: 'Yesterday', kind: 'approvals', icon: I.ok, title: 'You approved', body: '“Matchweek 15 table” · published to Instagram.', time: 'Sat 18:12', action: '', href: '#', unread: false },
+      { g: 'Yesterday', kind: 'failures', icon: I.fail, title: 'X result unknown', body: 'for “Matchweek 15 table”. Reconcile before retrying.', time: 'Sat 08:31', action: 'Reconcile', href: 'PublishQueue.dc.html', unread: false }
+    ];
+    const f = this.state.filter;
+    const list = all.filter(n => f === 'all' || n.kind === f).map(n => Object.assign({}, n, K[n.kind], {
+      hasAction: !!n.action, unread: n.unread && !this.state.allRead, rowBg: n.unread && !this.state.allRead ? '#F6FBFA' : '#FFFFFF'
+    }));
+    const names = ['Today', 'Yesterday'];
+    const unread = this.state.allRead ? 0 : all.filter(n => n.unread).length;
+    const fl = (id, label) => ({ label, n: id === 'all' ? all.length : all.filter(n => n.kind === id).length, sel: f === id ? 'true' : 'false', bg: f === id ? '#15171A' : '#FFFFFF', fg: f === id ? '#FFFFFF' : '#1A1C1F', border: f === id ? '#15171A' : '#DCDCD6', pick: () => this.setState({ filter: id }) });
+    return {
+      unreadText: unread ? unread + ' unread · newest first' : 'All caught up',
+      markAll: () => this.setState({ allRead: true }),
+      filters: [fl('all', 'All'), fl('approvals', 'Approvals'), fl('mentions', 'Mentions'), fl('failures', 'Failures'), fl('system', 'System')],
+      groups: names.map(name => ({ name, items: list.filter(n => n.g === name) })).filter(g => g.items.length),
+      empty: list.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T16:33:32Z"
+ },
+ "title": "Sports Media Newsroom",
+ "launch": {
+  "view": "canvas",
+  "page": "desktop"
+ },
+ "pages": [
+  {
+   "id": "desktop",
+   "name": "Desktop flow"
+  },
+  {
+   "id": "account",
+   "name": "Account & settings"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile"
+  },
+  {
+   "id": "templates",
+   "name": "Graphic templates"
+  },
+  {
+   "id": "system",
+   "name": "Brand & components"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Overview",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LiveNews.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Live News",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Story.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Story detail",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Studio.dc.html": {
+   "x": 0,
+   "y": 1400,
+   "w": 1440,
+   "h": 1100,
+   "title": "Content Studio",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Approvals.dc.html": {
+   "x": 1520,
+   "y": 1400,
+   "w": 1440,
+   "h": 1100,
+   "title": "Approvals",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Calendar.dc.html": {
+   "x": 3040,
+   "y": 1400,
+   "w": 1440,
+   "h": 1100,
+   "title": "Calendar",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PublishQueue.dc.html": {
+   "x": 0,
+   "y": 2800,
+   "w": 1440,
+   "h": 1000,
+   "title": "Publish Queue",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SocialAccounts.dc.html": {
+   "x": 1520,
+   "y": 2800,
+   "w": 1440,
+   "h": 1000,
+   "title": "Social Accounts",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sources.dc.html": {
+   "x": 3040,
+   "y": 2800,
+   "w": 1440,
+   "h": 1000,
+   "title": "Sources",
+   "page": "desktop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobileApprovals.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile · Approvals inbox",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileReview.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile · Review & approve",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "MobileStatus.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile · Publishing status",
+   "page": "mobile",
+   "is_interactive": true
+  },
+  "TplFullTime.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1350,
+   "title": "Template · Full-time result 4:5",
+   "page": "templates"
+  },
+  "TplBreaking.dc.html": {
+   "x": 1160,
+   "y": 0,
+   "w": 1080,
+   "h": 1350,
+   "title": "Template · Breaking news 4:5",
+   "page": "templates"
+  },
+  "TplTransfer.dc.html": {
+   "x": 2320,
+   "y": 0,
+   "w": 1080,
+   "h": 1080,
+   "title": "Template · Transfer update 1:1",
+   "page": "templates"
+  },
+  "TplPreview.dc.html": {
+   "x": 3480,
+   "y": 0,
+   "w": 1200,
+   "h": 675,
+   "title": "Template · Match preview 16:9",
+   "page": "templates"
+  },
+  "Brand.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1600,
+   "title": "Brand & design tokens",
+   "page": "system"
+  },
+  "Sidebar.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 240,
+   "h": 1000,
+   "title": "Component · Sidebar",
+   "page": "system"
+  },
+  "TopBar.dc.html": {
+   "x": 1840,
+   "y": 0,
+   "w": 1200,
+   "h": 64,
+   "title": "Component · Top bar",
+   "page": "system"
+  },
+  "Login.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Login",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Register.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Register · accept invite",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TwoFactor.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Two-step verification",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1440,
+   "h": 1100,
+   "title": "Settings",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 1520,
+   "y": 1300,
+   "w": 1440,
+   "h": 1100,
+   "title": "Notifications",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CommandPalette.dc.html": {
+   "x": 3040,
+   "y": 1300,
+   "w": 1440,
+   "h": 900,
+   "title": "Command palette ⌘K",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PauseAll.dc.html": {
+   "x": 4560,
+   "y": 1300,
+   "w": 1440,
+   "h": 900,
+   "title": "Emergency pause",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "LiveNews.dc.html",
+  "Story.dc.html",
+  "Studio.dc.html",
+  "Approvals.dc.html",
+  "Calendar.dc.html",
+  "PublishQueue.dc.html",
+  "SocialAccounts.dc.html",
+  "Sources.dc.html",
+  "MobileApprovals.dc.html",
+  "MobileReview.dc.html",
+  "MobileStatus.dc.html",
+  "TplFullTime.dc.html",
+  "TplBreaking.dc.html",
+  "TplTransfer.dc.html",
+  "TplPreview.dc.html",
+  "Brand.dc.html",
+  "Sidebar.dc.html",
+  "TopBar.dc.html",
+  "Login.dc.html",
+  "Register.dc.html",
+  "TwoFactor.dc.html",
+  "Settings.dc.html",
+  "Notifications.dc.html",
+  "CommandPalette.dc.html",
+  "PauseAll.dc.html"
+ ],
+ "notes": {
+  "row1": {
+   "x": 0,
+   "y": -300,
+   "text": "1 · Monitor — Overview → Live News → Story",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "desktop"
+  },
+  "row2": {
+   "x": 0,
+   "y": 1110,
+   "text": "2 · Create & review — Studio → Approvals → Calendar",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "desktop"
+  },
+  "row3": {
+   "x": 0,
+   "y": 2540,
+   "text": "3 · Publish & operate — Queue, accounts, sources",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "desktop"
+  },
+  "mob": {
+   "x": 0,
+   "y": -300,
+   "text": "Mobile 390 — review, approve, monitor",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "mobile"
+  },
+  "tpl": {
+   "x": 0,
+   "y": -300,
+   "text": "Graphic templates — structured fields, no AI layouts",
+   "kind": "title1",
+   "maxW": 4680,
+   "page": "templates"
+  },
+  "acc1": {
+   "x": 0,
+   "y": -300,
+   "text": "Sign in — login, invite registration, 2-step",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "account"
+  },
+  "acc2": {
+   "x": 0,
+   "y": 1020,
+   "text": "Settings, notifications & power tools",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "account"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sources · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="sources" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 18px; width: 100%; box-sizing: border-box; align-items: flex-start">
+      <div style="flex: 3 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Sources</h1>
+            <p style="margin: 0; color: #5B5F66">14 authorized sources · 12 enabled · 1 unreachable</p>
+          </div>
+          <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 600 14px Inter, sans-serif">+ Add source</button>
+        </div>
+
+        <div role="alert" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #FFF1D6; border: 1px solid #E8C98F; color: #5A3700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"></path></svg>
+          <span style="line-height: 1.5"><strong>Club Press RSS — Harbor is unreachable.</strong> Last successful sync 09:18 CST. Cause: HTTP 503 from the feed host. No new items from this source doesn’t mean there’s no news — check the club directly for Harbor Athletic stories.</span>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; overflow-x: auto">
+          <table style="width: 100%; min-width: 860px; border-collapse: collapse">
+            <caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sources</caption>
+            <thead>
+              <tr style="text-align: left; color: #5B5F66; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">
+                <th scope="col" style="padding: 12px 8px 12px 16px; font-weight: 600">Name</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Type</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Tier</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Rights</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Enabled</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Last sync</th>
+                <th scope="col" style="padding: 12px 16px 12px 8px; font-weight: 600">Next run</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+                <tr style="border-top: 1px solid #EFEFEA; background: {{r.bg}}">
+                  <td style="padding: 12px 8px 12px 16px"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #5B5F66">Football · {{r.lang}}</span></span></td>
+                  <td style="padding: 12px 8px">{{r.type}}</td>
+                  <td style="padding: 12px 8px">{{r.tier}}</td>
+                  <td style="padding: 12px 8px; font-size: 13px">{{r.rights}}</td>
+                  <td style="padding: 12px 8px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{r.enFg}}"><span style="width: 30px; height: 18px; border-radius: 999px; background: {{r.track}}; position: relative; display: inline-block"><span style="position: absolute; top: 2px; left: {{r.knob}}; width: 14px; height: 14px; border-radius: 999px; background: #FFFFFF"></span></span>{{r.en}}</span></td>
+                  <td style="padding: 12px 8px; font-size: 13px; font-variant-numeric: tabular-nums; color: {{r.syncFg}}">{{r.sync}}</td>
+                  <td style="padding: 12px 16px 12px 8px; font-size: 13px; font-variant-numeric: tabular-nums">{{r.next}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside role="dialog" aria-labelledby="dr-h" style="flex: 1 1 340px; max-width: 420px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(21,23,26,0.08)">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h2 id="dr-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 18px; font-weight: 800">Edit source</h2>
+          <button aria-label="Close" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 18px; color: #3A3D42">×</button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Name<input value="Club Press RSS — Harbor" style="height: 40px; padding: 0 10px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Feed URL<input value="https://harbor-athletic.example/press/rss" style="height: 40px; padding: 0 10px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif"></label>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Type<select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>RSS</option><option>API</option><option>Manual</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Poll interval<select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>Every 5 min</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Language<select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>English</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tier<select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>Tier 1 · official</option></select></label>
+        </div>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+          <legend style="font-size: 13px; font-weight: 600; padding-bottom: 6px">Allowed fields</legend>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="accent-color: #0B7F78; width: 18px; height: 18px">Headline, link, timestamps</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked style="accent-color: #0B7F78; width: 18px; height: 18px">Summary (facts only)</label>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="accent-color: #0B7F78; width: 18px; height: 18px">Full text and images</label>
+        </fieldset>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Credential reference<input value="vault:sources/harbor-rss" style="height: 40px; padding: 0 10px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #F7F7F4"><span style="font-weight: 400; color: #5B5F66; font-size: 12px">A pointer to the secret store. The secret itself is never shown.</span></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Rights &amp; retention notes<textarea rows="3" style="padding: 8px 10px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; resize: vertical">Link and headline reuse allowed. Delete item text after 24 h per club terms.</textarea></label>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button style="height: 42px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Test connection</button>
+          <button style="height: 42px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Sync now</button>
+          <button style="height: 42px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Pause</button>
+          <button style="height: 42px; padding: 0 16px; border: 0; border-radius: 8px; background: #0B7F78; color: #FFFFFF; font: 600 13px Inter, sans-serif; margin-left: auto">Save</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const on = { en: 'On', enFg: '#1E6B34', track: '#0B7F78', knob: '14px', bg: '#FFFFFF', syncFg: '#1A1C1F' };
+    const off = { en: 'Off', enFg: '#5B5F66', track: '#BDBDB6', knob: '2px', bg: '#FFFFFF', syncFg: '#5B5F66' };
+    const r = (name, type, tier, rights, sync, next, s, extra) => Object.assign({ name, type, tier, rights, sync, next, lang: 'English' }, s, extra || {});
+    return {
+      rows: [
+        r('StatsRelay API', 'API', 'Tier 1', 'Facts & data', '10:30 · ok', '10:35', on),
+        r('League Media API', 'API', 'Tier 1', 'Facts & data', '10:30 · ok', '10:35', on),
+        r('Club Press RSS — Harbor', 'RSS', 'Tier 1', 'Link + headline', 'Failed 10:30 · 503', 'Retry 10:40 · disabled after 5', on, { syncFg: '#B3261E', bg: '#FFF7F6' }),
+        r('Club Press RSS — North City', 'RSS', 'Tier 1', 'Link + headline', '10:28 · ok', '10:33', on),
+        r('Agency Wire', 'API', 'Tier 2', 'Metadata only', '10:29 · ok', '10:34', on),
+        r('Regional Sports Desk', 'Manual', 'Tier 3', 'Reference only', '—', 'Manual entry', off)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

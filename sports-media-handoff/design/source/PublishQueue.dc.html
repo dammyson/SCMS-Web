@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Publish Queue · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="queue" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1360px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Publish Queue</h1>
+          <p style="margin: 0; color: #5B5F66">One row per account delivery · each target has its own status</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Pause an account…</button>
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Cancel unsent jobs…</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="5">
+          <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+            <span style="font-weight: 600; color: {{t.fg}}">{{t.label}}</span>
+            <span style="font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">{{t.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <section aria-labelledby="pp-h" style="background: #FFF7F6; border: 1px solid #F3C6C6; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h2 id="pp-h" style="margin: 0; font-size: 16px; font-weight: 700; color: #8E1C1C">Partial publish · “Weekend roundup — five things we learned”</h2>
+            <span style="font-size: 13px; color: #5B1515">2 of 3 targets published. Instagram failed: access token rejected (code 190).</span>
+          </div>
+          <div style="display: flex; gap: 8px">
+            <a href="SocialAccounts.dc.html" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DCDCD6; background: #FFFFFF; color: #1A1C1F; font: 600 13px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Reconnect Instagram</a>
+            <button disabled style="height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #D9D9D3; color: #5B5F66; font: 600 13px Inter, sans-serif">Retry failed target · after reconnect</button>
+          </div>
+        </div>
+      </section>
+
+      <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; overflow-x: auto">
+        <table style="width: 100%; min-width: 1000px; border-collapse: collapse">
+          <caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Delivery jobs</caption>
+          <thead>
+            <tr style="text-align: left; color: #5B5F66; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">
+              <th scope="col" style="padding: 12px 8px 12px 16px; font-weight: 600">Post · target</th>
+              <th scope="col" style="padding: 12px 8px; font-weight: 600">Planned</th>
+              <th scope="col" style="padding: 12px 8px; font-weight: 600">Attempts</th>
+              <th scope="col" style="padding: 12px 8px; font-weight: 600">Status</th>
+              <th scope="col" style="padding: 12px 8px; font-weight: 600">External post / last error</th>
+              <th scope="col" style="padding: 12px 16px 12px 8px; font-weight: 600; text-align: right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{jobs}}" as="j" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #EFEFEA">
+                <td style="padding: 12px 8px 12px 16px"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-weight: 600">{{j.post}}</span><span style="font-size: 12px; color: #5B5F66">{{j.target}}</span></span></td>
+                <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">{{j.time}}</td>
+                <td style="padding: 12px 8px; font-variant-numeric: tabular-nums">{{j.attempts}}</td>
+                <td style="padding: 12px 8px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: {{j.bg}}; color: {{j.fg}}"><span style="width: 7px; height: 7px; border-radius: {{j.shape}}; background: {{j.fg}}"></span>{{j.status}}</span></td>
+                <td style="padding: 12px 8px; font-size: 13px; color: {{j.detailFg}}; max-width: 340px">{{j.detail}}</td>
+                <td style="padding: 8px 16px 8px 8px; text-align: right"><sc-if value="{{j.hasAction}}" hint-placeholder-val="{{ true }}"><button style="height: 36px; padding: 0 12px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif; white-space: nowrap">{{j.action}}</button></sc-if></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+
+      <section aria-labelledby="dup-h" style="background: #FFFFFF; border: 1px solid #E8C98F; border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 4px; max-width: 760px">
+          <h2 id="dup-h" style="margin: 0; font-size: 16px; font-weight: 700; color: #6B4100">Duplicate-uncertain · X delivery for “Matchweek 15 table”</h2>
+          <span style="font-size: 13px; color: #3A3D42; line-height: 1.5">The request timed out after X may have accepted it. Automatic retries are stopped so it can’t post twice. Check the account, then record what happened.</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <a href="#" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #DCDCD6; display: flex; align-items: center; font: 600 13px Inter, sans-serif; color: #1A1C1F; text-decoration: none">Open @sportsmedia</a>
+          <button style="height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #15171A; color: #FFFFFF; font: 600 13px Inter, sans-serif">It was posted — link it</button>
+          <button style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Not posted — retry</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = {
+      published: { status: 'Published', bg: '#E7F4EA', fg: '#1E6B34', shape: '999px', detailFg: '#3A3D42' },
+      failed: { status: 'Failed', bg: '#FDECEC', fg: '#B3261E', shape: '0', detailFg: '#B3261E' },
+      unknown: { status: 'Unknown', bg: '#FFF1D6', fg: '#8A5300', shape: '2px', detailFg: '#6B4100' },
+      retry: { status: 'Retry wait', bg: '#FFF1D6', fg: '#8A5300', shape: '2px', detailFg: '#6B4100' },
+      scheduled: { status: 'Scheduled', bg: '#E8EEF9', fg: '#2D5DB8', shape: '999px', detailFg: '#5B5F66' },
+      publishing: { status: 'Publishing', bg: '#E3F3F1', fg: '#0A5F5A', shape: '999px', detailFg: '#5B5F66' },
+      cancelled: { status: 'Cancelled', bg: '#F0F0EC', fg: '#5B5F66', shape: '999px', detailFg: '#5B5F66' }
+    };
+    const j = (post, target, time, attempts, s, detail, action) => Object.assign({ post, target, time, attempts, detail, action: action || '', hasAction: !!action }, s);
+    return {
+      tiles: [
+        { label: 'Scheduled', n: '12', fg: '#2D5DB8' }, { label: 'Publishing', n: '1', fg: '#0A5F5A' }, { label: 'Published today', n: '23', fg: '#1E6B34' }, { label: 'Failed', n: '2', fg: '#B3261E' }, { label: 'Unknown', n: '1', fg: '#8A5300' }
+      ],
+      jobs: [
+        j('North City 2–1 East United', 'X · @sportsmedia', '10:45', '1', S.publishing, 'Uploading media…'),
+        j('Weekend roundup', 'X · @sportsmedia', '10:05', '1', S.published, 'Post 1867…0421 · View', 'Flag correction'),
+        j('Weekend roundup', 'Facebook · Sports Media', '10:05', '1', S.published, 'Post 10229…553 · View', 'Flag correction'),
+        j('Weekend roundup', 'Instagram · sportsmedia', '10:05', '3', S.failed, 'Token rejected (190). Reconnect, then retry.', 'Retry'),
+        j('Matchweek 15 table', 'X · @sportsmedia', '08:30', '1', S.unknown, 'Timed out after send · reconciling', 'Reconcile'),
+        j('Matchweek 15 table', 'Instagram · sportsmedia', '08:30', '1', S.published, 'Post 1798…2210 · View'),
+        j('Preview: Westbrook v Lakeside', 'X · @sportsmedia', '11:15', '0', S.scheduled, 'Waiting · kickoff time disputed', 'Cancel'),
+        j('Old fixture graphic', 'Facebook · Sports Media', '07:00', '0', S.cancelled, 'Cancelled by Priya R. · superseded revision')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; background: #F4F4F1">
+
+  <section aria-hidden="true" style="flex: 1 1 520px; background: #15171A; color: #FFFFFF; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; position: relative; overflow: hidden">
+    <div style="position: absolute; right: 0; top: 0; width: 180px; height: 420px; background: #12A89D"></div>
+    <div style="position: absolute; right: 0; top: 440px; width: 110px; height: 110px; background: #FFFFFF"></div>
+    <span style="display: flex; align-items: center; gap: 12px; font: 800 20px Archivo, sans-serif; position: relative">
+      <span style="width: 40px; height: 40px; border-radius: 11px; background: #12A89D; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 4h7v16H4z" fill="#15171A"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg></span>Sports Media</span>
+    <div style="display: flex; flex-direction: column; gap: 20px; position: relative; max-width: 520px">
+      <span style="font-family: Archivo, sans-serif; font-size: 64px; font-weight: 900; line-height: 0.95; letter-spacing: -0.025em">Verified first.<br>Posted fast.</span>
+      <span style="font-size: 17px; line-height: 1.55; color: #C9CBCF">The newsroom for checking sports facts, building original posts and publishing to every channel from one place.</span>
+    </div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 420px">
+      <div style="background: #212428; border: 1px solid #2F3338; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center">
+        <span style="padding: 3px 9px; border-radius: 999px; background: #1F3B2A; color: #9EE0B0; font-size: 12px; font-weight: 600">Verified</span>
+        <span style="font-weight: 600">North City 2–1 East United</span>
+      </div>
+      <div style="background: #212428; border: 1px solid #2F3338; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; margin-left: 32px">
+        <span style="padding: 3px 9px; border-radius: 999px; background: #43331A; color: #F6CD86; font-size: 12px; font-weight: 600">Developing</span>
+        <span style="font-weight: 600">Harbor Athletic manager news</span>
+      </div>
+    </div>
+  </section>
+
+  <main style="flex: 1 1 460px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+    <form style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="li-h">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 id="li-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Sign in</h1>
+        <p style="margin: 0; color: #5B5F66">Newsroom staff only. Accounts are created by invitation.</p>
+      </div>
+
+      <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FDECEC; border: 1px solid #F3C6C6; color: #8E1C1C; font-size: 13px; line-height: 1.45"><strong>Email or password is wrong.</strong> 3 tries left before a 15-minute lock.</div>
+      </sc-if>
+      <sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="padding: 12px 14px; border-radius: 10px; background: #FFF1D6; border: 1px solid #E8C98F; color: #5A3700; font-size: 13px; line-height: 1.45"><strong>Account locked for 15 minutes</strong> after too many attempts. Reset your password or ask an Owner to unlock it.</div>
+      </sc-if>
+
+      <button type="button" style="height: 48px; border: 1px solid #CFCFC8; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1A1C1F; display: flex; align-items: center; justify-content: center; gap: 10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Continue with company SSO</button>
+
+      <div style="display: flex; align-items: center; gap: 12px; color: #5B5F66; font-size: 12px"><span style="flex: 1; height: 1px; background: #DCDCD6"></span>or with email<span style="flex: 1; height: 1px; background: #DCDCD6"></span></div>
+
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Work email
+        <input type="email" autocomplete="username" value="priya@sportsmedia.example" aria-invalid="{{isError}}" style="height: 46px; padding: 0 12px; border: {{fieldBorder}}; border-radius: 10px; font: 400 15px Inter, sans-serif; background: #FFFFFF"></label>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><label for="pw">Password</label><a href="#" style="font-weight: 600">Forgot password?</a></span>
+        <span style="display: flex; align-items: center; height: 46px; border: {{fieldBorder}}; border-radius: 10px; background: #FFFFFF; padding: 0 4px 0 12px">
+          <input id="pw" type="{{pwType}}" autocomplete="current-password" value="correct-horse-7" style="flex: 1; min-width: 0; border: 0; outline: none; font: 400 15px Inter, sans-serif; background: transparent">
+          <button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: #5B5F66; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg></button>
+        </span>
+      </div>
+      <label style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #0B7F78">Keep me signed in on this device for 14 days</label>
+
+      <a href="TwoFactor.dc.html" style="height: 50px; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 700 15px Inter, sans-serif; display: flex; align-items: center; justify-content: center; text-decoration: none">Sign in</a>
+
+      <p style="margin: 0; font-size: 13px; color: #5B5F66; text-align: center">Got an invitation? <a href="Register.dc.html" style="font-weight: 600">Set up your account</a></p>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["default","error","locked"],"default":"default"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { show: false }; }
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    return {
+      isError: st === 'error', isLocked: st === 'locked',
+      fieldBorder: st === 'error' ? '2px solid #B3261E' : '1px solid #CFCFC8',
+      pwType: this.state.show ? 'text' : 'password',
+      pwLabel: this.state.show ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ show: !this.state.show })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transfer update template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Transfer update, {{statusText}}: {{player}}, {{fromClub}} to {{toClub}}" style="width: 1080px; height: 1080px; box-sizing: border-box; background: #15171A; color: #FFFFFF; font-family: Archivo, Inter, sans-serif; position: relative; overflow: hidden; padding: 80px; display: flex; flex-direction: column; justify-content: space-between">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <span style="font-size: 30px; font-weight: 800; letter-spacing: 0.16em; color: #C9CBCF">TRANSFER UPDATE</span>
+    <span style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: {{statusBg}}; color: #15171A; font-size: 28px; font-weight: 900; letter-spacing: 0.1em"><span style="width: 14px; height: 14px; border-radius: {{statusShape}}; background: #15171A"></span>{{statusText}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 28px">
+    <h1 style="margin: 0; font-size: 120px; font-weight: 900; line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase">{{player}}</h1>
+    <div style="display: flex; align-items: center; gap: 28px; font-size: 48px; font-weight: 800">
+      <span style="color: #C9CBCF">{{fromClub}}</span>
+      <svg width="72" height="40" viewBox="0 0 72 40" aria-hidden="true"><path d="M0 20h60M44 4l16 16-16 16" fill="none" stroke="#12A89D" stroke-width="7"></path></svg>
+      <span>{{toClub}}</span>
+    </div>
+    <p style="margin: 0; font-family: Inter, sans-serif; font-size: 32px; font-weight: 500; line-height: 1.4; color: #C9CBCF; max-width: 860px">{{detail}}</p>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; border-top: 4px solid #3A3D42; padding-top: 28px">
+    <span style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 600; color: #A9ADB3">{{source}}</span>
+    <span style="display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 800">
+      <svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4z" fill="#12A89D"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg>SPORTS MEDIA</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["confirmed","rumour"],"default":"confirmed","section":"Template fields"},"player":{"editor":"text","default":"A. Mensah","section":"Template fields"},"fromClub":{"editor":"text","default":"Harbor Athletic","section":"Template fields"},"toClub":{"editor":"text","default":"Riverside Rovers","section":"Template fields"},"detail":{"editor":"text","default":"Season-long loan confirmed by both clubs.","section":"Template fields"},"source":{"editor":"text","default":"Source: club statements","section":"Template fields"},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const rumour = (p.status ?? 'confirmed') === 'rumour';
+    return {
+      player: p.player ?? 'A. Mensah', fromClub: p.fromClub ?? 'Harbor Athletic', toClub: p.toClub ?? 'Riverside Rovers',
+      detail: p.detail ?? 'Season-long loan confirmed by both clubs.', source: p.source ?? 'Source: club statements',
+      statusText: rumour ? 'UNCONFIRMED' : 'CONFIRMED',
+      statusBg: rumour ? '#F2A93B' : '#12A89D',
+      statusShape: rumour ? '2px' : '999px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand and design tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1600px; box-sizing: border-box; background: #F4F4F1; color: #1A1C1F; font-family: Inter, system-ui, sans-serif; font-size: 14px; padding: 72px; display: flex; flex-direction: column; gap: 48px">
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <div style="background: #15171A; color: #FFFFFF; border-radius: 20px; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+      <div style="display: flex; align-items: center; gap: 20px">
+        <span style="width: 88px; height: 88px; border-radius: 22px; background: #12A89D; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M4 4h7v16H4z" fill="#15171A"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg></span>
+        <span style="display: flex; flex-direction: column"><span style="font-family: Archivo, sans-serif; font-size: 52px; font-weight: 900; letter-spacing: -0.02em; line-height: 1">Sports Media</span><span style="font-size: 15px; color: #A9ADB3; margin-top: 6px">Working name · brand pending</span></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: #12A89D">PROPOSED IDENTITY · “HALFSPACE”</span>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #E9EAEC">The mark is a tall block and a small square: one verified fact, one fresh update. It borrows from the half-space of a pitch, not from any broadcaster. Graphite and off-white carry the news; teal is reserved for actions and the brand accent.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Color tokens</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="12">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="height: 64px; border-radius: 12px; background: {{c.hex}}; border: 1px solid #DCDCD6"></div>
+            <span style="font-weight: 600; font-size: 13px">{{c.name}}</span>
+            <span style="font-size: 12px; color: #5B5F66; font-variant-numeric: tabular-nums">{{c.hex}} · {{c.use}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Type</h2>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Display · Archivo 900 · 56/1.0</span><span style="font-family: Archivo, sans-serif; font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -0.02em">Late winner</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Heading · Archivo 800 · 34 / 24 / 18</span><span style="font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Approvals</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Body · Inter 400–600 · 14/1.5, 15 for reading</span><span style="font-size: 15px; line-height: 1.5">North City beat East United 2–1 in Matchweek 15 of the Continental League.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B5F66">Score numerals · tabular-nums</span><span style="font-family: Archivo, sans-serif; font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums">2 – 1 · 10:45 · 128/280</span></div>
+      <span style="font-size: 12px; color: #5B5F66">Fallbacks: Archivo → Inter → system-ui. Labels 12/600 uppercase +0.08em.</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Status labels · always text, shape + color</h2>
+      <sc-for list="{{states}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5F66">{{g.name}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{g.items}}" as="s" hint-placeholder-count="5">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{s.bg}}; color: {{s.fg}}"><span style="width: 7px; height: 7px; border-radius: {{s.shape}}; background: {{s.fg}}"></span>{{s.label}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <span style="font-size: 12px; color: #5B5F66">Dot shape carries meaning without color: circle = ok / neutral, rounded square = in progress or needs a look, square = failure or dispute.</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Controls</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 600 14px Inter, sans-serif">Primary</button>
+        <button style="height: 44px; padding: 0 16px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Secondary</button>
+        <button style="height: 44px; padding: 0 16px; border: 1px solid #E9B8B8; border-radius: 10px; background: #FFFFFF; color: #B3261E; font: 600 14px Inter, sans-serif">Destructive…</button>
+        <button disabled style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #D9D9D3; color: #5B5F66; font: 600 14px Inter, sans-serif">Disabled · reason shown</button>
+        <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 600 14px Inter, sans-serif; outline: 3px solid #0B7F78; outline-offset: 2px">Focus visible</button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Field label<input value="Value" style="height: 42px; padding: 0 12px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #B3261E">Alt text (required)<input aria-invalid="true" style="height: 42px; padding: 0 12px; border: 2px solid #B3261E; border-radius: 8px; font: 400 14px Inter, sans-serif"><span style="font-weight: 500; font-size: 12px">Describe the image for screen readers before submitting.</span></label>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <span style="height: 36px; padding: 0 12px; border-radius: 999px; background: #15171A; color: #FFFFFF; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">Chip · on</span>
+        <span style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #DCDCD6; background: #FFFFFF; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">Chip · off</span>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Empty, loading, error</h2>
+      <div style="border: 1px dashed #CFCFC8; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+        <span style="font-weight: 700">No stories match these filters</span>
+        <span style="font-size: 13px; color: #5B5F66; line-height: 1.45">Sources synced 2 min ago. Widen freshness or clear filters.</span>
+      </div>
+      <div aria-hidden="true" style="border: 1px solid #ECECE7; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 14px; width: 70%; border-radius: 6px; background: #ECECE7"></div>
+        <div style="height: 12px; width: 45%; border-radius: 6px; background: #F2F2EE"></div>
+        <div style="height: 12px; width: 55%; border-radius: 6px; background: #F2F2EE"></div>
+      </div>
+      <div role="alert" style="border-radius: 14px; padding: 14px 16px; background: #FDECEC; color: #8E1C1C; font-size: 13px; line-height: 1.45"><strong>You don’t have permission to approve.</strong> The server refused (403). Ask an Owner to change your role.</div>
+      <div role="status" style="align-self: flex-start; border-radius: 12px; padding: 12px 16px; background: #15171A; color: #FFFFFF; font-size: 13px; display: flex; gap: 14px; align-items: center">Draft saved · revision 3<span style="color: #7FD3CB; font-weight: 600">Undo</span></div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 800">Shape &amp; space</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+        <span><strong>Radius</strong> · 5 tag · 8 input · 10 button · 14 card · 16 panel · 20 sheet · 999 pill</span>
+        <span><strong>Spacing</strong> · 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 72</span>
+        <span><strong>Elevation</strong> · 0 flat with 1px #E3E3DE border · 1 drawer 0 8 24 / 8% · 2 dialog 0 24 60 / 25%</span>
+        <span><strong>Targets</strong> · min 44 × 44 · table actions 36 with 44 hit area</span>
+        <span><strong>Icons</strong> · 1.8–2px stroke, 16 / 18 / 22 px, round caps</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: flex-end; margin-top: 8px">
+        <div style="width: 56px; height: 56px; border-radius: 5px; background: #ECECE7"></div>
+        <div style="width: 56px; height: 56px; border-radius: 10px; background: #ECECE7"></div>
+        <div style="width: 56px; height: 56px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E3E3DE; box-shadow: 0 8px 24px rgba(21,23,26,0.08)"></div>
+        <div style="width: 56px; height: 56px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.25)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (label, bg, fg, shape) => ({ label, bg, fg, shape });
+    const ok = (l) => b(l, '#E7F4EA', '#1E6B34', '999px');
+    const amber = (l) => b(l, '#FFF1D6', '#8A5300', '2px');
+    const red = (l) => b(l, '#FDECEC', '#B3261E', '0');
+    const blue = (l) => b(l, '#E8EEF9', '#2D5DB8', '999px');
+    const teal = (l) => b(l, '#E3F3F1', '#0A5F5A', '999px');
+    const grey = (l) => b(l, '#F0F0EC', '#5B5F66', '999px');
+    return {
+      colors: [
+        { name: 'Graphite 900', hex: '#15171A', use: 'nav, graphics' },
+        { name: 'Ink', hex: '#1A1C1F', use: 'body text' },
+        { name: 'Muted', hex: '#5B5F66', use: 'secondary text' },
+        { name: 'Off-white', hex: '#F4F4F1', use: 'canvas' },
+        { name: 'Surface', hex: '#FFFFFF', use: 'cards' },
+        { name: 'Line', hex: '#E3E3DE', use: 'borders' },
+        { name: 'Teal action', hex: '#0B7F78', use: 'buttons, links' },
+        { name: 'Teal brand', hex: '#12A89D', use: 'mark, on dark' },
+        { name: 'Amber', hex: '#8A5300', use: 'developing' },
+        { name: 'Red', hex: '#B3261E', use: 'failed, disputed' },
+        { name: 'Green', hex: '#1E6B34', use: 'confirmed' },
+        { name: 'Blue', hex: '#2D5DB8', use: 'scheduled, info' }
+      ],
+      states: [
+        { name: 'Story', items: [blue('New'), amber('Researching'), ok('Verified'), red('Disputed'), grey('Rejected')] },
+        { name: 'Draft', items: [grey('Draft'), blue('In review'), amber('Changes requested'), ok('Approved'), grey('Superseded')] },
+        { name: 'Delivery', items: [blue('Scheduled'), blue('Queued'), teal('Publishing'), ok('Published'), amber('Retry wait'), red('Failed'), amber('Unknown'), grey('Cancelled')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

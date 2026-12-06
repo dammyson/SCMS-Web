@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social Accounts · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; position: relative">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="accounts" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1360px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Social Accounts</h1>
+          <p style="margin: 0; color: #5B5F66">Connected through each platform’s official API. Secrets are never shown here.</p>
+        </div>
+        <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 600 14px Inter, sans-serif">+ Connect account</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+        <sc-for list="{{accounts}}" as="a" hint-placeholder-count="3">
+          <article style="background: #FFFFFF; border: 1px solid {{a.border}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <span style="width: 44px; height: 44px; border-radius: 12px; background: #15171A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 800 15px Archivo, sans-serif" aria-hidden="true">{{a.short}}</span>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+                <h2 style="margin: 0; font-size: 16px; font-weight: 700">{{a.name}}</h2>
+                <span style="font-size: 13px; color: #5B5F66">{{a.handle}}</span>
+              </div>
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{a.sbg}}; color: {{a.sfg}}"><span style="width: 7px; height: 7px; border-radius: {{a.shape}}; background: {{a.sfg}}"></span>{{a.status}}</span>
+            </div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 13px">
+              <dt style="color: #5B5F66">Environment</dt><dd style="margin: 0; font-weight: 600">{{a.env}}</dd>
+              <dt style="color: #5B5F66">Capabilities</dt><dd style="margin: 0">{{a.caps}}</dd>
+              <dt style="color: #5B5F66">Token</dt><dd style="margin: 0; font-weight: 600; color: {{a.tokenFg}}">{{a.token}}</dd>
+              <dt style="color: #5B5F66">Last test</dt><dd style="margin: 0; font-variant-numeric: tabular-nums">{{a.test}}</dd>
+              <dt style="color: #5B5F66">Publishing</dt><dd style="margin: 0">{{a.pub}}</dd>
+            </dl>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #EFEFEA">
+              <button style="height: 40px; padding: 0 14px; border: 1px solid {{a.primaryBorder}}; border-radius: 8px; background: {{a.primaryBg}}; color: {{a.primaryFg}}; font: 600 13px Inter, sans-serif">{{a.primary}}</button>
+              <button style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Test connection</button>
+              <button style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Pause</button>
+              <button onClick="{{a.disconnect}}" style="height: 40px; padding: 0 10px; border: 0; background: transparent; color: #B3261E; font: 600 13px Inter, sans-serif; margin-left: auto">Disconnect…</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(21,23,26,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 160px 16px">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="dc-h" aria-describedby="dc-d" style="width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.25)">
+        <h2 id="dc-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 20px; font-weight: 800">Disconnect {{confirmName}}?</h2>
+        <p id="dc-d" style="margin: 0; color: #3A3D42; line-height: 1.5">4 scheduled posts for this account will be cancelled. Published posts stay on the platform. You can reconnect later, but cancelled jobs won’t restart on their own.</p>
+        <label style="display: flex; gap: 8px; align-items: center; font-size: 13px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #B3261E">I understand 4 scheduled posts will be cancelled</label>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button onClick="{{closeConfirm}}" style="height: 44px; padding: 0 16px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Keep connected</button>
+          <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #B3261E; color: #FFFFFF; font: 600 14px Inter, sans-serif">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { confirm: null }; }
+  renderVals() {
+    const ok = { status: 'Healthy', sbg: '#E7F4EA', sfg: '#1E6B34', shape: '999px', border: '#E3E3DE', tokenFg: '#1E6B34', primary: 'Reconnect', primaryBg: '#FFFFFF', primaryFg: '#1A1C1F', primaryBorder: '#DCDCD6' };
+    const warn = { status: 'Action needed', sbg: '#FDECEC', sfg: '#B3261E', shape: '0', border: '#F3C6C6', tokenFg: '#B3261E', primary: 'Reconnect now', primaryBg: '#0B7F78', primaryFg: '#FFFFFF', primaryBorder: '#0B7F78' };
+    const acc = (o, s) => Object.assign({}, s, o, { disconnect: () => this.setState({ confirm: o.name }) });
+    return {
+      confirming: !!this.state.confirm,
+      confirmName: this.state.confirm || '',
+      closeConfirm: () => this.setState({ confirm: null }),
+      accounts: [
+        acc({ short: 'X', name: 'X', handle: '@sportsmedia', env: 'Production', caps: 'Post text, attach media, read post metrics', token: 'Valid · renews in 58 days', test: 'Today 09:00 · passed', pub: 'Active · 12 scheduled' }, ok),
+        acc({ short: 'IG', name: 'Instagram professional', handle: 'sportsmedia · Business account', env: 'Production', caps: 'Publish images & carousels, read insights', token: 'Rejected at 10:05 · expires in 3 days', test: 'Today 10:06 · failed (190)', pub: 'Failing · 1 job waiting' }, warn),
+        acc({ short: 'FB', name: 'Facebook Page', handle: 'Sports Media · Page', env: 'Production', caps: 'Publish posts & photos, read Page insights', token: 'Valid · renews in 41 days', test: 'Today 09:00 · passed', pub: 'Active · 9 scheduled' }, ok)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

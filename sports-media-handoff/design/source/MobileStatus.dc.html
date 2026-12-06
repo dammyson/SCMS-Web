@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile publishing status</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 16px; background: #FFFFFF; border-bottom: 1px solid #E3E3DE; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 12px; color: #5B5F66; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Publishing status</span>
+    <h1 style="margin: 0; font: 800 22px Archivo, sans-serif">Today · 3 posts</h1>
+  </header>
+
+  <div style="flex: 1; overflow: hidden; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+      <section style="background: #FFFFFF; border: 1px solid {{p.border}}; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 12px; color: #5B5F66; font-variant-numeric: tabular-nums">{{p.time}}</span>
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35">{{p.title}}</h2>
+          <span style="font-size: 13px; font-weight: 700; color: {{p.sumFg}}">{{p.summary}}</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{p.targets}}" as="t" hint-placeholder-count="3">
+            <li style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #F7F7F4">
+              <span style="font-weight: 600; font-size: 13px">{{t.name}}</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}"><span style="width: 6px; height: 6px; border-radius: {{t.shape}}; background: {{t.fg}}"></span>{{t.status}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{p.hasAction}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; color: #3A3D42; line-height: 1.45">{{p.note}}</span>
+          <div style="display: flex; gap: 8px">
+            <button style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: #15171A; color: #FFFFFF; font: 600 13px Inter, sans-serif">{{p.action}}</button>
+            <button style="flex: 1; height: 44px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 13px Inter, sans-serif">{{p.action2}}</button>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Primary" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E3DE; padding: 6px 4px 18px">
+    <a href="#" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; font-weight: 600; color: #5B5F66"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"></path></svg>Home</a>
+    <a href="#" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; font-weight: 600; color: #5B5F66"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"></path></svg>Stories</a>
+    <a href="MobileApprovals.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; font-weight: 600; color: #5B5F66"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Approvals</a>
+    <a href="MobileStatus.dc.html" aria-current="page" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; font-weight: 600; color: #0B7F78"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg>Status</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = { status: 'Published', bg: '#E7F4EA', fg: '#1E6B34', shape: '999px' };
+    const F = { status: 'Failed', bg: '#FDECEC', fg: '#B3261E', shape: '0' };
+    const U = { status: 'Publishing…', bg: '#E3F3F1', fg: '#0A5F5A', shape: '999px' };
+    const Q = { status: 'Unknown', bg: '#FFF1D6', fg: '#8A5300', shape: '2px' };
+    const t = (name, s) => Object.assign({ name }, s);
+    return {
+      posts: [
+        { time: '10:45 · just now', title: 'North City edge East United 2–1', summary: 'In progress · 2 of 3 published', sumFg: '#0A5F5A', border: '#E3E3DE', targets: [t('X', P), t('Instagram', U), t('Facebook', P)], hasAction: false },
+        { time: '10:05', title: 'Weekend roundup — five things we learned', summary: 'Partial · 1 failed', sumFg: '#B3261E', border: '#F3C6C6', targets: [t('X', P), t('Instagram', F), t('Facebook', P)], hasAction: true, note: 'Instagram token rejected. Reconnect, then retry only the failed target.', action: 'Retry Instagram', action2: 'Reconnect' },
+        { time: '08:30', title: 'Matchweek 15 table', summary: 'Needs check · X result unknown', sumFg: '#8A5300', border: '#E8C98F', targets: [t('X', Q), t('Instagram', P)], hasAction: true, note: 'X may have posted before the timeout. Check before retrying.', action: 'It was posted', action2: 'Not posted' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

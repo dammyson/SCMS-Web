@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Command palette · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; position: relative">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="overview" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 16px" aria-hidden="true">
+      <div style="height: 40px; width: 240px; border-radius: 10px; background: #E6E6E1"></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px"><div style="height: 110px; border-radius: 14px; background: #FFFFFF"></div><div style="height: 110px; border-radius: 14px; background: #FFFFFF"></div><div style="height: 110px; border-radius: 14px; background: #FFFFFF"></div><div style="height: 110px; border-radius: 14px; background: #FFFFFF"></div></div>
+      <div style="height: 380px; border-radius: 16px; background: #FFFFFF"></div>
+    </div>
+  </div>
+
+  <div style="position: absolute; inset: 0; background: rgba(21,23,26,0.5); display: flex; justify-content: center; align-items: flex-start; padding: 110px 16px 16px">
+    <div role="dialog" aria-modal="true" aria-label="Command palette" style="width: 100%; max-width: 640px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,0.35); overflow: hidden; display: flex; flex-direction: column">
+      <label style="display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 64px; border-bottom: 1px solid #EFEFEA">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B5F66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3"></path></svg>
+        <input role="combobox" aria-expanded="true" aria-controls="cp-list" aria-label="Search or run a command" placeholder="Search stories, posts, people — or type a command" value="{{q}}" onChange="{{onQ}}" style="flex: 1; min-width: 0; border: 0; outline: none; font: 500 17px Inter, sans-serif; color: #1A1C1F; background: transparent">
+        <span style="font-size: 11px; font-weight: 600; padding: 3px 7px; border: 1px solid #DCDCD6; border-radius: 6px; color: #5B5F66">Esc</span>
+      </label>
+      <div id="cp-list" role="listbox" style="max-height: 440px; overflow: auto; padding: 8px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+          <div role="group" aria-label="{{g.name}}" style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px">
+            <span style="padding: 8px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5F66">{{g.name}}</span>
+            <sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+              <a href="{{i.href}}" role="option" aria-selected="{{i.sel}}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 10px; border-radius: 10px; text-decoration: none; color: {{i.fg}}; background: {{i.bg}}">
+                <span style="width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: {{i.ibg}}; color: {{i.ifg}}" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{i.icon}}"></path></svg></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{i.label}}</span><span style="font-size: 12px; color: #5B5F66">{{i.meta}}</span></span>
+                <span style="font-size: 11px; font-weight: 600; color: #5B5F66">{{i.key}}</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-for>
+        <sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 28px; text-align: center; color: #5B5F66">No matches for “{{q}}”. Try a team, source or command.</div>
+        </sc-if>
+      </div>
+      <div style="display: flex; gap: 16px; padding: 10px 18px; border-top: 1px solid #EFEFEA; background: #F7F7F4; font-size: 12px; color: #5B5F66; flex-wrap: wrap">
+        <span>↑ ↓ to move</span><span>↵ to open</span><span>⌘ ↵ open in new tab</span><span style="margin-left: auto">Type “&gt;” for commands only</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: 'north' }; }
+  renderVals() {
+    const q = (this.state.q || '').toLowerCase().replace(/^>\s*/, '');
+    const cmdOnly = (this.state.q || '').trim().startsWith('>');
+    const I = {
+      story: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', post: 'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+      plus: 'M12 5v14M5 12h14', pause: 'M6 4h4v16H6zM14 4h4v16h-4z', go: 'M5 12h14M13 6l6 6-6 6', user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'
+    };
+    const data = [
+      { g: 'Stories', label: 'North City 2–1 East United: final score', meta: 'Verified · Result · Dana K.', icon: I.story, href: 'Story.dc.html', key: '' },
+      { g: 'Stories', label: 'North City v Harbor Athletic preview', meta: 'Researching · Preview', icon: I.story, href: 'Story.dc.html', key: '' },
+      { g: 'Posts', label: 'North City edge East United 2–1', meta: 'In review · X, Instagram, Facebook', icon: I.post, href: 'Approvals.dc.html', key: '' },
+      { g: 'People', label: 'Sam O.', meta: 'Editor · Football desk', icon: I.user, href: '#', key: '' },
+      { g: 'Commands', label: 'Compose a new post', meta: 'Opens Content Studio', icon: I.plus, href: 'Studio.dc.html', key: 'C' },
+      { g: 'Commands', label: 'Go to Approvals', meta: '7 waiting', icon: I.go, href: 'Approvals.dc.html', key: 'G A' },
+      { g: 'Commands', label: 'Go to Publish Queue', meta: '2 failed', icon: I.go, href: 'PublishQueue.dc.html', key: 'G Q' },
+      { g: 'Commands', label: 'Pause all publishing…', meta: 'Emergency stop · Owners and Publishers', icon: I.pause, href: 'PauseAll.dc.html', key: '' }
+    ];
+    let items = data.filter(d => (!cmdOnly || d.g === 'Commands') && (!q || (d.label + ' ' + d.meta).toLowerCase().includes(q) || (d.g === 'Commands' && !q)));
+    if (q && !cmdOnly) items = items.concat(data.filter(d => d.g === 'Commands' && !items.includes(d)).slice(0, 2));
+    let first = true;
+    const groups = ['Stories', 'Posts', 'People', 'Commands'].map(name => ({
+      name, items: items.filter(i => i.g === name).map(i => {
+        const sel = first; first = false;
+        const danger = i.icon === I.pause;
+        return Object.assign({}, i, { sel: sel ? 'true' : 'false', bg: sel ? '#E3F3F1' : 'transparent', fg: '#1A1C1F', ibg: danger ? '#FDECEC' : sel ? '#0B7F78' : '#F0F0EC', ifg: danger ? '#B3261E' : sel ? '#FFFFFF' : '#3A3D42' });
+      })
+    })).filter(g => g.items.length);
+    return { q: this.state.q, onQ: (e) => this.setState({ q: e.target.value }), groups, none: groups.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

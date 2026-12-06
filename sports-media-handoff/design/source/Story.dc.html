@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story detail · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="stories" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1360px; box-sizing: border-box">
+
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: #5B5F66"><a href="LiveNews.dc.html">Live News</a> / Story ST-2041</nav>
+
+      <header style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start">
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #E7F4EA; color: #1E6B34">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Verified</span>
+              <span style="padding: 3px 10px; border-radius: 999px; background: #F0F0EC; font-weight: 600; color: #3A3D42">Football · Continental League</span>
+              <span style="padding: 3px 10px; border-radius: 999px; background: #F0F0EC; font-weight: 600; color: #3A3D42">Result</span>
+            </div>
+            <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15">North City 2–1 East United: final score</h1>
+            <p style="margin: 0; color: #5B5F66">Event ID <span style="font-variant-numeric: tabular-nums; font-weight: 600; color: #3A3D42">CL-2026-15-04</span> · Created 10:24 CST from 6 items · Assigned to <strong style="font-weight: 600; color: #1A1C1F">Dana K.</strong></p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+            <span style="font-size: 12px; color: #5B5F66; font-weight: 600">Confidence</span>
+            <span style="font-family: Archivo, sans-serif; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums">High · 94%</span>
+            <div role="img" aria-label="Confidence 94 percent" style="width: 160px; height: 6px; border-radius: 999px; background: #E3E3DE; overflow: hidden"><div style="width: 94%; height: 100%; background: #1E6B34"></div></div>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid #EFEFEA">
+          <a href="Studio.dc.html" style="height: 44px; padding: 0 18px; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 600 14px Inter, sans-serif; display: flex; align-items: center; gap: 8px; text-decoration: none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>Generate draft</a>
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1A1C1F">Request research</button>
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1A1C1F">Merge…</button>
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #1A1C1F">Split…</button>
+          <button style="height: 44px; padding: 0 14px; border: 1px solid #E8C98F; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif; color: #8A5300">Mark as rumor</button>
+          <button style="height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; font: 600 14px Inter, sans-serif; color: #B3261E; margin-left: auto">Reject story</button>
+        </div>
+      </header>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; align-items: start">
+
+        <section aria-labelledby="facts-h" style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+            <h2 id="facts-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 18px; font-weight: 800">Claims</h2>
+            <button style="height: 36px; padding: 0 12px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif; color: #1A1C1F">+ Add fact with evidence</button>
+          </div>
+          <sc-for list="{{claims}}" as="c" hint-placeholder-count="5">
+            <div style="display: flex; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.bg}}">
+              <span style="width: 24px; height: 24px; border-radius: 999px; flex: none; display: flex; align-items: center; justify-content: center; background: {{c.iconBg}}; color: #FFFFFF; font-weight: 800; font-size: 13px" aria-hidden="true">{{c.mark}}</span>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <span style="font-weight: 600; line-height: 1.4">{{c.text}}</span>
+                <span style="font-size: 12px; color: #5B5F66">{{c.meta}}</span>
+              </div>
+              <span style="font-size: 12px; font-weight: 700; color: {{c.fg}}; white-space: nowrap">{{c.label}}</span>
+            </div>
+          </sc-for>
+          <div style="padding: 12px 14px; border-radius: 10px; background: #F7F7F4; color: #3A3D42; font-size: 13px; line-height: 1.5">
+            Disputed claims are excluded from generated drafts until resolved. Choose a source to keep, or request verification.
+          </div>
+        </section>
+
+        <aside aria-labelledby="ev-h" style="background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <h2 id="ev-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 18px; font-weight: 800">Evidence</h2>
+            <span style="font-size: 13px; color: #5B5F66">3 independent · 6 items</span>
+          </div>
+          <sc-for list="{{evidence}}" as="e" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid #EFEFEA">
+              <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+                <a href="#" style="font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; align-items: center">{{e.name}}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3"></path></svg></a>
+                <span style="padding: 1px 7px; border-radius: 5px; background: #F0F0EC; font-size: 12px; font-weight: 600; color: #3A3D42">{{e.tier}}</span>
+              </div>
+              <span style="font-size: 13px; color: #3A3D42; line-height: 1.45">{{e.note}}</span>
+              <span style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #5B5F66; font-variant-numeric: tabular-nums"><span>Published {{e.pub}}</span><span>Fetched {{e.fetched}}</span><span style="font-weight: 600; color: {{e.rightsFg}}">{{e.rights}}</span></span>
+            </div>
+          </sc-for>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = { mark: '✓', iconBg: '#1E6B34', bg: '#FFFFFF', border: '#ECECE7', fg: '#1E6B34', label: 'Verified' };
+    const bad = { mark: '!', iconBg: '#B3261E', bg: '#FFF7F6', border: '#F3C6C6', fg: '#B3261E', label: 'Disputed' };
+    const one = { mark: '?', iconBg: '#8A5300', bg: '#FFFBF2', border: '#F1DDB0', fg: '#8A5300', label: 'Single source' };
+    return {
+      claims: [
+        Object.assign({ text: 'Final score: North City 2, East United 1', meta: 'StatsRelay API · League Media API · Agency Wire — agree' }, ok),
+        Object.assign({ text: 'Competition: Continental League, Matchweek 15, played Sat 5 Dec', meta: 'League Media API · structured fixture record' }, ok),
+        Object.assign({ text: 'North City goals: 34′ and late winner; East United goal: 61′', meta: 'StatsRelay API · League Media API — agree' }, ok),
+        Object.assign({ text: 'Winning goal minute: 88′ (StatsRelay) vs 87′ (Agency Wire)', meta: '2 sources disagree · keep minute out of copy or pick a source' }, bad),
+        Object.assign({ text: 'Attendance: 31,240', meta: 'Agency Wire only · not corroborated' }, one)
+      ],
+      evidence: [
+        { name: 'StatsRelay API', tier: 'Tier 1', note: 'Structured match result with goal events and lineups.', pub: '10:23', fetched: '10:24', rights: 'Reuse: facts & data', rightsFg: '#1E6B34' },
+        { name: 'League Media API', tier: 'Tier 1', note: 'Official fixture record and result confirmation.', pub: '10:25', fetched: '10:26', rights: 'Reuse: facts & data', rightsFg: '#1E6B34' },
+        { name: 'Agency Wire', tier: 'Tier 2', note: 'Match report. Text and photos are licensed for reference only.', pub: '10:21', fetched: '10:22', rights: 'Metadata only', rightsFg: '#8A5300' },
+        { name: 'Club Press RSS — North City', tier: 'Tier 1', note: 'Club statement link. Feed expired content after 24 h.', pub: '10:30', fetched: '10:31', rights: 'Link only', rightsFg: '#8A5300' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match preview template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="Match preview: {{home}} versus {{away}}, {{kickoff}}, {{venue}}" style="width: 1200px; height: 675px; box-sizing: border-box; background: #F4F4F1; color: #15171A; font-family: Archivo, Inter, sans-serif; display: grid; grid-template-columns: minmax(0, 1fr) 360px; overflow: hidden">
+  <div style="padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <span style="background: #15171A; color: #FFFFFF; padding: 10px 16px; font-size: 22px; font-weight: 900; letter-spacing: 0.14em">MATCH PREVIEW</span>
+      <span style="font-family: Inter, sans-serif; font-size: 20px; font-weight: 600; color: #3A3D42; letter-spacing: 0.04em">{{competition}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 84px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase">{{home}}</span>
+      <span style="font-size: 32px; font-weight: 800; color: #0B7F78">VS</span>
+      <span style="font-size: 84px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase">{{away}}</span>
+    </div>
+    <span style="display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v16H4z" fill="#15171A"></path><path d="M14 4h6v7h-6z" fill="#12A89D"></path></svg>SPORTS MEDIA</span>
+  </div>
+  <div style="background: #15171A; color: #FFFFFF; padding: 56px 44px; display: flex; flex-direction: column; justify-content: center; gap: 36px; position: relative">
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 16px; background: #12A89D"></div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em; color: #A9ADB3">KICKOFF</span>
+      <span style="font-size: 64px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1">{{kickoff}}</span>
+      <span style="font-family: Inter, sans-serif; font-size: 20px; font-weight: 600; color: #C9CBCF">{{tz}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em; color: #A9ADB3">DATE</span>
+      <span style="font-size: 32px; font-weight: 800">{{date}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.12em; color: #A9ADB3">VENUE</span>
+      <span style="font-size: 28px; font-weight: 800; line-height: 1.15">{{venue}}</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"home":{"editor":"text","default":"Westbrook FC","section":"Template fields"},"away":{"editor":"text","default":"Lakeside Town","section":"Template fields"},"competition":{"editor":"text","default":"CONTINENTAL LEAGUE · MATCHWEEK 16","section":"Template fields"},"kickoff":{"editor":"text","default":"15:30","section":"Template fields"},"tz":{"editor":"text","default":"GMT · 09:30 CST","section":"Template fields"},"date":{"editor":"text","default":"SAT 12 DEC","section":"Template fields"},"venue":{"editor":"text","default":"Westbrook Park","section":"Template fields"},"$preview":{"width":1200,"height":675}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return {
+      home: p.home ?? 'Westbrook FC', away: p.away ?? 'Lakeside Town',
+      competition: p.competition ?? 'CONTINENTAL LEAGUE · MATCHWEEK 16',
+      kickoff: p.kickoff ?? '15:30', tz: p.tz ?? 'GMT · 09:30 CST',
+      date: p.date ?? 'SAT 12 DEC', venue: p.venue ?? 'Westbrook Park'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approvals · Sports Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}a:hover{color:#075C57}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F">
+  <div style="flex: 1 1 240px; background: #15171A">
+    <dc-import name="Sidebar" active="approvals" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="TopBar" hint-size="100%,64px"></dc-import>
+    <main style="padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 1360px; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Approvals</h1>
+          <p style="margin: 0; color: #5B5F66">7 waiting · sorted by priority, then age</p>
+        </div>
+        <div role="group" aria-label="Filter" style="display: flex; gap: 6px; flex-wrap: wrap">
+          <button aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #15171A; background: #15171A; color: #FFFFFF; font: 600 13px Inter, sans-serif">Assigned to me · 4</button>
+          <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DCDCD6; background: #FFFFFF; font: 600 13px Inter, sans-serif">All · 7</button>
+          <button aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DCDCD6; background: #FFFFFF; font: 600 13px Inter, sans-serif">Changes requested · 2</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+        <section aria-label="Approval inbox" style="flex: 1 1 320px; max-width: 400px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; overflow: hidden">
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{inbox}}" as="i" hint-placeholder-count="5">
+              <li style="border-bottom: 1px solid #EFEFEA">
+                <a href="#" aria-current="{{i.cur}}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; text-decoration: none; color: #1A1C1F; background: {{i.bg}}; box-shadow: {{i.edge}}">
+                  <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #5B5F66"><span style="font-weight: 700; color: {{i.pfg}}">{{i.priority}}</span><span style="font-variant-numeric: tabular-nums">{{i.age}}</span></span>
+                  <span style="font-weight: 600; line-height: 1.35">{{i.title}}</span>
+                  <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: #5B5F66; align-items: center">
+                    <span style="padding: 1px 7px; border-radius: 5px; background: #F0F0EC; font-weight: 600; color: #3A3D42">{{i.cat}}</span>
+                    <span>{{i.targets}}</span><span>· {{i.by}}</span>
+                  </span>
+                </a>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section aria-labelledby="rv-h" style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px">
+                <span style="padding: 3px 10px; border-radius: 999px; background: #E8EEF9; color: #2D5DB8; font-weight: 600">In review</span>
+                <span style="padding: 3px 10px; border-radius: 999px; background: #F0F0EC; color: #3A3D42; font-weight: 600; display: inline-flex; gap: 5px; align-items: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg>Revision 2 · locked for review</span>
+              </span>
+              <h2 id="rv-h" style="margin: 0; font-family: Archivo, sans-serif; font-size: 24px; font-weight: 800">North City edge East United 2–1</h2>
+              <span style="color: #5B5F66; font-size: 13px">Submitted by Dana K. at 10:29 · Story ST-2041 · Result</span>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Assignee<select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF; min-width: 160px"><option>Priya R. (you)</option><option>Marcus T.</option></select></label>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+            <sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+              <div style="padding: 12px 14px; border-radius: 12px; background: #F7F7F4; display: flex; flex-direction: column; gap: 4px">
+                <span style="font-size: 12px; color: #5B5F66; font-weight: 600">{{c.k}}</span>
+                <span style="font-weight: 700; color: {{c.fg}}">{{c.v}}</span>
+                <span style="font-size: 12px; color: #5B5F66">{{c.d}}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <h3 style="margin: 0; font-size: 15px; font-weight: 700">Platform previews</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+              <sc-for list="{{previews}}" as="p" hint-placeholder-count="3">
+                <div style="border: 1px solid #E3E3DE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+                  <span style="font-weight: 700; font-size: 13px">{{p.name}}</span>
+                  <div role="img" aria-label="Score card North City 2, East United 1" style="aspect-ratio: {{p.ratio}}; border-radius: 8px; background: #15171A; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; color: #FFFFFF; font-family: Archivo, sans-serif">
+                    <span style="font-size: 10px; letter-spacing: 0.12em; background: #12A89D; color: #15171A; padding: 2px 6px; font-weight: 800">FULL TIME</span>
+                    <span style="font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums">2 – 1</span>
+                  </div>
+                  <span style="font-size: 13px; line-height: 1.45; color: #3A3D42">{{p.text}}</span>
+                  <span style="font-size: 12px; color: #5B5F66">{{p.meta}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{rejecting}}" hint-placeholder-val="{{ false }}">
+            <div role="dialog" aria-labelledby="rj-h" style="border: 1px solid #F3C6C6; background: #FFF7F6; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+              <h3 id="rj-h" style="margin: 0; font-size: 15px; font-weight: 700; color: #8E1C1C">Reject revision 2</h3>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Reason (required, shared with the editor)
+                <select style="height: 40px; padding: 0 8px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; background: #FFFFFF"><option>Choose a reason…</option><option>Unverified claim</option><option>Rights not cleared</option><option>Off-brand tone</option><option>Duplicate of existing post</option></select></label>
+              <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Note<textarea rows="2" style="padding: 8px 10px; border: 1px solid #CFCFC8; border-radius: 8px; font: 400 14px Inter, sans-serif; resize: vertical"></textarea></label>
+              <div style="display: flex; gap: 8px; justify-content: flex-end">
+                <button onClick="{{cancelReject}}" style="height: 40px; padding: 0 14px; border: 1px solid #DCDCD6; border-radius: 8px; background: #FFFFFF; font: 600 13px Inter, sans-serif">Cancel</button>
+                <button disabled style="height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #E6B9B6; color: #FFFFFF; font: 600 13px Inter, sans-serif">Reject — choose a reason first</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid #EFEFEA">
+            <a href="Calendar.dc.html" style="height: 46px; padding: 0 20px; border-radius: 10px; background: #0B7F78; color: #FFFFFF; font: 700 14px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Approve & schedule</a>
+            <a href="PublishQueue.dc.html" style="height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid #0B7F78; color: #0B7F78; font: 700 14px Inter, sans-serif; display: flex; align-items: center; text-decoration: none">Approve & publish now</a>
+            <button style="height: 46px; padding: 0 16px; border: 1px solid #DCDCD6; border-radius: 10px; background: #FFFFFF; font: 600 14px Inter, sans-serif">Request changes</button>
+            <button onClick="{{startReject}}" style="height: 46px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: #B3261E; font: 600 14px Inter, sans-serif; margin-left: auto">Reject…</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { rejecting: false }; }
+  renderVals() {
+    const it = (o, sel) => Object.assign({ cur: sel ? 'true' : 'false', bg: sel ? '#F1F8F7' : '#FFFFFF', edge: sel ? 'inset 3px 0 0 #0B7F78' : 'none' }, o);
+    return {
+      rejecting: this.state.rejecting,
+      startReject: () => this.setState({ rejecting: true }),
+      cancelReject: () => this.setState({ rejecting: false }),
+      inbox: [
+        it({ priority: 'High', pfg: '#B3261E', age: '2 min', title: 'North City edge East United 2–1', cat: 'Result', targets: 'X · IG · FB', by: 'Dana K.' }, true),
+        it({ priority: 'High', pfg: '#B3261E', age: '18 min', title: 'Riverside Rovers complete goalkeeper loan', cat: 'Transfer', targets: 'X · FB', by: 'Sam O.' }),
+        it({ priority: 'Normal', pfg: '#3A3D42', age: '31 min', title: 'Matchweek 15 table: top four unchanged', cat: 'Stats', targets: 'IG', by: 'Dana K.' }),
+        it({ priority: 'Normal', pfg: '#3A3D42', age: '42 min', title: 'Preview: Westbrook v Lakeside (kickoff TBC)', cat: 'Preview', targets: 'X · IG', by: 'Sam O.' }),
+        it({ priority: 'Low', pfg: '#5B5F66', age: '1 h 05', title: 'Weekend roundup — five things we learned', cat: 'News', targets: 'FB', by: 'Lee W.' })
+      ],
+      checks: [
+        { k: 'Verification', v: 'Verified · 94%', d: '3 independent sources', fg: '#1E6B34' },
+        { k: 'Rights', v: 'Cleared', d: 'Text-only graphic', fg: '#1E6B34' },
+        { k: 'Duplicate check', v: 'No match', d: 'Last 24 h, all accounts', fg: '#1E6B34' },
+        { k: 'Excluded claim', v: '1 disputed', d: 'Goal minute kept out', fg: '#8A5300' }
+      ],
+      previews: [
+        { name: 'X · @sportsmedia', ratio: '4 / 5', text: 'FULL TIME | North City 2–1 East United. A late winner settles it in Matchweek 15…', meta: '128 / 280 weighted · alt text ✓' },
+        { name: 'Instagram · sportsmedia', ratio: '4 / 5', text: 'Full time in the Continental League. North City 2–1 East United…', meta: '176 / 2,200 · media ✓ · alt text ✓' },
+        { name: 'Facebook · Sports Media', ratio: '4 / 5', text: 'North City beat East United 2–1 in the Continental League on Saturday…', meta: 'Photo post · 161 chars' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

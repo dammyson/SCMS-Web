@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile approvals inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7F78}
+*:focus-visible{outline:3px solid #0B7F78;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F1; font-family: Inter, system-ui, sans-serif; font-size: 14px; color: #1A1C1F; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 16px 16px 12px; background: #15171A; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px; font: 800 16px Archivo, sans-serif"><span style="width: 28px; height: 28px; border-radius: 8px; background: #12A89D; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 4h7v16H4z" fill="#15171A"></path><path d="M14 4h6v7h-6z" fill="#FFFFFF"></path></svg></span>Sports Media</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #1F3B2A; color: #9EE0B0; font-size: 12px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 999px; background: #9EE0B0"></span>Publishing live</span>
+    </div>
+    <h1 style="margin: 0; font: 800 28px Archivo, sans-serif">Approvals <span style="color: #12A89D">7</span></h1>
+    <div style="display: flex; gap: 6px">
+      <button aria-pressed="true" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: #FFFFFF; color: #15171A; font: 600 13px Inter, sans-serif">Mine · 4</button>
+      <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A3D42; background: transparent; color: #E9EAEC; font: 600 13px Inter, sans-serif">All · 7</button>
+      <button aria-pressed="false" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A3D42; background: transparent; color: #E9EAEC; font: 600 13px Inter, sans-serif">High</button>
+    </div>
+  </header>
+  <ul style="list-style: none; margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden">
+    <sc-for list="{{items}}" as="i" hint-placeholder-count="4">
+      <li>
+        <a href="MobileReview.dc.html" style="display: flex; flex-direction: column; gap: 8px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 14px; text-decoration: none; color: #1A1C1F">
+          <span style="display: flex; justify-content: space-between; font-size: 12px"><span style="font-weight: 700; color: {{i.pfg}}">{{i.priority}} · {{i.cat}}</span><span style="color: #5B5F66; font-variant-numeric: tabular-nums">{{i.age}}</span></span>
+          <span style="font-weight: 700; font-size: 15px; line-height: 1.35">{{i.title}}</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; align-items: center">
+            <span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-weight: 600; background: {{i.vbg}}; color: {{i.vfg}}"><span style="width: 6px; height: 6px; border-radius: {{i.shape}}; background: {{i.vfg}}"></span>{{i.ver}}</span>
+            <span style="color: #5B5F66">{{i.targets}} · {{i.by}}</span>
+          </span>
+        </a>
+      </li>
+    </sc-for>
+  </ul>
+  <nav aria-label="Primary" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E3E3DE; padding: 6px 4px 18px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <a href="{{t.href}}" aria-current="{{t.cur}}" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 11px; font-weight: 600; color: {{t.fg}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ver = { ver: 'Verified', vbg: '#E7F4EA', vfg: '#1E6B34', shape: '999px' };
+    const dis = { ver: 'Kickoff disputed', vbg: '#FDECEC', vfg: '#B3261E', shape: '0' };
+    const tab = (label, icon, href, cur) => ({ label, icon, href, cur: cur ? 'page' : 'false', fg: cur ? '#0B7F78' : '#5B5F66' });
+    return {
+      items: [
+        Object.assign({ priority: 'High', pfg: '#B3261E', cat: 'Result', age: '2 min', title: 'North City edge East United 2–1', targets: 'X · IG · FB', by: 'Dana K.' }, ver),
+        Object.assign({ priority: 'High', pfg: '#B3261E', cat: 'Transfer', age: '18 min', title: 'Riverside Rovers complete goalkeeper loan', targets: 'X · FB', by: 'Sam O.' }, ver),
+        Object.assign({ priority: 'Normal', pfg: '#3A3D42', cat: 'Stats', age: '31 min', title: 'Matchweek 15 table: top four unchanged', targets: 'IG', by: 'Dana K.' }, ver),
+        Object.assign({ priority: 'Normal', pfg: '#3A3D42', cat: 'Preview', age: '42 min', title: 'Preview: Westbrook v Lakeside', targets: 'X · IG', by: 'Sam O.' }, dis)
+      ],
+      tabs: [
+        tab('Home', 'M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z', '#'),
+        tab('Stories', 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', '#'),
+        tab('Approvals', 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', 'MobileApprovals.dc.html', true),
+        tab('Status', 'M22 2L11 13M22 2l-7 20-4-9-9-4z', 'MobileStatus.dc.html')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
