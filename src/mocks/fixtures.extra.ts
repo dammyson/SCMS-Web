@@ -123,7 +123,7 @@ export const extraStories: Story[] = [
     evidence: [ev("e35-1", "src-statsrelay", "StatsRelay API", 1, "https://statsrelay.example/t/cl-15", "Structured league table.", "09:30", "facts_and_data")],
   },
   {
-    id: "ST-2033", title: "Preview: Westbrook v Lakeside (kickoff TBC)", sport: "football", league: "Continental League", category: "preview",
+    id: "ST-2033", title: "Preview: Westbrook v Lakeside (kickoff TBC)", sport: "football", league: "Continental League", category: "preview", eventId: "CL-2026-16-02",
     status: "verified", confidence: 0.8, assigneeId: "u-sam", createdAt: t("09:20"), itemIds: [],
     claims: [{ id: "c33-1", text: "Westbrook FC host Lakeside Town at Westbrook Park on Sat 12 Dec", state: "verified", evidenceIds: ["e33-1"], excludedFromDrafts: false }],
     evidence: [ev("e33-1", "src-leaguemedia", "League Media API", 1, "https://leaguemedia.example/f/cl-16-02", "Official fixture record.", "09:10", "facts_and_data")],

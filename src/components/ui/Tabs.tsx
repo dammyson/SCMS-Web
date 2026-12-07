@@ -15,7 +15,7 @@ export function TabsList({ label, items, className, grid }: { label: string; ite
         <RTabs.Trigger
           key={t.value}
           value={t.value}
-          className="h-11 px-3.5 text-base font-semibold text-muted data-[state=active]:text-teal-action data-[state=active]:shadow-[inset_0_-3px_0_var(--teal-action)] hover:text-ink"
+          className="h-11 px-3.5 text-base font-semibold text-muted data-[state=active]:text-teal-ink data-[state=active]:shadow-[inset_0_-3px_0_var(--teal-action)] hover:text-ink"
         >
           {t.label}
         </RTabs.Trigger>

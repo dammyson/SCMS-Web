@@ -16,6 +16,9 @@ export const SHELL_ROUTES = [
   "/approvals/ap-1",
   "/calendar",
   "/queue",
+  "/calendar?post=sp3",
+  "/calendar?view=month",
+  "/calendar?view=list",
   "/accounts",
   "/sources",
   "/settings/profile",
@@ -57,6 +60,17 @@ test.describe("axe: zero serious/critical", () => {
   for (const path of SHELL_ROUTES) {
     test(`shell ${path}`, async ({ page }) => {
       await signIn(page, USERS.marcus, path);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(300);
+      await expectNoSeriousA11y(page);
+    });
+  }
+
+  // Mobile layouts (390 px): inbox, full-screen review, publishing status.
+  for (const path of ["/approvals", "/approvals/ap-1", "/queue", "/studio/dr-2041", "/calendar"]) {
+    test(`mobile ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await signIn(page, USERS.priya, path);
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await expectNoSeriousA11y(page);

@@ -16,8 +16,15 @@ Element.prototype.scrollIntoView ??= function () {};
 window.scrollTo = () => {};
 Element.prototype.hasPointerCapture ??= () => false;
 Element.prototype.releasePointerCapture ??= () => {};
-window.matchMedia ??= ((q: string) => ({
-  matches: false,
+// Evaluates (min-width)/(max-width) against jsdom's window width (1024 px = the tablet layout).
+const mediaMatches = (q: string) => {
+  const w = window.innerWidth;
+  const min = /min-width:\s*(\d+)px/.exec(q);
+  const max = /max-width:\s*(\d+)px/.exec(q);
+  return (!min || w >= Number(min[1])) && (!max || w <= Number(max[1]));
+};
+window.matchMedia = ((q: string) => ({
+  matches: mediaMatches(q),
   media: q,
   onchange: null,
   addListener() {},

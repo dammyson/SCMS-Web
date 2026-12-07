@@ -53,7 +53,20 @@ function approvalDetail(a: ApprovalRequest) {
 function inboxRow(a: ApprovalRequest) {
   const d = draftById(a.draftId);
   const story = d ? storyById(d.storyId) : undefined;
-  return { ...a, submittedByName: nameOf(a.submittedBy), assigneeName: a.assigneeId ? nameOf(a.assigneeId) : undefined, storyStatus: story?.status, storyHasDispute: !!story?.claims.some((c) => c.state === "disputed") };
+  // A dispute matters to the reviewer if the revision doesn't already exclude it, or if another
+  // story about the same event is disputed (e.g. a contested kickoff time).
+  const rev = d?.revisions.find((r) => r.id === a.revisionId);
+  const own = story?.claims.filter((c) => c.state === "disputed" && !(rev?.excludedClaimIds ?? []).includes(c.id)) ?? [];
+  const related = story?.eventId ? D().stories.filter((s) => s.id !== story.id && s.eventId === story.eventId).flatMap((s) => s.claims.filter((c) => c.state === "disputed")) : [];
+  const disputed = [...own, ...related][0];
+  return {
+    ...a,
+    submittedByName: nameOf(a.submittedBy),
+    assigneeName: a.assigneeId ? nameOf(a.assigneeId) : undefined,
+    storyStatus: story?.status,
+    storyHasDispute: !!disputed,
+    dispute: disputed ? `${disputed.text.split(":")[0]!.replace(/ time$/i, "")} disputed` : undefined,
+  };
 }
 
 const PRIORITY = { high: 0, normal: 1, low: 2 } as const;
@@ -271,7 +284,7 @@ export const createHandlers = [
     if (isResponse(u)) return u;
     const filter = new URL(request.url).searchParams.get("filter") ?? "mine";
     const open = D().approvals.filter((a) => a.status === "pending" || a.status === "changes_requested");
-    const sorted = (xs: ApprovalRequest[]) => [...xs].sort((a, b) => PRIORITY[a.priority] - PRIORITY[b.priority] || a.submittedAt.localeCompare(b.submittedAt));
+    const sorted = (xs: ApprovalRequest[]) => [...xs].sort((a, b) => PRIORITY[a.priority] - PRIORITY[b.priority] || b.submittedAt.localeCompare(a.submittedAt));
     const mine = open.filter((a) => a.status === "pending" && a.assigneeId === u.id);
     const changes = open.filter((a) => a.status === "changes_requested");
     const items = filter === "all" ? open : filter === "changes" ? changes : filter === "high" ? open.filter((a) => a.priority === "high" && a.status === "pending") : mine;

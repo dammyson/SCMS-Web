@@ -126,6 +126,7 @@ export function ConfirmDialog({
   acknowledge,
   pending,
   error,
+  confirmDisabled,
   children,
 }: {
   open: boolean;
@@ -141,12 +142,14 @@ export function ConfirmDialog({
   acknowledge?: string;
   pending?: boolean;
   error?: ReactNode;
+  /** Extra gate, e.g. a required reason select in `children`. */
+  confirmDisabled?: boolean;
   children?: ReactNode;
 }) {
   const [typed, setTyped] = useState("");
   const [ack, setAck] = useState(false);
   const id = useId();
-  const ready = (!typeToConfirm || typed === typeToConfirm) && (!acknowledge || ack);
+  const ready = (!typeToConfirm || typed === typeToConfirm) && (!acknowledge || ack) && !confirmDisabled;
   return (
     <RAlert.Root
       open={open}
