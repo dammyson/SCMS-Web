@@ -141,7 +141,7 @@ export function Table<T>({
                   </td>
                 )}
                 {columns.map((c) => (
-                  <td key={c.key} className={cx("px-3 py-3", c.align === "right" && "text-right", c.align === "center" && "text-center", c.className)}>
+                  <td key={c.key} className={cx("density-row px-3 py-3", c.align === "right" && "text-right", c.align === "center" && "text-center", c.className)}>
                     {c.cell(r)}
                   </td>
                 ))}

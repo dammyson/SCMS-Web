@@ -10,6 +10,9 @@ import "@fontsource/archivo/800.css";
 import "@fontsource/archivo/900.css";
 import "./styles/globals.css";
 import { App } from "./app/App";
+import { applyAppearance, loadAppearance } from "./lib/appearance";
+
+applyAppearance(loadAppearance());
 
 async function boot() {
   // The mock API runs in every build until the backend's API brief lands (see README → Mock data).

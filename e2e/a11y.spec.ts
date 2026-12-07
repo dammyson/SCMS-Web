@@ -24,6 +24,7 @@ export const SHELL_ROUTES = [
   "/settings/profile",
   "/settings/notifications",
   "/settings/security",
+  "/settings/appearance",
   "/notifications",
   "/templates",
   "/media",
@@ -66,8 +67,23 @@ test.describe("axe: zero serious/critical", () => {
     });
   }
 
+  test("notifications with items (approver)", async ({ page }) => {
+    await signIn(page, USERS.priya, "/notifications");
+    await page.waitForLoadState("networkidle");
+    await expectNoSeriousA11y(page);
+  });
+
+  test("command palette open", async ({ page }) => {
+    await signIn(page, USERS.priya, "/");
+    await page.waitForLoadState("networkidle");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByRole("combobox").fill("north");
+    await page.getByRole("option", { name: /final score/ }).waitFor();
+    await expectNoSeriousA11y(page);
+  });
+
   // Mobile layouts (390 px): inbox, full-screen review, publishing status.
-  for (const path of ["/approvals", "/approvals/ap-1", "/queue", "/studio/dr-2041", "/calendar"]) {
+  for (const path of ["/approvals", "/approvals/ap-1", "/queue", "/studio/dr-2041", "/calendar", "/notifications", "/settings/profile"]) {
     test(`mobile ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await signIn(page, USERS.priya, path);
