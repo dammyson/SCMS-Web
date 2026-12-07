@@ -132,7 +132,7 @@ enforcement mirrors §19), `409` on stale autosave, small artificial latency, `?
 
 ## Phases (docs/05-build-plan.md)
 
-- [ ] Phase 0: scaffold, tooling, tokens, fixtures, MSW, router with placeholders
+- [x] Phase 0: scaffold, tooling, tokens, fixtures, MSW, router with placeholders
 - [ ] Phase 1: design-system components + `/dev/components` + StatusBadge/Table tests
 - [ ] Phase 2: AppShell + auth (login, register, 2FA), session, guards, permissions
 - [ ] Phase 3: Overview, Live News, Story detail, Sources

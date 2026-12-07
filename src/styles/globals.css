@@ -1,0 +1,70 @@
+@import "./tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-body text-base text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  a {
+    @apply text-teal-action underline-offset-2;
+  }
+  a:hover {
+    @apply text-teal-hover;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--teal-action);
+  }
+  ::selection {
+    background: var(--teal-tint);
+  }
+  /* Reduce motion toggled in Settings → Appearance */
+  [data-reduce-motion="true"] *,
+  [data-reduce-motion="true"] *::before,
+  [data-reduce-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-density="compact"] .density-row {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+}
+
+@layer components {
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-label text-muted;
+  }
+  .card {
+    @apply rounded-panel border border-line bg-surface;
+  }
+  .field-input {
+    @apply h-10 w-full rounded-input border border-line-strong bg-surface px-3 text-base text-ink placeholder:text-muted disabled:bg-surface-2 disabled:text-ink-2;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-2 border-danger-fg;
+  }
+}
