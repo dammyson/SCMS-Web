@@ -17,13 +17,13 @@ export function MobileTabBar({ active }: { active?: string }) {
               <Link
                 to={t.to}
                 aria-current={current ? "page" : undefined}
-                aria-label={n ? `${t.label}, ${n}` : undefined}
                 className={cx("relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold no-underline", current ? "text-teal-action" : "text-ink-2 hover:text-ink")}
               >
                 <Icon size={22} strokeWidth={current ? 2 : 1.8} aria-hidden="true" />
                 {t.label}
                 {!!n && (
-                  <span aria-hidden="true" className="tabular absolute left-1/2 top-1.5 ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-white">
+                  <span className="tabular absolute left-1/2 top-1.5 ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-white">
+                    <span className="sr-only">, </span>
                     {n}
                   </span>
                 )}

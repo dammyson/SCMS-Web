@@ -64,7 +64,6 @@ export function Sidebar({ active, rail, onToggleRail, onNavigate, inDrawer }: { 
                   to={it.to}
                   onClick={onNavigate}
                   aria-current={current ? "page" : undefined}
-                  aria-label={rail ? `${it.label}${count ? `, ${count}` : ""}` : count ? `${it.label}, ${count}` : undefined}
                   className={cx(
                     "relative flex h-9 items-center gap-2.5 rounded-input px-2.5 no-underline after:absolute after:-inset-y-[2px] after:inset-x-0 after:content-['']",
                     rail && "justify-center px-0",
@@ -72,16 +71,16 @@ export function Sidebar({ active, rail, onToggleRail, onNavigate, inDrawer }: { 
                   )}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-                  {!rail && <span className="flex-1 truncate">{it.label}</span>}
+                  <span className={rail ? "sr-only" : "flex-1 truncate"}>{it.label}</span>
                   {!!count && (
                     <span
-                      aria-hidden="true"
                       className={cx(
                         "tabular flex h-5 min-w-[22px] items-center justify-center rounded-full bg-graphite-700 px-1.5 text-xs font-bold text-white",
                         rail && "absolute -right-1 -top-1 h-4 min-w-4 px-1 text-[10px]",
                         current && "bg-graphite-800",
                       )}
                     >
+                      <span className="sr-only">, </span>
                       {count}
                     </span>
                   )}

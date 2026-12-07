@@ -99,12 +99,13 @@ export function TopBar({ showMenuButton }: { showMenuButton?: boolean }) {
       <button
         type="button"
         onClick={openPalette}
-        aria-label="Search stories, sources and posts (opens command palette)"
         aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
         className="flex h-[42px] min-w-0 max-w-[480px] flex-[1_1_280px] items-center gap-2.5 rounded-button border border-line-input bg-surface-2 px-3 text-left text-base text-muted hover:border-line-strong"
       >
         <Search size={16} aria-hidden="true" />
-        <span className="flex-1 truncate">Search stories, sources, posts…</span>
+        <span className="flex-1 truncate">
+          Search stories, sources, posts…<span className="sr-only"> Opens the command palette.</span>
+        </span>
         <span aria-hidden="true" className="rounded-[5px] border border-line-input bg-surface px-1.5 py-0.5 text-xs font-semibold text-ink-2 max-sm:hidden">
           {isMac ? "⌘K" : "Ctrl K"}
         </span>
@@ -116,7 +117,8 @@ export function TopBar({ showMenuButton }: { showMenuButton?: boolean }) {
         </span>
         <BellLink />
         <Menu.Root>
-          <Menu.Trigger aria-label={`Account and settings, ${user.displayName}`} className="flex h-11 items-center gap-2 rounded-button pl-1 pr-2 text-md font-semibold text-ink hover:bg-surface-2">
+          <Menu.Trigger className="flex h-11 items-center gap-2 rounded-button pl-1 pr-2 text-md font-semibold text-ink hover:bg-surface-2">
+            <span className="sr-only">Account and settings, {user.displayName}</span>
             <Avatar name={user.displayName} size={32} />
             <ChevronDown size={14} aria-hidden="true" />
           </Menu.Trigger>

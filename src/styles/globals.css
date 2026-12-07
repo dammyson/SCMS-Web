@@ -15,11 +15,12 @@
   h3 {
     text-wrap: balance;
   }
+  /* Links use teal-ink: teal-action is 4.4:1 on the off-white canvas, below the 4.5:1 floor. */
   a {
-    @apply text-teal-action underline-offset-2;
+    @apply text-teal-ink underline-offset-2;
   }
   a:hover {
-    @apply text-teal-hover;
+    @apply text-teal-hover underline;
   }
   button,
   [role="button"] {

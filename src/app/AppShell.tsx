@@ -7,6 +7,7 @@ import { PauseAllDialog, ResumeDialog } from "@/features/incident/PauseDialogs";
 import { useIsDesktop, useIsWide } from "@/lib/useMedia";
 import { useOnline } from "@/lib/useOnline";
 import type { RouteHandle } from "./router";
+import { MobileHeader } from "./shell/MobileHeader";
 import { MobileTabBar } from "./shell/MobileTabBar";
 import { ShellContext, type ShellApi } from "./shell/ShellContext";
 import { Sidebar } from "./shell/Sidebar";
@@ -81,7 +82,8 @@ export function AppShell() {
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           {!online && <OfflineBanner />}
-          <div className={handle.mobileChrome === "custom" ? "max-md:hidden" : undefined}>
+          <MobileHeader />
+          <div className="max-md:hidden">
             <TopBar showMenuButton={!desktop} />
           </div>
           <main id="main" tabIndex={-1} className="mx-auto w-full max-w-content flex-1 px-4 pb-24 pt-5 outline-none md:px-6 md:pb-10 lg:px-8 lg:pt-7">

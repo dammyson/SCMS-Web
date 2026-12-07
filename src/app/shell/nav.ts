@@ -7,7 +7,6 @@ import {
   Database,
   DollarSign,
   HeartPulse,
-  Home,
   Image,
   LayoutDashboard,
   LayoutTemplate,
@@ -87,7 +86,7 @@ export const NAV: NavGroup[] = [
 
 /** Mobile bottom tab bar (< 768 px): the mobile priorities. */
 export const MOBILE_TABS: NavItem[] = [
-  { key: "overview", label: "Home", to: "/", icon: Home },
+  { key: "overview", label: "Home", to: "/", icon: LayoutDashboard },
   { key: "stories", label: "Stories", to: "/stories", icon: BookOpen },
   { key: "approvals", label: "Approvals", to: "/approvals", icon: CheckSquare, count: "approvals" },
   { key: "queue", label: "Status", to: "/queue", icon: Send, count: "queue" },
