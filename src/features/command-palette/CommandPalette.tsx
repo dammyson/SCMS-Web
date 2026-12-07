@@ -276,7 +276,7 @@ export function CommandPalette({
                           aria-hidden="true"
                           className={cx(
                             "flex h-[30px] w-[30px] flex-none items-center justify-center rounded-[8px] bg-chip text-ink-2",
-                            "group-data-[selected=true]:bg-teal-action group-data-[selected=true]:text-white",
+                            "group-data-[selected=true]:bg-teal-action group-data-[selected=true]:text-on-action",
                           )}
                         >
                           <i.icon size={16} strokeWidth={2} />

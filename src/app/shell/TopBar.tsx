@@ -76,7 +76,7 @@ export function BellLink({ dark }: { dark?: boolean }) {
     >
       <Bell size={20} strokeWidth={1.8} aria-hidden="true" />
       {n > 0 && (
-        <span aria-hidden="true" className="tabular absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-white">
+        <span aria-hidden="true" className="tabular absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-on-action">
           {n > 99 ? "99+" : n}
         </span>
       )}

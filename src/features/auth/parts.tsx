@@ -151,4 +151,4 @@ export function Steps({ current }: { current: 1 | 2 | 3 }) {
 }
 
 export const authPrimary =
-  "flex h-[50px] w-full items-center justify-center gap-2 rounded-button bg-teal-action text-lg font-bold text-white hover:bg-teal-hover disabled:bg-teal-disabled";
+  "flex h-[50px] w-full items-center justify-center gap-2 rounded-button bg-teal-action text-lg font-bold text-on-action hover:bg-teal-hover disabled:bg-teal-disabled";

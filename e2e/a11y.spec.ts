@@ -83,9 +83,31 @@ test.describe("axe: zero serious/critical", () => {
   });
 
   // Mobile layouts (390 px): inbox, full-screen review, publishing status.
-  for (const path of ["/approvals", "/approvals/ap-1", "/queue", "/studio/dr-2041", "/calendar", "/notifications", "/settings/profile"]) {
+  for (const path of ["/approvals", "/approvals/ap-1", "/queue", "/studio/dr-2041", "/calendar", "/notifications", "/settings/profile", "/", "/news", "/stories", "/stories/ST-2041", "/accounts", "/sources"]) {
     test(`mobile ${path}`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
+      await signIn(page, USERS.priya, path);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(300);
+      await expectNoSeriousA11y(page);
+    });
+  }
+
+  // Tablet (rail/drawer sidebar, wrapped headers).
+  for (const path of ["/", "/news", "/stories/ST-2041", "/studio/dr-2041", "/approvals/ap-1", "/calendar", "/queue", "/accounts", "/sources"]) {
+    test(`1024 ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await signIn(page, USERS.priya, path);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(300);
+      await expectNoSeriousA11y(page);
+    });
+  }
+
+  // Dark theme tokens must keep contrast.
+  for (const path of ["/", "/news", "/stories/ST-2041", "/studio/dr-2041", "/approvals/ap-1", "/calendar", "/queue", "/accounts", "/sources", "/notifications", "/settings/appearance"]) {
+    test(`dark ${path}`, async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem("sm-appearance-v1", JSON.stringify({ theme: "dark", density: "comfortable", reduceMotion: false })));
       await signIn(page, USERS.priya, path);
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);

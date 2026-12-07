@@ -21,7 +21,7 @@ export function MobileHeader() {
   );
   const pillCls = cx(
     "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold",
-    paused ? "bg-danger-fg text-white" : "bg-on-dark-ok-bg text-on-dark-ok-fg",
+    paused ? "bg-danger-fg text-on-action" : "bg-on-dark-ok-bg text-on-dark-ok-fg",
   );
   return (
     <header className="sticky top-0 z-30 flex items-center gap-1 bg-graphite-900 px-2 py-2 text-white md:hidden">

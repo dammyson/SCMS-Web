@@ -106,6 +106,7 @@ export default {
         },
         swatch: { "dark-bg": v("swatch-dark-bg"), "dark-side": v("swatch-dark-side"), "dark-card": v("swatch-dark-card") },
         scrim: v("scrim"),
+        "on-action": v("on-action"),
       },
       fontFamily: { display: [v("font-display")], body: [v("font-body")] },
       borderRadius: {

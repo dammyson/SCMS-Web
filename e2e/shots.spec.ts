@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import { signIn, USERS } from "./helpers";
 
 // Visual-parity captures for side-by-side review with sports-media-handoff/design/screenshots.
-// Not assertions: run with `SHOTS=1 npx playwright test e2e/shots.spec.ts`; PNGs land in test-results/shots/.
+// Not assertions: run with `SHOTS=1 npx playwright test e2e/shots.spec.ts`; PNGs land in shots/.
 test.skip(!process.env.SHOTS, "set SHOTS=1 to capture parity screenshots");
 
 const DESKTOP: Array<[string, string, string?]> = [
@@ -42,7 +42,7 @@ for (const [name, path, extra] of DESKTOP) {
       await page.getByRole("alertdialog").waitFor();
     }
     await page.waitForTimeout(400);
-    await page.screenshot({ path: `test-results/shots/${name}.png`, fullPage: !extra });
+    await page.screenshot({ path: `shots/${name}.png`, fullPage: !extra });
   });
 }
 
@@ -52,6 +52,16 @@ for (const [name, path] of MOBILE) {
     await signIn(page, USERS.priya, path);
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(400);
-    await page.screenshot({ path: `test-results/shots/${name}.png`, fullPage: true });
+    await page.screenshot({ path: `shots/${name}.png`, fullPage: true });
+  });
+}
+
+for (const [name, path] of [["t-Overview", "/"], ["t-Studio", "/studio/dr-2041"], ["t-Queue", "/queue"], ["t-Approvals", "/approvals/ap-1"]] as const) {
+  test(`1024 ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await signIn(page, USERS.priya, path);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `shots/${name}.png`, fullPage: true });
   });
 }

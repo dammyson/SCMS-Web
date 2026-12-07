@@ -309,7 +309,7 @@ export function Component() {
       </ul>
       {partials}
       <div className="overflow-x-auto rounded-[16px] border border-line bg-surface">
-        <Table caption="Delivery jobs" columns={columns} rows={d.items} rowKey={(j) => j.id} className="min-w-[1000px]" />
+        <Table caption="Delivery jobs" columns={columns} rows={d.items} rowKey={(j) => j.id} className="min-w-[920px]" />
       </div>
       {unknownPanels}
       {dialogs}

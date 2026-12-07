@@ -16,11 +16,11 @@ export type ButtonVariant =
 export type ButtonSize = 32 | 36 | 40 | 44 | 46 | 50;
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-teal-action text-white hover:bg-teal-hover border border-transparent",
+  primary: "bg-teal-action text-on-action hover:bg-teal-hover border border-transparent",
   secondary: "bg-surface text-ink border border-line-input hover:bg-surface-2",
   outline: "bg-surface text-teal-action border border-teal-action hover:bg-teal-tint",
   destructive: "bg-surface text-danger-fg border border-danger-outline hover:bg-danger-tint",
-  danger: "bg-danger-fg text-white border border-transparent hover:opacity-90",
+  danger: "bg-danger-fg text-on-action border border-transparent hover:opacity-90",
   dark: "bg-graphite-900 text-white border border-transparent hover:bg-graphite-700",
   ghost: "bg-transparent text-ink border border-transparent hover:bg-surface-2",
   "ghost-danger": "bg-transparent text-danger-fg border border-transparent hover:bg-danger-tint",
@@ -100,9 +100,9 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
   { variant = "secondary", size = 44, icon, children, className, ...rest },
   ref,
 ) {
-  const hover = variant === "primary" || variant === "dark" || variant === "danger" ? "hover:text-white" : "";
+  const hover = variant === "dark" ? "hover:text-white" : variant === "primary" || variant === "danger" ? "hover:text-on-action" : "";
   return (
-    <Link ref={ref} className={buttonClass(variant, size, cx(hover, variant === "primary" || variant === "dark" ? "text-white" : "", className))} {...rest}>
+    <Link ref={ref} className={buttonClass(variant, size, cx(hover, variant === "dark" ? "text-white" : variant === "primary" || variant === "danger" ? "text-on-action" : "", className))} {...rest}>
       {icon}
       {children}
     </Link>

@@ -104,7 +104,7 @@ export function Component() {
         <ErrorState message="Overview didn't load. Other screens still work." onRetry={() => void q.refetch()} />
       ) : (
         <>
-          <section aria-label={`${RANGE_LABEL[range]} at a glance`} className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
+          <section aria-label={`${RANGE_LABEL[range]} at a glance`} className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
             <Kpi label="Ingested items" value={d.kpis.ingestedItems} sub={`from ${d.kpis.sourceCount} sources`} />
             <Kpi label="Unique stories" value={d.kpis.uniqueStories} sub={`${d.kpis.duplicatesGrouped} grouped as duplicates`} />
             <Kpi label="Pending approvals" value={d.kpis.pendingApprovals} sub={`${d.kpis.highPriority} high priority`} />

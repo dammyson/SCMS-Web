@@ -22,7 +22,7 @@ export function MobileTabBar({ active }: { active?: string }) {
                 <Icon size={22} strokeWidth={current ? 2 : 1.8} aria-hidden="true" />
                 {t.label}
                 {!!n && (
-                  <span className="tabular absolute left-1/2 top-1.5 ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-white">
+                  <span className="tabular absolute left-1/2 top-1.5 ml-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-on-action">
                     <span className="sr-only">, </span>
                     {n}
                   </span>

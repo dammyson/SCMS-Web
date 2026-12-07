@@ -138,6 +138,7 @@
   --gfx-grey-2: #a9adb3;
   --gfx-grey-3: #3a3d42;
   --gfx-text-2: #3a3d42;
+  --on-action: #ffffff;       /* text/icons on solid teal or red fills */
   /* Theme preview swatches (Settings → Appearance) */
   --swatch-dark-bg: #0e1012;
   --swatch-dark-side: #1b1e22;
@@ -145,6 +146,7 @@
 }
 
 [data-theme="dark"] {
+  --on-action: #0e1012;       /* bright dark-theme fills need dark text */
   --line-input: #3a3d42;
   --line-card: #2c3035;
   --line-dashed: #4a4e54;

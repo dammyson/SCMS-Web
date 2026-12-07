@@ -17,8 +17,8 @@ MSW 2 · Tailwind 3 on CSS variables · Radix · cmdk · lucide-react · RHF + Z
   read and mutate it. It persists to `sessionStorage`, so flows survive reloads in the browser.
   `?mockReset=1` resets the state, and tests reset it between runs.
 - **Session.** `POST /auth/login` sets the session in the mock DB. The UI has a `SessionProvider`, and
-  `/me` drives the current user and role. Dev role switcher: `?as=editor|approver|owner|analyst` (the
-  dev page also has one) to exercise §19 permissions. Mock credentials: any fixture email +
+  `/me` drives the current user and role. To exercise §19 permissions, sign in as a fixture user of
+  that role (Priya = approver, Marcus = owner, Dana/Lee = editor, Ana = analyst). Mock credentials: any fixture email +
   `correct-horse-7`; `locked@sportsmedia.example` → locked; a wrong password → error with attempts
   left; 2FA code `482019` (any 6 digits except `000000` passes).
 - **Responsiveness.** Sidebar: 240 px at >1280, 72 px rail at 1025–1280, off-canvas drawer at ≤1024 (top-bar
@@ -139,4 +139,4 @@ enforcement mirrors §19), `409` on stale autosave, small artificial latency, `?
 - [x] Phase 4: templates + Content Studio
 - [x] Phase 5: Approvals, Calendar, Queue, Accounts, Pause
 - [x] Phase 6: Settings, Notifications, Command palette, mobile 390
-- [ ] Phase 7: states hardening, Playwright journeys, axe on every route, visual parity pass, README
+- [x] Phase 7: states hardening, Playwright journeys, axe on every route, visual parity pass, README

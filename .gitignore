@@ -8,3 +8,4 @@ e2e/__screenshots__/actual
 .DS_Store
 .env
 .env.*
+shots/

@@ -94,7 +94,7 @@ export function ChipSelect({
                   className="flex min-h-[40px] items-center justify-between gap-3 rounded-input px-3 text-left text-base hover:bg-surface-2"
                 >
                   {o.label}
-                  <span aria-hidden="true" className={cx("flex h-[18px] w-[18px] items-center justify-center rounded-[4px] border-2", on ? "border-teal-action bg-teal-action text-white" : "border-line-strong")}>
+                  <span aria-hidden="true" className={cx("flex h-[18px] w-[18px] items-center justify-center rounded-[4px] border-2", on ? "border-teal-action bg-teal-action text-on-action" : "border-line-strong")}>
                     {on && <Check size={12} strokeWidth={3} />}
                   </span>
                 </button>
