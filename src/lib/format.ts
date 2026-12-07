@@ -89,3 +89,9 @@ export function captionCount(platform: Platform, text: string): { count: number;
 export const hashtagCount = (text: string) => (text.match(/#[\p{L}\p{N}_]+/gu) ?? []).length;
 
 export const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(" ");
+
+/** "X · @sportsmedia", "Instagram · sportsmedia", "Facebook Page · Sports Media". */
+export function channelName(a: { platform: string; displayName: string; handle: string }): string {
+  const name = a.platform === "instagram" ? "Instagram" : a.displayName;
+  return `${name} · ${a.handle.split(" · ")[0]}`;
+}

@@ -1,4 +1,4 @@
-import { getDb, currentUser, userById, logActivity } from "../db";
+import { getDb, currentUser, userById } from "../db";
 import { LOCKED_EMAIL, MOCK_PASSWORD } from "../fixtures.extra";
 import { route, json, fail, body, requireUser, isResponse, invalid, notFound } from "../util";
 import { now } from "../../lib/clock";
@@ -26,7 +26,6 @@ export const authHandlers = [
     D().failedLogins[key] = 0;
     const needs2fa = user.twoFactorEnabled || user.role === "approver" || user.role === "owner";
     D().session = { userId: user.id, stage: needs2fa ? "pending2fa" : "active", remember };
-    if (!needs2fa) logActivity(user, "signed in", { type: "user", id: user.id, label: user.displayName });
     return json({ requires2fa: needs2fa, user: needs2fa ? undefined : user, maskedEmail: mask(user.email) });
   }),
 
@@ -54,7 +53,6 @@ export const authHandlers = [
     s.stage = "active";
     s.trusted = !!trustDevice;
     const u = userById(s.userId)!;
-    logActivity(u, "signed in with two-step verification", { type: "user", id: u.id, label: u.displayName });
     return json({ user: u });
   }),
 

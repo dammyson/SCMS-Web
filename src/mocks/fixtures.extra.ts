@@ -136,9 +136,9 @@ export const extraStories: Story[] = [
   },
   {
     id: "ST-2042", title: "North City v Harbor Athletic preview", sport: "football", league: "Continental League", category: "preview",
-    status: "researching", confidence: 0.5, assigneeId: "u-dana", createdAt: t("10:20"), itemIds: [],
+    status: "researching", confidence: 0.5, assigneeId: "u-dana", createdAt: t("09:05"), itemIds: [],
     claims: [{ id: "c42-1", text: "North City host Harbor Athletic in Matchweek 16", state: "single_source", evidenceIds: ["e42-1"], note: "League Media only · awaiting club confirmation", excludedFromDrafts: true }],
-    evidence: [ev("e42-1", "src-leaguemedia", "League Media API", 1, "https://leaguemedia.example/f/cl-16-05", "Provisional fixture record.", "10:18", "facts_and_data")],
+    evidence: [ev("e42-1", "src-leaguemedia", "League Media API", 1, "https://leaguemedia.example/f/cl-16-05", "Provisional fixture record.", "09:03", "facts_and_data")],
   },
 ];
 
