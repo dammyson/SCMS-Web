@@ -136,7 +136,7 @@ enforcement mirrors §19), `409` on stale autosave, small artificial latency, `?
 - [x] Phase 1: design-system components + `/dev/components` + StatusBadge/Table tests
 - [x] Phase 2: AppShell + auth (login, register, 2FA), session, guards, permissions
 - [x] Phase 3: Overview, Live News, Story detail, Sources
-- [ ] Phase 4: templates + Content Studio
+- [x] Phase 4: templates + Content Studio
 - [ ] Phase 5: Approvals, Calendar, Queue, Accounts, Pause
 - [ ] Phase 6: Settings, Notifications, Command palette, mobile 390
 - [ ] Phase 7: states hardening, Playwright journeys, axe on every route, visual parity pass, README

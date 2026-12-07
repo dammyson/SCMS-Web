@@ -1,5 +1,5 @@
 // window.__mock — demo and e2e hooks for driving the mock backend from the console or Playwright.
-import { advanceClock, freezeClock, resetClock } from "../lib/clock";
+import { advanceClock, freezeClock, nowIso, resetClock } from "../lib/clock";
 import { getDb, persist, resetDb, tick } from "./db";
 import { clearFailRules, failNext, setOffline } from "./util";
 
@@ -36,7 +36,7 @@ export function installMockTools(): MockTools {
       if (!r) return;
       r.version = (r.version ?? 1) + 1;
       r.updatedBy = by;
-      r.updatedAt = new Date().toISOString();
+      r.updatedAt = nowIso();
       persist();
     },
     db: getDb,

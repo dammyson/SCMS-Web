@@ -260,7 +260,7 @@ export const createHandlers = [
     D().approvals.unshift(appr);
     logActivity(u, `submitted “${rev.headline}” for review`, { type: "draft", id: d.id, label: rev.headline });
     if (approver) notify([approver.id], { kind: "approvals", title: `${u.displayName} submitted for review:`, body: `“${rev.headline}”.`, action: { label: "Review", href: `/approvals/${appr.id}` } });
-    return json({ ...draftPayload(d), approval: appr }, 201);
+    return json({ ...draftPayload(d), approval: { ...appr, assigneeName: appr.assigneeId ? nameOf(appr.assigneeId) : undefined } }, 201);
   }),
 
   route("get", "/media", () => json({ items: D().media, nextCursor: null })),

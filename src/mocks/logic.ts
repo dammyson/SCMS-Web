@@ -1,6 +1,8 @@
 // Server-side editorial rules for the mock API: readiness, approval check tiles, draft generation
 // from verified claims only, and revision branching (editing a locked/approved revision).
-import { captionCount, hashtagCount, PLATFORM_LIMIT, CATEGORY_LABEL } from "../lib/format";
+import { captionCount, PLATFORM_LIMIT, CATEGORY_LABEL } from "../lib/format";
+import { validatePlatform } from "../lib/rules";
+export { validatePlatform };
 import { nowIso } from "../lib/clock";
 import { accountForPlatform, getDb, logActivity, nextId, storyById, userById } from "./db";
 import type { Category, Draft, PlatformVersion, Platform, ReadinessCheck, Revision, Story, TemplateId, User } from "../types/domain";
@@ -10,19 +12,6 @@ const D = getDb;
 export const usableClaims = (story: Story) => story.claims.filter((c) => c.state === "verified" && !c.excludedFromDrafts);
 export const excludedClaims = (story: Story) =>
   story.claims.filter((c) => c.state !== "verified" || c.excludedFromDrafts || (story.isRumor && c.state !== "verified"));
-
-export function validatePlatform(p: PlatformVersion, rev: Revision): PlatformVersion {
-  const { count } = captionCount(p.platform, p.caption);
-  const problems: string[] = [];
-  if (!p.caption.trim()) problems.push("Caption is empty");
-  if (count > PLATFORM_LIMIT[p.platform]) problems.push(`Caption is over the ${PLATFORM_LIMIT[p.platform].toLocaleString("en-GB")} limit`);
-  if (p.platform === "instagram") {
-    if (hashtagCount(p.caption) > 30) problems.push("More than 30 hashtags");
-    if (rev.creative?.render?.status !== "ready") problems.push("Instagram needs a rendered image");
-    if (!p.altText?.trim()) problems.push("Instagram needs alt text");
-  }
-  return { ...p, charCount: count, charLimit: PLATFORM_LIMIT[p.platform], valid: problems.length === 0, problems };
-}
 
 export function readiness(draft: Draft, rev: Revision): ReadinessCheck[] {
   const story = storyById(draft.storyId);

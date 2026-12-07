@@ -10,6 +10,7 @@ export const SHELL_ROUTES = [
   "/stories",
   "/stories/ST-2041",
   "/studio/dr-2041",
+  "/studio/dr-2036",
   "/studio/new",
   "/approvals",
   "/approvals/ap-1",
