@@ -182,6 +182,15 @@
   --gfx-grey-2: #a9adb3;
   --gfx-grey-3: #3a3d42;
   --gfx-text-2: #3a3d42;
+  /* SportFlux theme (fixed: the brand artwork's navy, red and stadium light) */
+  --sf-navy: #0b1638;
+  --sf-navy-deep: #040a1c;
+  --sf-blue: #1c3d8c;
+  --sf-light: #d6e6ff;
+  --sf-red: #e3061b;
+  --sf-red-dark: #8f0414;
+  --sf-pitch: #1e5a2b;
+  --sf-white: #ffffff;
   --on-action: #ffffff; /* text/icons on solid teal or red fills */
   /* Theme preview swatches (Settings → Appearance) */
   --swatch-dark-bg: #0e1012;

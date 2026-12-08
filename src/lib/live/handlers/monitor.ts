@@ -82,7 +82,7 @@ const PHRASES: Record<string, (s: Record<string, unknown>) => string> = {
   "social_account.resumed": () => "resumed an account",
 };
 
-const auditLabel = (a: BAudit): string =>
+export const auditLabel = (a: BAudit): string =>
   PHRASES[a.action]?.(a.summary ?? {}) ??
   `${a.action.split(".").pop()!.replace(/_/g, " ")} ${a.entity_type.replace(/_/g, " ")}`;
 

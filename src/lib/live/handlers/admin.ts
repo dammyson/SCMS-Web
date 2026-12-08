@@ -344,7 +344,8 @@ export const adminRoutes = [
     if (b.developingLabel !== undefined) out.developing_label = str(b.developingLabel) || "DEVELOPING";
     if (b.colours) {
       const { ink, accent, paper } = b.colours;
-      if (![ink, accent, paper].every((c) => HEX.test(c ?? ""))) invalid("Colours must be hex codes in the form #RRGGBB.");
+      if (![ink, accent, paper].every((c) => HEX.test(c ?? "")))
+        invalid("Colours must be hex codes in the form #RRGGBB.");
       out.colors = { primary: ink, accent, paper };
     }
     return toBrand(await bpatch<BBrand>("/brand-settings", out));

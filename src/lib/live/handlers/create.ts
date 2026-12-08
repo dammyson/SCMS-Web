@@ -280,7 +280,14 @@ function templateFields(t: TemplateId, f: Record<string, string>): Record<string
       string | number
     >;
   const num = (v?: string) => (v && /^-?\d+$/.test(v.trim()) ? Number(v.trim()) : v);
-  switch (t) {
+  // SportFlux designs share their classic counterpart's server fields.
+  const base: Partial<Record<TemplateId, TemplateId>> = {
+    sf_result: "full_time",
+    sf_breaking: "breaking",
+    sf_transfer: "transfer",
+    sf_matchday: "preview",
+  };
+  switch (base[t] ?? t) {
     case "full_time":
       return clean({
         home: f.home,

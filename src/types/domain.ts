@@ -315,7 +315,19 @@ export interface PublishingState {
 }
 
 // ─── Templates & media ───────────────────────────────────────────────────
-export type TemplateId = "full_time" | "breaking" | "transfer" | "preview" | "comparison" | "standings";
+export type TemplateId =
+  | "full_time"
+  | "breaking"
+  | "transfer"
+  | "preview"
+  | "comparison"
+  | "standings"
+  | "sf_result"
+  | "sf_breaking"
+  | "sf_transfer"
+  | "sf_matchday"
+  | "sf_quote"
+  | "sf_stat";
 
 export interface MediaAsset {
   id: ID;

@@ -327,6 +327,12 @@ export const TEMPLATE_FOR_SLUG: Record<string, TemplateId> = {
   transfer_v1: "transfer",
   preview_v1: "preview",
   comparison_v1: "comparison",
+  sf_result_v1: "sf_result",
+  sf_breaking_v1: "sf_breaking",
+  sf_transfer_v1: "sf_transfer",
+  sf_matchday_v1: "sf_matchday",
+  sf_quote_v1: "sf_quote",
+  sf_stat_v1: "sf_stat",
 };
 export const SLUG_FOR_TEMPLATE: Partial<Record<TemplateId, string>> = {
   full_time: "full_time_v1",
@@ -334,6 +340,12 @@ export const SLUG_FOR_TEMPLATE: Partial<Record<TemplateId, string>> = {
   transfer: "transfer_v1",
   preview: "preview_v1",
   comparison: "comparison_v1",
+  sf_result: "sf_result_v1",
+  sf_breaking: "sf_breaking_v1",
+  sf_transfer: "sf_transfer_v1",
+  sf_matchday: "sf_matchday_v1",
+  sf_quote: "sf_quote_v1",
+  sf_stat: "sf_stat_v1",
 };
 
 /**
@@ -380,6 +392,11 @@ export function templateSeeds(
       toClub: str(v.to),
     };
   }
+  // The SportFlux designs take the same facts as their classic counterparts.
+  seeds.sf_breaking = seeds.breaking;
+  if (seeds.full_time) seeds.sf_result = seeds.full_time;
+  if (seeds.preview) seeds.sf_matchday = seeds.preview;
+  if (seeds.transfer) seeds.sf_transfer = seeds.transfer;
   return seeds;
 }
 

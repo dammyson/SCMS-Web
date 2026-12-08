@@ -8,6 +8,8 @@ import "@fontsource/archivo/600.css";
 import "@fontsource/archivo/700.css";
 import "@fontsource/archivo/800.css";
 import "@fontsource/archivo/900.css";
+import "@fontsource/archivo/800-italic.css";
+import "@fontsource/archivo/900-italic.css";
 import "./styles/globals.css";
 import { App } from "./app/App";
 import { applyAppearance, loadAppearance } from "./lib/appearance";

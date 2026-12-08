@@ -11,10 +11,10 @@ export interface RouteHandle {
   mobileChrome?: "custom";
 }
 
-const placeholder = (key: string, title: string): RouteObject => ({
+const page = (key: string, title: string, lazy: RouteObject["lazy"]): RouteObject => ({
   path: key,
   handle: { nav: key, title } satisfies RouteHandle,
-  lazy: () => import("@/features/placeholders/PlaceholderPage"),
+  lazy,
 });
 
 export const routes: RouteObject[] = [
@@ -147,10 +147,10 @@ export const routes: RouteObject[] = [
             handle: { nav: "users", title: "Users & Roles" },
             lazy: () => import("@/features/users/UsersPage"),
           },
-          placeholder("activity", "Activity Log"),
-          placeholder("analytics", "Analytics"),
-          placeholder("health", "Integration Health"),
-          placeholder("usage", "Usage & Cost"),
+          page("activity", "Activity Log", () => import("@/features/activity/ActivityPage")),
+          page("analytics", "Analytics", () => import("@/features/analytics/AnalyticsPage")),
+          page("health", "Integration Health", () => import("@/features/health/HealthPage")),
+          page("usage", "Usage & Cost", () => import("@/features/usage/UsagePage")),
           {
             path: "dev/components",
             handle: { title: "Components" },

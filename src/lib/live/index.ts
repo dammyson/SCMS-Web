@@ -4,6 +4,7 @@ import { ApiError } from "@/lib/api";
 import { adminRoutes } from "./handlers/admin";
 import { authRoutes } from "./handlers/auth";
 import { createRoutes } from "./handlers/create";
+import { insightRoutes } from "./handlers/insights";
 import { monitorRoutes } from "./handlers/monitor";
 import { notificationRoutes } from "./handlers/notifications";
 import { peopleRoutes } from "./handlers/people";
@@ -16,6 +17,7 @@ const routes = [
   ...notificationRoutes,
   ...peopleRoutes,
   ...adminRoutes,
+  ...insightRoutes,
   ...publishRoutes,
   ...createRoutes,
   ...monitorRoutes,
