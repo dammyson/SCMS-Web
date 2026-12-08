@@ -3,7 +3,15 @@ import { useTz } from "@/lib/session";
 import { hhmm, zoneAbbr } from "@/lib/time";
 
 /** "10:24 CST" — the zone label is always present (smaller, muted). */
-export function Time({ at, className, zoneClassName }: { at: string; className?: string; zoneClassName?: string }) {
+export function Time({
+  at,
+  className,
+  zoneClassName,
+}: {
+  at: string;
+  className?: string;
+  zoneClassName?: string;
+}) {
   const tz = useTz();
   return (
     <time dateTime={at} className={cx("tabular whitespace-nowrap", className)}>

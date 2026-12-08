@@ -11,7 +11,11 @@ export function parseRenderData(raw: string | null): Fields {
     const v = JSON.parse(raw) as unknown;
     if (!v || typeof v !== "object") return {};
     // Only plain string fields are accepted: no markup, no layout instructions.
-    return Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([, x]) => typeof x === "string").map(([k, x]) => [k, (x as string).slice(0, 200)]));
+    return Object.fromEntries(
+      Object.entries(v as Record<string, unknown>)
+        .filter(([, x]) => typeof x === "string")
+        .map(([k, x]) => [k, (x as string).slice(0, 200)]),
+    );
   } catch {
     return {};
   }
@@ -34,7 +38,12 @@ export function Component() {
   return (
     <main>
       <h1 className="sr-only">{def?.name ?? "Unknown template"}</h1>
-      <TemplateRender templateId={template as TemplateId} ratio={ratio} fields={fields} imageUrl={imageUrl && /^(https:|data:image\/)/.test(imageUrl) ? imageUrl : undefined} />
+      <TemplateRender
+        templateId={template as TemplateId}
+        ratio={ratio}
+        fields={fields}
+        imageUrl={imageUrl && /^(https:|data:image\/)/.test(imageUrl) ? imageUrl : undefined}
+      />
     </main>
   );
 }

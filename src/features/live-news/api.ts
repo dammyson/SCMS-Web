@@ -16,6 +16,8 @@ export interface ItemsResponse {
   page: number;
   pageSize: number;
   newCount: number;
+  /** Authorized sources feeding the inbox. */
+  sourceCount?: number;
   failingSources: Array<{ id: string; name: string; lastSuccessAt?: string; lastError?: string }>;
   facets: { leagues: string[]; languages: string[]; assignees: Array<{ id: string; name: string }> };
 }

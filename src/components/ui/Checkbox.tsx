@@ -19,7 +19,18 @@ export interface CheckboxProps {
   description?: ReactNode;
 }
 
-export function Checkbox({ checked, onCheckedChange, label, ariaLabel, disabled, size = 18, tone = "teal", className, id: idProp, description }: CheckboxProps) {
+export function Checkbox({
+  checked,
+  onCheckedChange,
+  label,
+  ariaLabel,
+  disabled,
+  size = 18,
+  tone = "teal",
+  className,
+  id: idProp,
+  description,
+}: CheckboxProps) {
   const autoId = useId();
   const id = idProp ?? autoId;
   const box = (
@@ -39,7 +50,11 @@ export function Checkbox({ checked, onCheckedChange, label, ariaLabel, disabled,
       )}
     >
       <RCheckbox.Indicator className="text-white">
-        {checked === "indeterminate" ? <Minus size={14} strokeWidth={3} aria-hidden="true" /> : <Check size={14} strokeWidth={3} aria-hidden="true" />}
+        {checked === "indeterminate" ? (
+          <Minus size={14} strokeWidth={3} aria-hidden="true" />
+        ) : (
+          <Check size={14} strokeWidth={3} aria-hidden="true" />
+        )}
       </RCheckbox.Indicator>
     </RCheckbox.Root>
   );
@@ -47,7 +62,10 @@ export function Checkbox({ checked, onCheckedChange, label, ariaLabel, disabled,
   return (
     <div className={cx("flex items-start gap-2.5", className)}>
       <span className="pt-[2px]">{box}</span>
-      <label htmlFor={id} className={cx("cursor-pointer leading-snug", disabled && "cursor-not-allowed text-muted")}>
+      <label
+        htmlFor={id}
+        className={cx("cursor-pointer leading-snug", disabled && "cursor-not-allowed text-muted")}
+      >
         {label}
         {description && <span className="block text-sm text-muted">{description}</span>}
       </label>
@@ -82,11 +100,20 @@ export function Switch({ checked, onCheckedChange, label, showState, size = "md"
         <RSwitch.Thumb
           className={cx(
             "block rounded-full bg-white shadow transition-transform",
-            sm ? "h-3.5 w-3.5 translate-x-[2px] data-[state=checked]:translate-x-[14px]" : "h-[22px] w-[22px] translate-x-[3px] data-[state=checked]:translate-x-[21px]",
+            sm
+              ? "h-3.5 w-3.5 translate-x-[2px] data-[state=checked]:translate-x-[14px]"
+              : "h-[22px] w-[22px] translate-x-[3px] data-[state=checked]:translate-x-[21px]",
           )}
         />
       </RSwitch.Root>
-      {showState && <span className={cx("text-md font-semibold", checked ? "text-ok-fg" : "text-muted")} aria-hidden="true">{checked ? "On" : "Off"}</span>}
+      {showState && (
+        <span
+          className={cx("text-md font-semibold", checked ? "text-ok-fg" : "text-muted")}
+          aria-hidden="true"
+        >
+          {checked ? "On" : "Off"}
+        </span>
+      )}
     </span>
   );
 }
@@ -118,7 +145,13 @@ export function RadioCards<T extends string>({
   disabled?: boolean;
 }) {
   return (
-    <RRadio.Root value={value} onValueChange={(v) => onValueChange(v as T)} aria-label={label} className={className} disabled={disabled}>
+    <RRadio.Root
+      value={value}
+      onValueChange={(v) => onValueChange(v as T)}
+      aria-label={label}
+      className={className}
+      disabled={disabled}
+    >
       {options.map((o) => {
         const sel = o.value === value;
         return (
@@ -132,7 +165,13 @@ export function RadioCards<T extends string>({
               itemClassName,
             )}
           >
-            <span className={cx("mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2", sel ? "border-teal-action" : "border-line-strong")} aria-hidden="true">
+            <span
+              className={cx(
+                "mt-[3px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2",
+                sel ? "border-teal-action" : "border-line-strong",
+              )}
+              aria-hidden="true"
+            >
               <RRadio.Indicator className="h-2 w-2 rounded-full bg-teal-action" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1.5">

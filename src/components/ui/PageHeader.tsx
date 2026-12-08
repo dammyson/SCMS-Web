@@ -22,11 +22,24 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <div className={cx("flex flex-wrap justify-between gap-4", align === "end" ? "items-end" : "items-center", className)}>
+    <div
+      className={cx(
+        "flex flex-wrap justify-between gap-4",
+        align === "end" ? "items-end" : "items-center",
+        className,
+      )}
+    >
       <div className="flex min-w-0 flex-col gap-1.5">
         {breadcrumb}
         {eyebrow && <p className="eyebrow m-0">{eyebrow}</p>}
-        <h1 className={cx("m-0 font-display font-extrabold tracking-[-0.01em]", size === "h1" ? "text-[28px] leading-tight md:text-h1" : "text-[26px] leading-tight")}>{title}</h1>
+        <h1
+          className={cx(
+            "m-0 font-display font-extrabold tracking-[-0.01em]",
+            size === "h1" ? "text-[28px] leading-tight md:text-h1" : "text-[26px] leading-tight",
+          )}
+        >
+          {title}
+        </h1>
         {subtitle && <p className="m-0 text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

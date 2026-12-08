@@ -1,4 +1,14 @@
-import type { ApprovalRequest, Claim, Evidence, Platform, ReadinessCheck, Revision, ScheduledPost, SocialAccount, StoryStatus } from "@/types/domain";
+import type {
+  ApprovalRequest,
+  Claim,
+  Evidence,
+  Platform,
+  ReadinessCheck,
+  Revision,
+  ScheduledPost,
+  SocialAccount,
+  StoryStatus,
+} from "@/types/domain";
 
 export type ApprovalFilter = "mine" | "all" | "changes" | "high";
 
@@ -28,7 +38,15 @@ export interface ApprovalDetail extends ApprovalRequest {
   assigneeName?: string;
   decidedByName?: string;
   revision?: Revision;
-  story?: { id: string; title: string; status: StoryStatus; confidence: number; league: string; claims: Claim[]; evidence: Evidence[] };
+  story?: {
+    id: string;
+    title: string;
+    status: StoryStatus;
+    confidence: number;
+    league: string;
+    claims: Claim[];
+    evidence: Evidence[];
+  };
   tiles: ApprovalTile[];
   checks: ReadinessCheck[];
   scheduled?: ScheduledPost;
@@ -39,6 +57,14 @@ export type AccountView = SocialAccount & { failedCount: number; waitingCount: n
 export const approvalKey = (id: string) => ["approval", id] as const;
 export const inboxKey = (f: ApprovalFilter) => ["approvals", f] as const;
 
-export const REJECT_REASONS = ["Unverified claim", "Rights not cleared", "Off-brand tone", "Duplicate of existing post", "Factual error", "Other"];
+export const REJECT_REASONS = [
+  "Unverified claim",
+  "Rights not cleared",
+  "Off-brand tone",
+  "Duplicate of existing post",
+  "Factual error",
+  "Other",
+];
 
-export const targetsShort = (ts: Platform[]) => ts.map((t) => ({ x: "X", instagram: "IG", facebook: "FB" })[t]).join(" · ");
+export const targetsShort = (ts: Platform[]) =>
+  ts.map((t) => ({ x: "X", instagram: "IG", facebook: "FB" })[t]).join(" · ");

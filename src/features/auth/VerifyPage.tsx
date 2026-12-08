@@ -29,7 +29,10 @@ export function Component() {
     if (recovery === null && code.length < 6) return setError("Enter all 6 digits.");
     setBusy(true);
     try {
-      const r = await post<{ user: User }>("/auth/2fa/verify", recovery !== null ? { recoveryCode: recovery, trustDevice: trust } : { code, trustDevice: trust });
+      const r = await post<{ user: User }>(
+        "/auth/2fa/verify",
+        recovery !== null ? { recoveryCode: recovery, trustDevice: trust } : { code, trustDevice: trust },
+      );
       qc.setQueryData(meKey, r.user);
       navigate(safeNext(sp.get("next")), { replace: true });
     } catch (err) {
@@ -42,8 +45,16 @@ export function Component() {
 
   return (
     <AuthCardLayout>
-      <form noValidate onSubmit={submit} aria-labelledby="tf-h" className="flex flex-col gap-5 rounded-sheet border border-line bg-surface p-6 sm:p-8">
-        <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center self-start rounded-[16px] bg-teal-tint text-teal-action">
+      <form
+        noValidate
+        onSubmit={submit}
+        aria-labelledby="tf-h"
+        className="flex flex-col gap-5 rounded-sheet border border-line bg-surface p-6 sm:p-8"
+      >
+        <span
+          aria-hidden="true"
+          className="flex h-14 w-14 items-center justify-center self-start rounded-[16px] bg-teal-tint text-teal-action"
+        >
           <ShieldCheck size={28} />
         </span>
         <div className="flex flex-col gap-2">
@@ -53,7 +64,9 @@ export function Component() {
           <p className="m-0 leading-normal text-muted">
             {recovery === null ? (
               <>
-                Open your authenticator app for <strong className="text-ink">Sports Media · {pending?.maskedEmail ?? "your account"}</strong>. Required for everyone who can approve or publish.
+                Open your authenticator app for{" "}
+                <strong className="text-ink">Sports Media · {pending?.maskedEmail ?? "your account"}</strong>.
+                Required for everyone who can approve or publish.
               </>
             ) : (
               "Each recovery code works once. You saved them when you set up two-step verification."
@@ -61,7 +74,10 @@ export function Component() {
           </p>
         </div>
         {error && (
-          <div role="alert" className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink">
+          <div
+            role="alert"
+            className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink"
+          >
             {error}
           </div>
         )}
@@ -69,7 +85,17 @@ export function Component() {
           <CodeInput value={code} onChange={setCode} invalid={!!error} autoFocus />
         ) : (
           <Field label="Recovery code" hint="Looks like ABCD-1234">
-            {(p) => <Input {...p} value={recovery} onChange={(e) => setRecovery(e.target.value.toUpperCase())} inputSize={46} autoComplete="off" spellCheck={false} className="font-mono tracking-[0.08em]" />}
+            {(p) => (
+              <Input
+                {...p}
+                value={recovery}
+                onChange={(e) => setRecovery(e.target.value.toUpperCase())}
+                inputSize={46}
+                autoComplete="off"
+                spellCheck={false}
+                className="font-mono tracking-[0.08em]"
+              />
+            )}
           </Field>
         )}
         <Checkbox checked={trust} onCheckedChange={setTrust} label="Trust this browser for 30 days" />

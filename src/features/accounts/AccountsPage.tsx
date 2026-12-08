@@ -49,7 +49,8 @@ export function Component() {
     void qc.invalidateQueries({ queryKey: qk.publishing });
   };
   const op = useMutation({
-    mutationFn: ({ a, action }: { a: AccountView; action: "test" | "reconnect" | "pause" | "resume" }) => post<OpResult>(`/accounts/${a.id}/${action}`),
+    mutationFn: ({ a, action }: { a: AccountView; action: "test" | "reconnect" | "pause" | "resume" }) =>
+      post<OpResult>(`/accounts/${a.id}/${action}`),
     onSuccess: (r, { a, action }) => {
       refresh();
       setResults((x) => ({ ...x, [a.id]: { ok: r.ok, message: r.message } }));
@@ -57,7 +58,11 @@ export function Component() {
         setReconnect(null);
         if (params.has("reconnect")) setParams({}, { replace: true });
       }
-      toast({ title: r.message, tone: r.ok ? undefined : "error", body: action === "reconnect" ? "Retry the failed targets from the Publish Queue." : undefined });
+      toast({
+        title: r.message,
+        tone: r.ok ? undefined : "error",
+        body: action === "reconnect" ? "Retry the failed targets from the Publish Queue." : undefined,
+      });
     },
     onError: (e, { a }) => setResults((x) => ({ ...x, [a.id]: { ok: false, message: errorMessage(e) } })),
   });
@@ -66,7 +71,10 @@ export function Component() {
     onSuccess: (r, a) => {
       setDisconnect(null);
       refresh();
-      toast({ title: `${channelName(a)} disconnected`, body: `${plural(r.cancelled, "scheduled post")} cancelled for this account.` });
+      toast({
+        title: `${channelName(a)} disconnected`,
+        body: `${plural(r.cancelled, "scheduled post")} cancelled for this account.`,
+      });
     },
   });
   const connect = useMutation({
@@ -74,7 +82,10 @@ export function Component() {
     onSuccess: (_r, p) => {
       setConnectOpen(false);
       refresh();
-      toast({ title: `${PLATFORM_LABEL[p]} connected`, body: "Run Test connection before scheduling to it." });
+      toast({
+        title: `${PLATFORM_LABEL[p]} connected`,
+        body: "Run Test connection before scheduling to it.",
+      });
     },
   });
 
@@ -88,7 +99,12 @@ export function Component() {
         subtitle="Connected through each platform’s official API. Secrets are never shown here."
         actions={
           isOwner && (
-            <Button variant="primary" size={44} className="rounded-[10px] px-[18px]" onClick={() => setConnectOpen(true)}>
+            <Button
+              variant="primary"
+              size={44}
+              className="rounded-[10px] px-[18px]"
+              onClick={() => setConnectOpen(true)}
+            >
               + Connect account
             </Button>
           )
@@ -119,7 +135,17 @@ export function Component() {
             />
           ))}
           {missing.map((p) => (
-            <EmptyState key={p} title={`${PLATFORM_LABEL[p]} isn’t connected`} action={isOwner ? <Button size={40} onClick={() => setConnectOpen(true)}>Connect {PLATFORM_LABEL[p]}</Button> : undefined}>
+            <EmptyState
+              key={p}
+              title={`${PLATFORM_LABEL[p]} isn’t connected`}
+              action={
+                isOwner ? (
+                  <Button size={40} onClick={() => setConnectOpen(true)}>
+                    Connect {PLATFORM_LABEL[p]}
+                  </Button>
+                ) : undefined
+              }
+            >
               Posts can’t target {PLATFORM_LABEL[p]} until an Owner connects it.
             </EmptyState>
           ))}
@@ -139,7 +165,11 @@ export function Component() {
               ]
             : []
         }
-        acknowledge={disconnect ? `I understand ${plural(disconnect.scheduledCount, "scheduled post")} will be cancelled` : undefined}
+        acknowledge={
+          disconnect
+            ? `I understand ${plural(disconnect.scheduledCount, "scheduled post")} will be cancelled`
+            : undefined
+        }
         confirmLabel="Disconnect"
         cancelLabel="Keep connected"
         onConfirm={() => disconnect && remove.mutate(disconnect)}
@@ -157,28 +187,61 @@ export function Component() {
         }}
         width={480}
         title={reconnect ? `Reconnect ${PLATFORM_LABEL[reconnect.platform]}` : "Reconnect"}
-        description={reconnect ? `You’ll sign in to ${PLATFORM_LABEL[reconnect.platform]} and approve access for ${reconnect.handle.split(" · ")[0]}. The new token is stored in the vault; it’s never shown here.` : undefined}
+        description={
+          reconnect
+            ? `You’ll sign in to ${PLATFORM_LABEL[reconnect.platform]} and approve access for ${reconnect.handle.split(" · ")[0]}. The new token is stored in the vault; it’s never shown here.`
+            : undefined
+        }
         footer={
           <>
             <DialogClose asChild>
               <Button size={44}>Cancel</Button>
             </DialogClose>
-            <Button size={44} variant="primary" loading={op.isPending} onClick={() => reconnect && op.mutate({ a: reconnect, action: "reconnect" })}>
+            <Button
+              size={44}
+              variant="primary"
+              loading={op.isPending}
+              onClick={() => reconnect && op.mutate({ a: reconnect, action: "reconnect" })}
+            >
               Continue to {reconnect ? PLATFORM_LABEL[reconnect.platform] : "platform"}
             </Button>
           </>
         }
       >
-        <p className="m-0 text-md text-muted">In this build the platform sign-in is simulated by the mock API.</p>
+        <p className="m-0 text-md text-muted">
+          {reconnect ? PLATFORM_LABEL[reconnect.platform] : "The platform"}’s sign-in opens in a new window.
+          Approve access there, then close it to come back.
+        </p>
       </Dialog>
 
-      <ConnectDialog open={connectOpen} onOpenChange={setConnectOpen} missing={missing} pending={connect.isPending} error={connect.error ? errorMessage(connect.error) : undefined} onConnect={(p) => connect.mutate(p)} />
+      <ConnectDialog
+        open={connectOpen}
+        onOpenChange={setConnectOpen}
+        missing={missing}
+        pending={connect.isPending}
+        error={connect.error ? errorMessage(connect.error) : undefined}
+        onConnect={(p) => connect.mutate(p)}
+      />
     </div>
   );
 }
 Component.displayName = "AccountsPage";
 
-function ConnectDialog({ open, onOpenChange, missing, pending, error, onConnect }: { open: boolean; onOpenChange: (o: boolean) => void; missing: Platform[]; pending: boolean; error?: string; onConnect: (p: Platform) => void }) {
+function ConnectDialog({
+  open,
+  onOpenChange,
+  missing,
+  pending,
+  error,
+  onConnect,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  missing: Platform[];
+  pending: boolean;
+  error?: string;
+  onConnect: (p: Platform) => void;
+}) {
   const [p, setP] = useState<Platform | "">("");
   return (
     <Dialog
@@ -195,7 +258,13 @@ function ConnectDialog({ open, onOpenChange, missing, pending, error, onConnect 
           <DialogClose asChild>
             <Button size={44}>Cancel</Button>
           </DialogClose>
-          <Button size={44} variant="primary" disabled={!p} loading={pending} onClick={() => p && onConnect(p)}>
+          <Button
+            size={44}
+            variant="primary"
+            disabled={!p}
+            loading={pending}
+            onClick={() => p && onConnect(p)}
+          >
             Continue{p ? ` to ${PLATFORM_LABEL[p]}` : ""}
           </Button>
         </>
@@ -203,11 +272,27 @@ function ConnectDialog({ open, onOpenChange, missing, pending, error, onConnect 
     >
       <div className="flex flex-col gap-3">
         {missing.length === 0 ? (
-          <p className="m-0 text-muted">X, Instagram and Facebook are all connected. Disconnect one first to connect a different account.</p>
+          <p className="m-0 text-muted">
+            X, Instagram and Facebook are all connected. Disconnect one first to connect a different account.
+          </p>
         ) : (
-          <RadioCards<Platform> label="Platform" value={p || missing[0]!} onValueChange={setP} className="flex flex-col gap-2" options={PLATFORMS.map((x) => ({ value: x, label: PLATFORM_LABEL[x], description: missing.includes(x) ? undefined : "Already connected", disabled: !missing.includes(x) }))} />
+          <RadioCards<Platform>
+            label="Platform"
+            value={p || missing[0]!}
+            onValueChange={setP}
+            className="flex flex-col gap-2"
+            options={PLATFORMS.map((x) => ({
+              value: x,
+              label: PLATFORM_LABEL[x],
+              description: missing.includes(x) ? undefined : "Already connected",
+              disabled: !missing.includes(x),
+            }))}
+          />
         )}
-        <p className="m-0 text-md text-muted">In this build the platform sign-in is simulated by the mock API.</p>
+        <p className="m-0 text-md text-muted">
+          The platform’s sign-in opens in a new window. Approve access there, then close it to come back.
+          Allow pop-ups for this site if nothing opens.
+        </p>
         {error && (
           <p role="alert" className="m-0 rounded-card bg-danger-bg px-3.5 py-2.5 text-md text-danger-ink">
             {error}

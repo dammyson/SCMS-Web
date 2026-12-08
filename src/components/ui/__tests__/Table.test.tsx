@@ -32,7 +32,11 @@ function Harness({ onOpen }: { onOpen?: (id: string) => void }) {
   );
 }
 
-const names = () => screen.getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[1]!.textContent);
+const names = () =>
+  screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((r) => within(r).getAllByRole("cell")[1]!.textContent);
 
 describe("Table", () => {
   it("sorts with header buttons and exposes aria-sort", async () => {

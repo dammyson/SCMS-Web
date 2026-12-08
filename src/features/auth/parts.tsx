@@ -5,7 +5,14 @@ import { cx } from "@/lib/format";
 
 export function Mark({ size = 34, dark = true }: { size?: 34 | 40; dark?: boolean }) {
   return (
-    <span aria-hidden="true" className={cx("flex items-center justify-center", size === 40 ? "h-10 w-10 rounded-[11px]" : "h-[34px] w-[34px] rounded-[10px]", dark ? "bg-graphite-900" : "bg-teal-brand")}>
+    <span
+      aria-hidden="true"
+      className={cx(
+        "flex items-center justify-center",
+        size === 40 ? "h-10 w-10 rounded-[11px]" : "h-[34px] w-[34px] rounded-[10px]",
+        dark ? "bg-graphite-900" : "bg-teal-brand",
+      )}
+    >
       <svg width={size === 40 ? 24 : 20} height={size === 40 ? 24 : 20} viewBox="0 0 24 24">
         <path d="M4 4h7v16H4z" className={dark ? "fill-teal-brand" : "fill-graphite-900"} />
         <path d="M14 4h6v7h-6z" className="fill-gfx-white" />
@@ -18,7 +25,10 @@ export function Mark({ size = 34, dark = true }: { size?: 34 | 40; dark?: boolea
 export function AuthCardLayout({ children, width = 460 }: { children: ReactNode; width?: number }) {
   return (
     <div className="flex min-h-dvh flex-col items-center gap-7 bg-canvas px-5 pb-16 pt-10">
-      <Link to="/login" className="flex items-center gap-2.5 font-display text-h2 font-extrabold text-ink no-underline hover:text-ink">
+      <Link
+        to="/login"
+        className="flex items-center gap-2.5 font-display text-h2 font-extrabold text-ink no-underline hover:text-ink"
+      >
         <Mark />
         Sports Media
       </Link>
@@ -30,7 +40,19 @@ export function AuthCardLayout({ children, width = 460 }: { children: ReactNode;
 }
 
 /** Six single-digit inputs: auto-advance, paste fills all, Backspace moves back. */
-export function CodeInput({ value, onChange, invalid, label = "Verification code", autoFocus }: { value: string; onChange: (v: string) => void; invalid?: boolean; label?: string; autoFocus?: boolean }) {
+export function CodeInput({
+  value,
+  onChange,
+  invalid,
+  label = "Verification code",
+  autoFocus,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  invalid?: boolean;
+  label?: string;
+  autoFocus?: boolean;
+}) {
   const refs = useRef<Array<HTMLInputElement | null>>([]);
   const digits = Array.from({ length: 6 }, (_, i) => value[i] ?? "");
   const setAt = (i: number, d: string) => {
@@ -85,7 +107,11 @@ export function CodeInput({ value, onChange, invalid, label = "Verification code
             }}
             className={cx(
               "tabular h-[60px] min-w-0 rounded-[12px] bg-surface text-center font-display text-[26px] font-extrabold text-ink",
-              invalid ? "border-2 border-danger-fg" : d ? "border-2 border-teal-action" : "border border-line-strong",
+              invalid
+                ? "border-2 border-danger-fg"
+                : d
+                  ? "border-2 border-teal-action"
+                  : "border border-line-strong",
             )}
           />
         ))}
@@ -118,7 +144,13 @@ export function PasswordStrength({ password, id }: { password: string; id: strin
           const ok = r.test(password);
           return (
             <li key={r.t} className={cx("flex items-center gap-2", ok ? "text-ok-fg" : "text-muted")}>
-              <span aria-hidden="true" className={cx("flex h-4 w-4 items-center justify-center rounded-full text-white", ok ? "bg-ok-fg" : "bg-line-strong")}>
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "flex h-4 w-4 items-center justify-center rounded-full text-white",
+                  ok ? "bg-ok-fg" : "bg-line-strong",
+                )}
+              >
                 {ok && <Check size={10} strokeWidth={4} />}
               </span>
               {r.t}
@@ -139,8 +171,15 @@ export function Steps({ current }: { current: 1 | 2 | 3 }) {
         const done = i + 1 < current;
         const on = i + 1 === current;
         return (
-          <li key={n} aria-current={on ? "step" : undefined} className={cx("flex flex-1 flex-col gap-1.5", on || done ? "text-teal-ink" : "text-muted")}>
-            <span aria-hidden="true" className={cx("h-1 rounded-full", on || done ? "bg-teal-action" : "bg-line")} />
+          <li
+            key={n}
+            aria-current={on ? "step" : undefined}
+            className={cx("flex flex-1 flex-col gap-1.5", on || done ? "text-teal-ink" : "text-muted")}
+          >
+            <span
+              aria-hidden="true"
+              className={cx("h-1 rounded-full", on || done ? "bg-teal-action" : "bg-line")}
+            />
             {i + 1} · {n}
             {done && <span className="sr-only"> (done)</span>}
           </li>

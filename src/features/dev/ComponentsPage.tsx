@@ -59,15 +59,25 @@ export function Component() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader eyebrow="Developer" title="Components" subtitle="Every primitive from the design system, in its states." />
+      <PageHeader
+        eyebrow="Developer"
+        title="Components"
+        subtitle="Every primitive from the design system, in its states."
+      />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
-        <section aria-labelledby="brand-h" className="flex flex-col justify-between gap-10 rounded-sheet bg-graphite-900 p-7 text-white">
+        <section
+          aria-labelledby="brand-h"
+          className="flex flex-col justify-between gap-10 rounded-sheet bg-graphite-900 p-7 text-white"
+        >
           <h2 id="brand-h" className="sr-only">
             Brand
           </h2>
           <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-teal-brand">
+            <span
+              aria-hidden="true"
+              className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] bg-teal-brand"
+            >
               <svg width="30" height="30" viewBox="0 0 24 24">
                 <path d="M4 4h7v16H4z" className="fill-graphite-900" />
                 <path d="M14 4h6v7h-6z" className="fill-gfx-white" />
@@ -79,9 +89,12 @@ export function Component() {
             </span>
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold uppercase tracking-label text-teal-brand">Proposed identity · “Halfspace”</span>
+            <span className="text-xs font-semibold uppercase tracking-label text-teal-brand">
+              Proposed identity · “Halfspace”
+            </span>
             <p className="m-0 leading-normal text-nav-text">
-              The mark is a tall block and a small square: one verified fact, one fresh update. Graphite and off-white carry the news; teal is reserved for actions and the brand accent.
+              The mark is a tall block and a small square: one verified fact, one fresh update. Graphite and
+              off-white carry the news; teal is reserved for actions and the brand accent.
             </p>
           </div>
         </section>
@@ -136,7 +149,10 @@ export function Component() {
                 ))}
               </div>
             </div>
-            <p className="m-0 text-sm text-muted">Dot shape carries meaning without color: circle = ok / neutral, rounded square = in progress or needs a look, square = failure or dispute.</p>
+            <p className="m-0 text-sm text-muted">
+              Dot shape carries meaning without color: circle = ok / neutral, rounded square = in progress or
+              needs a look, square = failure or dispute.
+            </p>
           </div>
         </Card>
       </div>
@@ -218,14 +234,25 @@ export function Component() {
         <Card>
           <CardHeader title="Empty, loading, error" />
           <div className="mt-3 flex flex-col gap-3">
-            <EmptyState title="No stories match these filters">Sources synced 2 min ago. Widen freshness or clear filters.</EmptyState>
+            <EmptyState title="No stories match these filters">
+              Sources synced 2 min ago. Widen freshness or clear filters.
+            </EmptyState>
             <SkeletonCard />
             <ForbiddenInline message="The server refused (403). Ask an Owner to change your role." />
             <ErrorState onRetry={() => undefined} />
             <Alert tone="warn" title="Harbor Athletic feed is failing." live="none">
               Its items may be missing here.
             </Alert>
-            <Button onClick={() => toast({ title: "Draft saved · revision 3", action: { label: "Undo", onClick: () => undefined } })}>Show toast</Button>
+            <Button
+              onClick={() =>
+                toast({
+                  title: "Draft saved · revision 3",
+                  action: { label: "Undo", onClick: () => undefined },
+                })
+              }
+            >
+              Show toast
+            </Button>
           </div>
         </Card>
         <Card>
@@ -275,7 +302,11 @@ export function Component() {
               columns={[
                 { key: "source", header: "Source", sortable: true, cell: (r) => r.source },
                 { key: "tier", header: "Tier", sortable: true, cell: (r) => `Tier ${r.tier}` },
-                { key: "status", header: "Status", cell: (r) => <StatusBadge domain="delivery" status={r.status} /> },
+                {
+                  key: "status",
+                  header: "Status",
+                  cell: (r) => <StatusBadge domain="delivery" status={r.status} />,
+                },
               ]}
               rows={sortRows(ROWS, sort, (r, k) => (k === "tier" ? r.tier : r.source))}
               rowKey={(r) => r.id}
@@ -292,7 +323,13 @@ export function Component() {
         </Tabs>
       </Card>
 
-      <Dialog open={dialog} onOpenChange={setDialog} title="Example dialog" description="Focus is trapped; Esc closes and focus returns to the button." footer={<Button onClick={() => setDialog(false)}>Close</Button>}>
+      <Dialog
+        open={dialog}
+        onOpenChange={setDialog}
+        title="Example dialog"
+        description="Focus is trapped; Esc closes and focus returns to the button."
+        footer={<Button onClick={() => setDialog(false)}>Close</Button>}
+      >
         <p className="m-0">Dialog body.</p>
       </Dialog>
       <ConfirmDialog

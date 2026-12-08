@@ -40,8 +40,15 @@ export function ScoreCardPreview({
 }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   return (
-    <div ref={ref} role="img" aria-label={label} className={cx("w-full overflow-hidden rounded-[10px]", className)}>
-      {w > 0 && <ScaledTemplate width={w} templateId={templateId} ratio={ratio} fields={fields} imageUrl={imageUrl} />}
+    <div
+      ref={ref}
+      role="img"
+      aria-label={label}
+      className={cx("w-full overflow-hidden rounded-[10px]", className)}
+    >
+      {w > 0 && (
+        <ScaledTemplate width={w} templateId={templateId} ratio={ratio} fields={fields} imageUrl={imageUrl} />
+      )}
     </div>
   );
 }
@@ -65,7 +72,10 @@ export function PlatformPreview({
   return (
     <div className="flex flex-col gap-2.5 rounded-card border border-line p-3.5">
       <div className="flex items-center gap-2.5">
-        <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-graphite-900">
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-graphite-900"
+        >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M4 4h7v16H4z" className="fill-teal-brand" />
             <path d="M14 4h6v7h-6z" className="fill-gfx-white" />
@@ -76,9 +86,17 @@ export function PlatformPreview({
           <span className="truncate text-sm text-muted">{handle}</span>
         </span>
       </div>
-      <p className="m-0 whitespace-pre-line break-words text-base leading-[1.5] text-ink">{caption || <span className="text-muted">No caption yet</span>}</p>
+      <p className="m-0 whitespace-pre-line break-words text-base leading-[1.5] text-ink">
+        {caption || <span className="text-muted">No caption yet</span>}
+      </p>
       {media}
-      {meta && <span className={cx("text-sm", metaTone === "danger" ? "font-semibold text-danger-fg" : "text-muted")}>{meta}</span>}
+      {meta && (
+        <span
+          className={cx("text-sm", metaTone === "danger" ? "font-semibold text-danger-fg" : "text-muted")}
+        >
+          {meta}
+        </span>
+      )}
     </div>
   );
 }

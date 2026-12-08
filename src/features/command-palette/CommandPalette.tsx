@@ -32,7 +32,12 @@ interface Item {
 }
 
 /** Approval request status → the reviewer-facing label used across the app. */
-const POST_STATUS: Record<string, string> = { pending: "In review", approved: "Approved", changes_requested: "Changes requested", rejected: "Rejected" };
+const POST_STATUS: Record<string, string> = {
+  pending: "In review",
+  approved: "Approved",
+  changes_requested: "Changes requested",
+  rejected: "Rejected",
+};
 
 const ROLE_LABEL: Record<Role, string> = {
   owner: "Owner",
@@ -159,9 +164,10 @@ export function CommandPalette({
         id: `p-${p.id}`,
         group: "Posts",
         label: p.title,
-        meta: [POST_STATUS[p.status] ?? statusMeta("draft", p.status).label, p.targets.map((t) => PLATFORM_LABEL[t]).join(", ")].join(
-          " · ",
-        ),
+        meta: [
+          POST_STATUS[p.status] ?? statusMeta("draft", p.status).label,
+          p.targets.map((t) => PLATFORM_LABEL[t]).join(", "),
+        ].join(" · "),
         icon: Send,
         href: `/approvals/${p.id}`,
       })),
@@ -181,7 +187,13 @@ export function CommandPalette({
       !term || [c.label, ...(c.keywords ?? [])].some((w) => w.toLowerCase().includes(term.toLowerCase())),
   );
   // While searching, matching commands come first; with none, keep the two most-used as suggestions (shot 25).
-  const visibleCommands = term && !commandsOnly ? (cmdMatches.length ? cmdMatches : commands.filter((c) => c.id === "compose" || c.id === "go-/approvals")).slice(0, 4) : cmdMatches;
+  const visibleCommands =
+    term && !commandsOnly
+      ? (cmdMatches.length
+          ? cmdMatches
+          : commands.filter((c) => c.id === "compose" || c.id === "go-/approvals")
+        ).slice(0, 4)
+      : cmdMatches;
   const all = [...results, ...visibleCommands];
   const groups = (["Stories", "Posts", "People", "Commands"] as const)
     .map((g) => [g, all.filter((i) => i.group === g)] as const)

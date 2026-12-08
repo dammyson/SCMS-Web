@@ -8,7 +8,8 @@ export function diffWords(a: string, b: string): DiffPart[] {
   const m = B.length;
   const L: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--)
-    for (let j = m - 1; j >= 0; j--) L[i]![j] = A[i] === B[j] ? L[i + 1]![j + 1]! + 1 : Math.max(L[i + 1]![j]!, L[i]![j + 1]!);
+    for (let j = m - 1; j >= 0; j--)
+      L[i]![j] = A[i] === B[j] ? L[i + 1]![j + 1]! + 1 : Math.max(L[i + 1]![j]!, L[i]![j + 1]!);
   const out: DiffPart[] = [];
   const push = (kind: DiffPart["kind"], text: string) => {
     const last = out[out.length - 1];

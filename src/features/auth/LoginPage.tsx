@@ -20,7 +20,11 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
-type Problem = { kind: "wrong"; attemptsLeft: number } | { kind: "locked" } | { kind: "sso" | "other"; message: string } | null;
+type Problem =
+  | { kind: "wrong"; attemptsLeft: number }
+  | { kind: "locked" }
+  | { kind: "sso" | "other"; message: string }
+  | null;
 
 /** Only allow same-origin relative paths as `next`. */
 export const safeNext = (n: string | null) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/");
@@ -51,7 +55,8 @@ export function Component() {
       }
     } catch (e) {
       if (e instanceof ApiError && e.status === 423) setProblem({ kind: "locked" });
-      else if (e instanceof ApiError && e.status === 401) setProblem({ kind: "wrong", attemptsLeft: (e.body as { attemptsLeft?: number })?.attemptsLeft ?? 0 });
+      else if (e instanceof ApiError && e.status === 401)
+        setProblem({ kind: "wrong", attemptsLeft: (e.body as { attemptsLeft?: number })?.attemptsLeft ?? 0 });
       else setProblem({ kind: "other", message: e instanceof Error ? e.message : "Sign-in failed." });
     }
   });
@@ -75,7 +80,10 @@ export function Component() {
 
   return (
     <div className="flex min-h-dvh flex-wrap bg-canvas text-base">
-      <section aria-hidden="true" className="relative flex flex-[1_1_520px] flex-col justify-between gap-12 overflow-hidden bg-graphite-900 p-14 text-white max-[899px]:hidden">
+      <section
+        aria-hidden="true"
+        className="relative flex flex-[1_1_520px] flex-col justify-between gap-12 overflow-hidden bg-graphite-900 p-14 text-white max-[899px]:hidden"
+      >
         <div className="absolute right-0 top-0 h-[420px] w-[180px] bg-teal-brand" />
         <div className="absolute right-0 top-[440px] h-[110px] w-[110px] bg-gfx-white" />
         <span className="relative flex items-center gap-3 font-display text-[20px] font-extrabold">
@@ -88,22 +96,34 @@ export function Component() {
             <br />
             Posted fast.
           </span>
-          <span className="text-[17px] leading-[1.55] text-nav-fg">The newsroom for checking sports facts, building original posts and publishing to every channel from one place.</span>
+          <span className="text-[17px] leading-[1.55] text-nav-fg">
+            The newsroom for checking sports facts, building original posts and publishing to every channel
+            from one place.
+          </span>
         </div>
         <div className="relative flex max-w-[420px] flex-col gap-2.5">
           <div className="flex items-center gap-3 rounded-card border border-on-dark-card-border bg-on-dark-card px-4 py-3.5">
-            <span className="rounded-full bg-on-dark-ok-bg px-[9px] py-[3px] text-sm font-semibold text-on-dark-ok-fg">Verified</span>
+            <span className="rounded-full bg-on-dark-ok-bg px-[9px] py-[3px] text-sm font-semibold text-on-dark-ok-fg">
+              Verified
+            </span>
             <span className="font-semibold">North City 2–1 East United</span>
           </div>
           <div className="ml-8 flex items-center gap-3 rounded-card border border-on-dark-card-border bg-on-dark-card px-4 py-3.5">
-            <span className="rounded-full bg-on-dark-warn-bg px-[9px] py-[3px] text-sm font-semibold text-on-dark-warn-fg">Developing</span>
+            <span className="rounded-full bg-on-dark-warn-bg px-[9px] py-[3px] text-sm font-semibold text-on-dark-warn-fg">
+              Developing
+            </span>
             <span className="font-semibold">Harbor Athletic manager news</span>
           </div>
         </div>
       </section>
 
       <main className="flex flex-[1_1_460px] items-center justify-center px-6 py-12">
-        <form noValidate onSubmit={onSubmit} aria-labelledby="li-h" className="flex w-full max-w-[400px] flex-col gap-[18px]">
+        <form
+          noValidate
+          onSubmit={onSubmit}
+          aria-labelledby="li-h"
+          className="flex w-full max-w-[400px] flex-col gap-[18px]"
+        >
           <div className="flex flex-col gap-2">
             <span className="mb-4 flex items-center gap-2.5 font-display text-h2 font-extrabold min-[900px]:hidden">
               <Mark />
@@ -116,18 +136,30 @@ export function Component() {
           </div>
 
           {wrong && (
-            <div role="alert" className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md leading-[1.45] text-danger-ink">
+            <div
+              role="alert"
+              className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md leading-[1.45] text-danger-ink"
+            >
               <strong>Email or password is wrong.</strong>{" "}
-              {problem.attemptsLeft > 0 ? `${problem.attemptsLeft} ${problem.attemptsLeft === 1 ? "try" : "tries"} left before a 15-minute lock.` : ""}
+              {problem.attemptsLeft > 0
+                ? `${problem.attemptsLeft} ${problem.attemptsLeft === 1 ? "try" : "tries"} left before a 15-minute lock.`
+                : ""}
             </div>
           )}
           {problem?.kind === "locked" && (
-            <div role="alert" className="rounded-button border border-warn-border bg-warn-bg px-3.5 py-3 text-md leading-[1.45] text-warn-ink-2">
-              <strong>Account locked for 15 minutes</strong> after too many attempts. <Link to="/forgot">Reset your password</Link> or ask an Owner to unlock it.
+            <div
+              role="alert"
+              className="rounded-button border border-warn-border bg-warn-bg px-3.5 py-3 text-md leading-[1.45] text-warn-ink-2"
+            >
+              <strong>Account locked for 15 minutes</strong> after too many attempts.{" "}
+              <Link to="/forgot">Reset your password</Link> or ask an Owner to unlock it.
             </div>
           )}
           {(problem?.kind === "sso" || problem?.kind === "other") && (
-            <div role="alert" className="rounded-button border border-info-tint-border bg-info-bg px-3.5 py-3 text-md leading-[1.45] text-info-fg">
+            <div
+              role="alert"
+              className="rounded-button border border-info-tint-border bg-info-bg px-3.5 py-3 text-md leading-[1.45] text-info-fg"
+            >
               {problem.message}
             </div>
           )}
@@ -149,19 +181,55 @@ export function Component() {
           </div>
 
           <Field label="Work email" error={emailErr}>
-            {(p) => <Input {...p} {...register("email")} type="email" autoComplete="username" inputSize={46} aria-invalid={wrong || p["aria-invalid"] || undefined} />}
+            {(p) => (
+              <Input
+                {...p}
+                {...register("email")}
+                type="email"
+                autoComplete="username"
+                inputSize={46}
+                aria-invalid={wrong || p["aria-invalid"] || undefined}
+              />
+            )}
           </Field>
-          <Field label="Password" error={pwErr} labelAside={<Link to="/forgot" className="text-md font-semibold">Forgot password?</Link>}>
-            {(p) => <PasswordInput {...p} {...register("password")} autoComplete="current-password" aria-invalid={wrong || p["aria-invalid"] || undefined} />}
+          <Field
+            label="Password"
+            error={pwErr}
+            labelAside={
+              <Link to="/forgot" className="text-md font-semibold">
+                Forgot password?
+              </Link>
+            }
+          >
+            {(p) => (
+              <PasswordInput
+                {...p}
+                {...register("password")}
+                autoComplete="current-password"
+                aria-invalid={wrong || p["aria-invalid"] || undefined}
+              />
+            )}
           </Field>
-          <Checkbox checked={watch("remember")} onCheckedChange={(v) => setValue("remember", v)} label="Keep me signed in on this device for 14 days" />
+          <Checkbox
+            checked={watch("remember")}
+            onCheckedChange={(v) => setValue("remember", v)}
+            label="Keep me signed in on this device for 14 days"
+          />
 
-          <button type="submit" disabled={formState.isSubmitting} aria-busy={formState.isSubmitting || undefined} className={authPrimary}>
+          <button
+            type="submit"
+            disabled={formState.isSubmitting}
+            aria-busy={formState.isSubmitting || undefined}
+            className={authPrimary}
+          >
             {formState.isSubmitting && <Spinner size={16} />}
             Sign in
           </button>
           <p className="m-0 text-center text-md text-muted">
-            Got an invitation? <Link to="/register" className="font-semibold">Set up your account</Link>
+            Got an invitation?{" "}
+            <Link to="/register" className="font-semibold">
+              Set up your account
+            </Link>
           </p>
         </form>
       </main>

@@ -1,6 +1,14 @@
 import { cx, initials } from "@/lib/format";
 
-export function Avatar({ name, size = 32, className }: { name: string; size?: 28 | 32 | 44 | 72; className?: string }) {
+export function Avatar({
+  name,
+  size = 32,
+  className,
+}: {
+  name: string;
+  size?: 28 | 32 | 44 | 72;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden="true"

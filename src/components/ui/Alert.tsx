@@ -41,7 +41,11 @@ export function Alert({
   return (
     <div
       role={live === "none" ? undefined : live}
-      className={cx("flex flex-wrap items-start gap-3 rounded-[12px] border px-4 py-3.5 text-md leading-normal", TONE[tone], className)}
+      className={cx(
+        "flex flex-wrap items-start gap-3 rounded-[12px] border px-4 py-3.5 text-md leading-normal",
+        TONE[tone],
+        className,
+      )}
     >
       {icon && <span className="mt-px shrink-0">{ICON[tone]}</span>}
       <div className="min-w-[200px] flex-1">
@@ -56,18 +60,41 @@ export function Alert({
 /** 403 handled inline, as in the brand sheet. */
 export function ForbiddenInline({ message, className }: { message?: string; className?: string }) {
   return (
-    <div role="alert" className={cx("flex gap-3 rounded-card bg-danger-bg px-4 py-3.5 text-md leading-normal text-danger-ink", className)}>
+    <div
+      role="alert"
+      className={cx(
+        "flex gap-3 rounded-card bg-danger-bg px-4 py-3.5 text-md leading-normal text-danger-ink",
+        className,
+      )}
+    >
       <ShieldAlert size={18} aria-hidden="true" className="mt-px shrink-0" />
       <p className="m-0">
-        <strong>You don’t have permission to do that.</strong> {message ?? "The server refused (403). Ask an Owner to change your role."}
+        <strong>You don’t have permission to do that.</strong>{" "}
+        {message ?? "The server refused (403). Ask an Owner to change your role."}
       </p>
     </div>
   );
 }
 
-export function ErrorState({ title = "This didn’t load", message, onRetry, className }: { title?: string; message?: string; onRetry?: () => void; className?: string }) {
+export function ErrorState({
+  title = "This didn’t load",
+  message,
+  onRetry,
+  className,
+}: {
+  title?: string;
+  message?: string;
+  onRetry?: () => void;
+  className?: string;
+}) {
   return (
-    <div role="alert" className={cx("flex flex-col items-start gap-2 rounded-card border border-danger-border bg-danger-tint p-5", className)}>
+    <div
+      role="alert"
+      className={cx(
+        "flex flex-col items-start gap-2 rounded-card border border-danger-border bg-danger-tint p-5",
+        className,
+      )}
+    >
       <strong className="text-danger-ink">{title}</strong>
       <span className="text-md text-ink-2">{message ?? "The server had a problem. Your work is safe."}</span>
       {onRetry && (
@@ -81,7 +108,10 @@ export function ErrorState({ title = "This didn’t load", message, onRetry, cla
 
 export function OfflineBanner() {
   return (
-    <div role="status" className="flex items-center gap-2 bg-warn-bg px-4 py-2 text-md font-semibold text-warn-ink-2">
+    <div
+      role="status"
+      className="flex items-center gap-2 bg-warn-bg px-4 py-2 text-md font-semibold text-warn-ink-2"
+    >
       <WifiOff size={16} aria-hidden="true" />
       You’re offline — changes will sync when you reconnect.
     </div>

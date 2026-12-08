@@ -16,7 +16,11 @@ export const qk = {
 };
 
 export function useNavCounts() {
-  return useQuery({ queryKey: qk.navCounts, queryFn: () => get<NavCounts>("/nav-counts"), refetchInterval: 20_000 });
+  return useQuery({
+    queryKey: qk.navCounts,
+    queryFn: () => get<NavCounts>("/nav-counts"),
+    refetchInterval: 20_000,
+  });
 }
 
 export interface PublishingInfo extends PublishingState {
@@ -27,5 +31,9 @@ export interface PublishingInfo extends PublishingState {
 }
 
 export function usePublishing() {
-  return useQuery({ queryKey: qk.publishing, queryFn: () => get<PublishingInfo>("/publishing-state"), refetchInterval: 30_000 });
+  return useQuery({
+    queryKey: qk.publishing,
+    queryFn: () => get<PublishingInfo>("/publishing-state"),
+    refetchInterval: 30_000,
+  });
 }

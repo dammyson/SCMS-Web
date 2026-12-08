@@ -13,14 +13,34 @@ export const TONE_CLASS: Record<Tone, { bg: string; fg: string; dot: string }> =
   neutral: { bg: "bg-neutral-bg", fg: "text-neutral-fg", dot: "bg-neutral-fg" },
 };
 
-const SHAPE: Record<DotShape, string> = { circle: "rounded-full", rsquare: "rounded-[2px]", square: "rounded-none" };
+const SHAPE: Record<DotShape, string> = {
+  circle: "rounded-full",
+  rsquare: "rounded-[2px]",
+  square: "rounded-none",
+};
 
-export function Dot({ tone, shape, size = 7, className }: { tone: Tone; shape: DotShape; size?: 6 | 7 | 8; className?: string }) {
+export function Dot({
+  tone,
+  shape,
+  size = 7,
+  className,
+}: {
+  tone: Tone;
+  shape: DotShape;
+  size?: 6 | 7 | 8;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden="true"
       data-shape={shape}
-      className={cx("inline-block shrink-0", SHAPE[shape], TONE_CLASS[tone].dot, size === 6 ? "h-1.5 w-1.5" : size === 8 ? "h-2 w-2" : "h-[7px] w-[7px]", className)}
+      className={cx(
+        "inline-block shrink-0",
+        SHAPE[shape],
+        TONE_CLASS[tone].dot,
+        size === 6 ? "h-1.5 w-1.5" : size === 8 ? "h-2 w-2" : "h-[7px] w-[7px]",
+        className,
+      )}
     />
   );
 }
@@ -31,7 +51,13 @@ type StatusOf<D extends Domain> = keyof (typeof STATUS_META)[D];
 export type StatusBadgeProps =
   | { domain: "story"; status: StatusOf<"story">; label?: string; size?: "sm" | "md"; className?: string }
   | { domain: "draft"; status: StatusOf<"draft">; label?: string; size?: "sm" | "md"; className?: string }
-  | { domain: "delivery"; status: StatusOf<"delivery">; label?: string; size?: "sm" | "md"; className?: string }
+  | {
+      domain: "delivery";
+      status: StatusOf<"delivery">;
+      label?: string;
+      size?: "sm" | "md";
+      className?: string;
+    }
   | { domain: "item"; status: StatusOf<"item">; label?: string; size?: "sm" | "md"; className?: string }
   | { meta: StatusMeta; size?: "sm" | "md"; className?: string };
 
@@ -47,7 +73,12 @@ export function statusMeta(domain: Domain, status: string): StatusMeta {
  */
 export function StatusBadge(props: StatusBadgeProps) {
   const meta =
-    "meta" in props ? props.meta : { ...statusMeta(props.domain, props.status as string), ...(props.label ? { label: props.label } : {}) };
+    "meta" in props
+      ? props.meta
+      : {
+          ...statusMeta(props.domain, props.status as string),
+          ...(props.label ? { label: props.label } : {}),
+        };
   const t = TONE_CLASS[meta.tone];
   return (
     <span

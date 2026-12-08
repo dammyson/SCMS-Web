@@ -71,7 +71,18 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "secondary", size = 44, loading, icon, children, className, disabled, type = "button", disabledReason, ...rest },
+  {
+    variant = "secondary",
+    size = 44,
+    loading,
+    icon,
+    children,
+    className,
+    disabled,
+    type = "button",
+    disabledReason,
+    ...rest
+  },
   ref,
 ) {
   return (
@@ -100,9 +111,30 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(functio
   { variant = "secondary", size = 44, icon, children, className, ...rest },
   ref,
 ) {
-  const hover = variant === "dark" ? "hover:text-white" : variant === "primary" || variant === "danger" ? "hover:text-on-action" : "";
+  const hover =
+    variant === "dark"
+      ? "hover:text-white"
+      : variant === "primary" || variant === "danger"
+        ? "hover:text-on-action"
+        : "";
   return (
-    <Link ref={ref} className={buttonClass(variant, size, cx(hover, variant === "dark" ? "text-white" : variant === "primary" || variant === "danger" ? "text-on-action" : "", className))} {...rest}>
+    <Link
+      ref={ref}
+      className={buttonClass(
+        variant,
+        size,
+        cx(
+          hover,
+          variant === "dark"
+            ? "text-white"
+            : variant === "primary" || variant === "danger"
+              ? "text-on-action"
+              : "",
+          className,
+        ),
+      )}
+      {...rest}
+    >
       {icon}
       {children}
     </Link>

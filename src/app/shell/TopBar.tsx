@@ -22,12 +22,19 @@ export function PublishingControl({ compact }: { compact?: boolean }) {
   if (pub.globalPaused)
     return (
       <div className="flex items-center gap-2">
-        <span role="status" className="inline-flex h-9 items-center gap-2 rounded-full border border-danger-border bg-danger-bg px-3 text-md font-bold text-danger-ink">
+        <span
+          role="status"
+          className="inline-flex h-9 items-center gap-2 rounded-full border border-danger-border bg-danger-bg px-3 text-md font-bold text-danger-ink"
+        >
           <Pause size={14} fill="currentColor" aria-hidden="true" />
           {compact ? "Paused" : "Publishing paused globally"}
         </span>
         {canPause && (
-          <button type="button" onClick={openResume} className="relative h-9 rounded-input border border-line-input bg-surface px-3 text-md font-semibold text-ink after:absolute after:-inset-1 after:content-[''] hover:bg-surface-2">
+          <button
+            type="button"
+            onClick={openResume}
+            className="relative h-9 rounded-input border border-line-input bg-surface px-3 text-md font-semibold text-ink after:absolute after:-inset-1 after:content-[''] hover:bg-surface-2"
+          >
             Resume…
           </button>
         )}
@@ -35,7 +42,10 @@ export function PublishingControl({ compact }: { compact?: boolean }) {
     );
   return (
     <div className="flex items-center gap-2">
-      <span role="status" className="inline-flex h-9 items-center gap-2 rounded-full bg-ok-bg px-3 text-md font-semibold text-ok-fg">
+      <span
+        role="status"
+        className="inline-flex h-9 items-center gap-2 rounded-full bg-ok-bg px-3 text-md font-semibold text-ok-fg"
+      >
         <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ok-fg" />
         {compact ? "Live" : "Publishing live"}
       </span>
@@ -72,11 +82,17 @@ export function BellLink({ dark }: { dark?: boolean }) {
     <Link
       to="/notifications"
       aria-label={n ? `Notifications, ${n} unread` : "Notifications"}
-      className={cx("relative flex h-11 w-11 items-center justify-center rounded-button", dark ? "text-white hover:bg-graphite-700" : "text-ink-2 hover:bg-surface-2")}
+      className={cx(
+        "relative flex h-11 w-11 items-center justify-center rounded-button",
+        dark ? "text-white hover:bg-graphite-700" : "text-ink-2 hover:bg-surface-2",
+      )}
     >
       <Bell size={20} strokeWidth={1.8} aria-hidden="true" />
       {n > 0 && (
-        <span aria-hidden="true" className="tabular absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-on-action">
+        <span
+          aria-hidden="true"
+          className="tabular absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fg px-1 text-[10px] font-bold text-on-action"
+        >
           {n > 99 ? "99+" : n}
         </span>
       )}
@@ -92,7 +108,12 @@ export function TopBar({ showMenuButton }: { showMenuButton?: boolean }) {
   return (
     <header className="sticky top-0 z-30 flex min-h-topbar flex-wrap items-center gap-3 border-b border-line bg-surface px-4 py-2.5 lg:px-8">
       {showMenuButton && (
-        <button type="button" onClick={openNavDrawer} aria-label="Open navigation" className="flex h-11 w-11 items-center justify-center rounded-button text-ink-2 hover:bg-surface-2">
+        <button
+          type="button"
+          onClick={openNavDrawer}
+          aria-label="Open navigation"
+          className="flex h-11 w-11 items-center justify-center rounded-button text-ink-2 hover:bg-surface-2"
+        >
           <MenuIcon size={22} aria-hidden="true" />
         </button>
       )}
@@ -106,7 +127,10 @@ export function TopBar({ showMenuButton }: { showMenuButton?: boolean }) {
         <span className="flex-1 truncate">
           Search stories, sources, posts…<span className="sr-only"> Opens the command palette.</span>
         </span>
-        <span aria-hidden="true" className="rounded-[5px] border border-line-input bg-surface px-1.5 py-0.5 text-xs font-semibold text-ink-2 max-sm:hidden">
+        <span
+          aria-hidden="true"
+          className="rounded-[5px] border border-line-input bg-surface px-1.5 py-0.5 text-xs font-semibold text-ink-2 max-sm:hidden"
+        >
           {isMac ? "⌘K" : "Ctrl K"}
         </span>
       </button>
@@ -123,7 +147,11 @@ export function TopBar({ showMenuButton }: { showMenuButton?: boolean }) {
             <ChevronDown size={14} aria-hidden="true" />
           </Menu.Trigger>
           <Menu.Portal>
-            <Menu.Content align="end" sideOffset={6} className="z-50 min-w-[220px] rounded-card border border-line bg-surface p-1.5 shadow-drawer">
+            <Menu.Content
+              align="end"
+              sideOffset={6}
+              className="z-50 min-w-[220px] rounded-card border border-line bg-surface p-1.5 shadow-drawer"
+            >
               <Menu.Label className="px-3 pb-1.5 pt-1 text-sm text-muted">
                 Signed in as <strong className="text-ink">{user.displayName}</strong>
               </Menu.Label>

@@ -39,7 +39,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/mocks/**", "e2e/**", "**/*.test.{ts,tsx}", "*.config.ts"],
+    files: ["**/*.test.{ts,tsx}", "*.config.ts"],
     rules: { "no-restricted-syntax": "off" },
   },
 );

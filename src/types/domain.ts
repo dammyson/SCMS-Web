@@ -14,8 +14,8 @@ export interface User {
   displayName: string;
   email: string;
   role: Role;
-  desk?: string;           // e.g. "Football"
-  timeZone: string;        // IANA, e.g. "America/Chicago"
+  desk?: string; // e.g. "Football"
+  timeZone: string; // IANA, e.g. "America/Chicago"
   avatarUrl?: string;
   twoFactorEnabled: boolean;
   status: "active" | "invited" | "deactivated";
@@ -35,14 +35,17 @@ export interface Invitation {
 export type StoryStatus = "new" | "researching" | "verified" | "disputed" | "rejected";
 export type DraftStatus = "draft" | "in_review" | "changes_requested" | "approved" | "superseded";
 export type DeliveryStatus =
-  | "scheduled" | "queued" | "publishing" | "published"
-  | "retry_wait" | "failed" | "unknown" | "cancelled";
+  "scheduled" | "queued" | "publishing" | "published" | "retry_wait" | "failed" | "unknown" | "cancelled";
 export type ItemStatus = "new" | "in_story" | "conflicting" | "developing" | "dismissed";
 export type ClaimState = "verified" | "disputed" | "single_source";
 
 export type Tone = "ok" | "warn" | "danger" | "info" | "active" | "neutral";
 export type DotShape = "circle" | "rsquare" | "square";
-export interface StatusMeta { label: string; tone: Tone; dot: DotShape }
+export interface StatusMeta {
+  label: string;
+  tone: Tone;
+  dot: DotShape;
+}
 
 export const STATUS_META = {
   story: {
@@ -81,25 +84,26 @@ export const STATUS_META = {
 // ─── Sources & ingest ────────────────────────────────────────────────────
 export type SourceType = "rss" | "api" | "manual";
 export type SourceTier = 1 | 2 | 3;
-export type RightsLevel = "facts_and_data" | "link_and_headline" | "metadata_only" | "link_only" | "reference_only";
+export type RightsLevel =
+  "facts_and_data" | "link_and_headline" | "metadata_only" | "link_only" | "reference_only";
 
 export interface Source {
   id: ID;
   name: string;
   type: SourceType;
   url?: string;
-  sport: string;            // "football"
-  language: string;         // BCP-47
+  sport: string; // "football"
+  language: string; // BCP-47
   tier: SourceTier;
   rights: RightsLevel;
   allowedFields: Array<"headline" | "link" | "timestamps" | "summary" | "full_text" | "images">;
   pollIntervalSec?: number;
-  credentialRef?: string;   // e.g. "vault:sources/harbor-rss" — never the secret
+  credentialRef?: string; // e.g. "vault:sources/harbor-rss" — never the secret
   retentionNotes?: string;
   enabled: boolean;
   lastSuccessAt?: ISODateTime;
   lastErrorAt?: ISODateTime;
-  lastError?: string;       // "HTTP 503 from feed host"
+  lastError?: string; // "HTTP 503 from feed host"
   nextRunAt?: ISODateTime;
   health: "ok" | "failing" | "paused" | "disabled";
 }
@@ -114,7 +118,7 @@ export interface NewsItem {
   league?: string;
   language: string;
   clusterId?: ID;
-  clusterSize?: number;          // "+5 similar"
+  clusterSize?: number; // "+5 similar"
   conflicting?: boolean;
   evidenceCount: number;
   status: ItemStatus;
@@ -143,19 +147,19 @@ export interface Claim {
   text: string;
   state: ClaimState;
   evidenceIds: ID[];
-  note?: string;              // "2 sources disagree · keep minute out of copy"
+  note?: string; // "2 sources disagree · keep minute out of copy"
   excludedFromDrafts: boolean;
 }
 
 export interface Story {
-  id: ID;                     // "ST-2041"
+  id: ID; // "ST-2041"
   title: string;
   sport: string;
   league: string;
   category: Category;
-  eventId?: string;           // "CL-2026-15-04"
+  eventId?: string; // "CL-2026-15-04"
   status: StoryStatus;
-  confidence: number;         // 0–1
+  confidence: number; // 0–1
   assigneeId?: ID;
   createdAt: ISODateTime;
   itemIds: ID[];
@@ -171,14 +175,17 @@ export type Ratio = "4:5" | "1:1" | "16:9" | "9:16";
 export interface PlatformVersion {
   platform: Platform;
   accountId: ID;
-  captionOptions: string[];   // 3 generated options
-  caption: string;            // chosen + edited
+  captionOptions: string[]; // 3 generated options
+  caption: string; // chosen + edited
   altText?: string;
   linkUrl?: string;
-  charCount: number;          // X uses weighted count
-  charLimit: number;          // 280 / 2200 / 63206
+  charCount: number; // X uses weighted count
+  charLimit: number; // 280 / 2200 / 63206
   valid: boolean;
   problems: string[];
+  /** The rendered image attached to this platform's version (what will actually be uploaded). */
+  mediaUrl?: string;
+  mediaCount?: number;
 }
 
 export interface Render {
@@ -186,7 +193,8 @@ export interface Render {
   templateId: TemplateId;
   templateVersion: string;
   ratio: Ratio;
-  width: number; height: number;
+  width: number;
+  height: number;
   status: "pending" | "rendering" | "ready" | "failed";
   url?: string;
   sizeBytes?: number;
@@ -198,7 +206,7 @@ export interface Revision {
   id: ID;
   number: number;
   status: DraftStatus;
-  locked: boolean;            // true once submitted / approved (immutable)
+  locked: boolean; // true once submitted / approved (immutable)
   headline: string;
   summary: string;
   body?: string;
@@ -212,11 +220,11 @@ export interface Revision {
   createdBy: ID;
   createdAt: ISODateTime;
   // ── build additions (optional so the starter fixtures still type-check) ──
-  version?: number;            // autosave etag; bumps on every server write
+  version?: number; // autosave etag; bumps on every server write
   updatedAt?: ISODateTime;
   updatedBy?: ID;
-  basedOn?: number;            // revision number this one was branched from
-  excludedClaimIds?: ID[];     // disputed / single-source claims kept out of copy
+  basedOn?: number; // revision number this one was branched from
+  excludedClaimIds?: ID[]; // disputed / single-source claims kept out of copy
 }
 
 export interface Draft {
@@ -238,7 +246,7 @@ export interface ReadinessCheck {
 // ─── Approvals ───────────────────────────────────────────────────────────
 export interface ApprovalRequest {
   id: ID;
-  revisionNumber?: number;     // build addition: display "Revision N"
+  revisionNumber?: number; // build addition: display "Revision N"
   draftId: ID;
   revisionId: ID;
   title: string;
@@ -256,7 +264,7 @@ export interface ApprovalRequest {
 // ─── Publishing ──────────────────────────────────────────────────────────
 export interface DeliveryJob {
   id: ID;
-  postId: ID;                 // one approved revision
+  postId: ID; // one approved revision
   postTitle: string;
   accountId: ID;
   platform: Platform;
@@ -267,15 +275,21 @@ export interface DeliveryJob {
   externalUrl?: string;
   lastError?: string;
   retryEligible: boolean;
-  correction?: { flaggedBy: ID; at: ISODateTime; issue: string; action?: "delete_repost" | "reply" | "edit"; outcome?: string };
-  reconciled?: { by: ID; at: ISODateTime; posted: boolean };   // build addition
+  correction?: {
+    flaggedBy: ID;
+    at: ISODateTime;
+    issue: string;
+    action?: "delete_repost" | "reply" | "edit";
+    outcome?: string;
+  };
+  reconciled?: { by: ID; at: ISODateTime; posted: boolean }; // build addition
 }
 
 export interface SocialAccount {
   id: ID;
   platform: Platform;
-  displayName: string;        // "Instagram professional"
-  handle: string;             // "@sportsmedia"
+  displayName: string; // "Instagram professional"
+  handle: string; // "@sportsmedia"
   environment: "production" | "sandbox";
   capabilities: string[];
   tokenHealth: "valid" | "expiring" | "rejected" | "expired";
@@ -285,6 +299,10 @@ export interface SocialAccount {
   lastTestError?: string;
   paused: boolean;
   scheduledCount: number;
+  /** Public profile name and picture, as followers see them. */
+  profileName?: string;
+  avatarUrl?: string;
+  verifiedType?: string;
 }
 
 export interface PublishingState {
@@ -303,7 +321,8 @@ export interface MediaAsset {
   id: ID;
   thumbnailUrl: string;
   type: "image" | "logo" | "video";
-  width: number; height: number;
+  width: number;
+  height: number;
   ownerId: ID;
   sourceUrl?: string;
   permittedUses: string[];
@@ -327,7 +346,13 @@ export interface AppNotification {
 
 export interface NotificationPrefs {
   events: Record<
-    "assigned" | "approval_requested" | "changes_or_rejected" | "story_state" | "delivery_failed" | "source_unreachable" | "token_expiring",
+    | "assigned"
+    | "approval_requested"
+    | "changes_or_rejected"
+    | "story_state"
+    | "delivery_failed"
+    | "source_unreachable"
+    | "token_expiring",
     { inApp: boolean; email: boolean; push: boolean; inAppLocked?: boolean }
   >;
   quietHours: { enabled: boolean; start: string; end: string };

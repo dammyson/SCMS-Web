@@ -1,9 +1,6 @@
 import "@testing-library/jest-dom/vitest";
-import { afterAll, afterEach, beforeAll } from "vitest";
+import { afterEach } from "vitest";
 import { cleanup } from "@testing-library/react";
-import { server } from "../mocks/server";
-import { resetDb } from "../mocks/db";
-import { freezeClock, resetClock } from "../lib/clock";
 
 // jsdom gaps used by Radix / cmdk
 class RO {
@@ -34,14 +31,4 @@ window.matchMedia = ((q: string) => ({
   dispatchEvent: () => false,
 })) as unknown as typeof window.matchMedia;
 
-beforeAll(() => {
-  freezeClock(true);
-  server.listen({ onUnhandledRequest: "error" });
-});
-afterEach(() => {
-  cleanup();
-  server.resetHandlers();
-  resetDb();
-  resetClock();
-});
-afterAll(() => server.close());
+afterEach(() => cleanup());

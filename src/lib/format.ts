@@ -1,6 +1,10 @@
 import type { Category, Platform, RightsLevel, SourceTier, SourceType } from "@/types/domain";
 
-export const PLATFORM_LABEL: Record<Platform, string> = { x: "X", instagram: "Instagram", facebook: "Facebook" };
+export const PLATFORM_LABEL: Record<Platform, string> = {
+  x: "X",
+  instagram: "Instagram",
+  facebook: "Facebook",
+};
 export const PLATFORM_SHORT: Record<Platform, string> = { x: "X", instagram: "IG", facebook: "FB" };
 export const PLATFORMS: Platform[] = ["x", "instagram", "facebook"];
 
@@ -76,7 +80,10 @@ export function weightedLength(text: string): number {
 
 export const PLATFORM_LIMIT: Record<Platform, number> = { x: 280, instagram: 2200, facebook: 63206 };
 
-export function captionCount(platform: Platform, text: string): { count: number; limit: number; label: string } {
+export function captionCount(
+  platform: Platform,
+  text: string,
+): { count: number; limit: number; label: string } {
   if (platform === "x") {
     const count = weightedLength(text);
     return { count, limit: 280, label: `${count} / 280 weighted` };

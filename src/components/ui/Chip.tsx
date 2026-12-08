@@ -36,7 +36,12 @@ export function FilterChip({
   count?: number;
 }) {
   return (
-    <button type="button" aria-pressed={pressed} onClick={() => onPressedChange(!pressed)} className={chipClass(pressed, size, dark)}>
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={() => onPressedChange(!pressed)}
+      className={chipClass(pressed, size, dark)}
+    >
       {children}
       {count !== undefined && <span className="tabular opacity-75">{count}</span>}
     </button>
@@ -71,7 +76,10 @@ export function ChipSelect({
     : (emptyLabel ?? label);
   return (
     <Popover.Root>
-      <Popover.Trigger className={chipClass(active)} aria-label={`${shown}. Change ${label.toLowerCase()} filter`}>
+      <Popover.Trigger
+        className={chipClass(active)}
+        aria-label={`${shown}. Change ${label.toLowerCase()} filter`}
+      >
         {shown}
         <ChevronDown size={16} aria-hidden="true" />
       </Popover.Trigger>
@@ -90,11 +98,27 @@ export function ChipSelect({
                   type="button"
                   role={single ? "menuitemradio" : "menuitemcheckbox"}
                   aria-checked={on}
-                  onClick={() => onChange(single ? (on ? [] : [o.value]) : on ? value.filter((v) => v !== o.value) : [...value, o.value])}
+                  onClick={() =>
+                    onChange(
+                      single
+                        ? on
+                          ? []
+                          : [o.value]
+                        : on
+                          ? value.filter((v) => v !== o.value)
+                          : [...value, o.value],
+                    )
+                  }
                   className="flex min-h-[40px] items-center justify-between gap-3 rounded-input px-3 text-left text-base hover:bg-surface-2"
                 >
                   {o.label}
-                  <span aria-hidden="true" className={cx("flex h-[18px] w-[18px] items-center justify-center rounded-[4px] border-2", on ? "border-teal-action bg-teal-action text-on-action" : "border-line-strong")}>
+                  <span
+                    aria-hidden="true"
+                    className={cx(
+                      "flex h-[18px] w-[18px] items-center justify-center rounded-[4px] border-2",
+                      on ? "border-teal-action bg-teal-action text-on-action" : "border-line-strong",
+                    )}
+                  >
                     {on && <Check size={12} strokeWidth={3} />}
                   </span>
                 </button>
@@ -102,7 +126,11 @@ export function ChipSelect({
             })}
           </div>
           {active && (
-            <button type="button" onClick={() => onChange([])} className="mt-1 h-9 w-full rounded-input text-md font-semibold text-teal-action hover:bg-teal-tint">
+            <button
+              type="button"
+              onClick={() => onChange([])}
+              className="mt-1 h-9 w-full rounded-input text-md font-semibold text-teal-action hover:bg-teal-tint"
+            >
               Clear {label.toLowerCase()}
             </button>
           )}
@@ -127,7 +155,11 @@ export function SegmentedControl<T extends string>({
   size?: 34 | 36;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-button border border-line-input bg-surface p-[3px]">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex rounded-button border border-line-input bg-surface p-[3px]"
+    >
       {options.map((o) => (
         <button
           key={o.value}

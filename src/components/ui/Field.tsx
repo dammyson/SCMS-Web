@@ -44,14 +44,22 @@ export function Field({ label, hint, error, required, labelAside, className, chi
           {label}
           {required && (
             <>
-              <span aria-hidden="true" className="text-muted"> *</span>
+              <span aria-hidden="true" className="text-muted">
+                {" "}
+                *
+              </span>
               <span className="sr-only"> (required)</span>
             </>
           )}
         </label>
         {labelAside}
       </div>
-      {children({ id, "aria-describedby": describedBy, "aria-invalid": error ? true : undefined, "aria-required": required ? true : undefined })}
+      {children({
+        id,
+        "aria-describedby": describedBy,
+        "aria-invalid": error ? true : undefined,
+        "aria-required": required ? true : undefined,
+      })}
       {error && (
         <span id={errId} className="text-sm font-medium text-danger-fg" role="alert">
           {error}
@@ -67,28 +75,45 @@ export function Field({ label, hint, error, required, labelAside, className, chi
 }
 
 type InputSize = 40 | 42 | 44 | 46;
-const H: Record<InputSize, string> = { 40: "h-10", 42: "h-[42px]", 44: "h-11 rounded-button", 46: "h-[46px] rounded-button text-lg" };
+const H: Record<InputSize, string> = {
+  40: "h-10",
+  42: "h-[42px]",
+  44: "h-11 rounded-button",
+  46: "h-[46px] rounded-button text-lg",
+};
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   inputSize?: InputSize;
 }
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ className, inputSize = 40, ...rest }, ref) {
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { className, inputSize = 40, ...rest },
+  ref,
+) {
   return <input ref={ref} className={cx("field-input", H[inputSize], className)} {...rest} />;
 });
 
-export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea(
-  { className, rows = 3, ...rest },
-  ref,
-) {
-  return <textarea ref={ref} rows={rows} className={cx("field-input h-auto resize-y py-2 leading-normal", className)} {...rest} />;
-});
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  function Textarea({ className, rows = 3, ...rest }, ref) {
+    return (
+      <textarea
+        ref={ref}
+        rows={rows}
+        className={cx("field-input h-auto resize-y py-2 leading-normal", className)}
+        {...rest}
+      />
+    );
+  },
+);
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
   inputSize?: InputSize;
 }
 
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({ className, inputSize = 40, children, ...rest }, ref) {
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
+  { className, inputSize = 40, children, ...rest },
+  ref,
+) {
   return (
     <select ref={ref} className={cx("field-input px-2", H[inputSize], className)} {...rest}>
       {children}
@@ -96,7 +121,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   );
 });
 
-export const PasswordInput = forwardRef<HTMLInputElement, InputProps>(function PasswordInput({ className, inputSize = 46, ...rest }, ref) {
+export const PasswordInput = forwardRef<HTMLInputElement, InputProps>(function PasswordInput(
+  { className, inputSize = 46, ...rest },
+  ref,
+) {
   const [show, setShow] = useState(false);
   return (
     <span
@@ -130,7 +158,13 @@ export const PasswordInput = forwardRef<HTMLInputElement, InputProps>(function P
 export function LockedValue({ id, value, describedBy }: { id: string; value: string; describedBy?: string }) {
   return (
     <span className="flex h-[46px] items-center justify-between rounded-button border border-line bg-surface-2 px-3 text-lg text-ink-2">
-      <input id={id} readOnly value={value} aria-describedby={describedBy} className="min-w-0 flex-1 bg-transparent outline-none" />
+      <input
+        id={id}
+        readOnly
+        value={value}
+        aria-describedby={describedBy}
+        className="min-w-0 flex-1 bg-transparent outline-none"
+      />
       <Lock size={16} aria-hidden="true" className="text-muted" />
     </span>
   );

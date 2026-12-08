@@ -27,7 +27,9 @@ export function ReadinessList({ checks, className }: { checks: ReadinessCheck[];
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="font-semibold text-ink">
                 {c.label}
-                <span className="sr-only">{state === "ok" ? ": passed" : state === "fail" ? ": not ready" : ": note"}</span>
+                <span className="sr-only">
+                  {state === "ok" ? ": passed" : state === "fail" ? ": not ready" : ": note"}
+                </span>
               </span>
               <span className={state === "fail" ? "text-danger-fg" : "text-muted"}>{c.detail}</span>
             </span>

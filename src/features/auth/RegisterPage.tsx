@@ -17,12 +17,28 @@ import { daysUntil, zoneAbbr, zoneOffset } from "@/lib/time";
 import type { Invitation, NotificationPrefs, User } from "@/types/domain";
 import { AuthCardLayout, authPrimary, CodeInput, PASSWORD_RULES, PasswordStrength, Steps } from "./parts";
 
-const ZONES = ["America/Chicago", "America/New_York", "America/Denver", "America/Los_Angeles", "Europe/London", "Europe/Madrid", "Africa/Lagos", "Asia/Singapore", "Australia/Sydney"];
+const ZONES = [
+  "America/Chicago",
+  "America/New_York",
+  "America/Denver",
+  "America/Los_Angeles",
+  "Europe/London",
+  "Europe/Madrid",
+  "Africa/Lagos",
+  "Asia/Singapore",
+  "Australia/Sydney",
+];
 
 const schema = z.object({
   fullName: z.string().trim().min(1, "Add your full name."),
-  displayName: z.string().trim().min(1, "Add the name colleagues will see.").max(40, "Keep it under 40 characters."),
-  password: z.string().refine((p) => PASSWORD_RULES.every((r) => r.test(p)), "Password doesn't meet all the rules yet."),
+  displayName: z
+    .string()
+    .trim()
+    .min(1, "Add the name colleagues will see.")
+    .max(40, "Keep it under 40 characters."),
+  password: z
+    .string()
+    .refine((p) => PASSWORD_RULES.every((r) => r.test(p)), "Password doesn't meet all the rules yet."),
   timeZone: z.string(),
   agree: z.literal(true, { error: "Confirm you've read the policy." }),
 });
@@ -36,6 +52,12 @@ export function Component() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [totp, setTotp] = useState<Totp | null>(null);
   const [codes, setCodes] = useState<string[]>([]);
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const finishWithoutTwoStep = async () => {
+    qc.setQueryData(meKey, await get<User>("/me"));
+    navigate("/", { replace: true });
+  };
 
   const inv = useQuery({
     queryKey: ["invitation", token],
@@ -48,19 +70,26 @@ export function Component() {
   if (inv.isPending)
     return (
       <AuthCardLayout width={560}>
-        <div role="status" className="flex items-center gap-3 rounded-sheet border border-line bg-surface p-8">
+        <div
+          role="status"
+          className="flex items-center gap-3 rounded-sheet border border-line bg-surface p-8"
+        >
           <Spinner size={18} /> Checking your invitation…
         </div>
       </AuthCardLayout>
     );
   if (inv.isError) {
-    const body = inv.error instanceof ApiError ? (inv.error.body as { invitation?: Invitation } | undefined) : undefined;
+    const body =
+      inv.error instanceof ApiError ? (inv.error.body as { invitation?: Invitation } | undefined) : undefined;
     const inviter = body?.invitation?.invitedBy.displayName;
     return (
       <AuthCardLayout width={560}>
         <div role="alert" className="flex flex-col gap-4 rounded-sheet border border-line bg-surface p-8">
           <h1 className="m-0 font-display text-[28px] font-extrabold">This invitation can’t be used</h1>
-          <p className="m-0 leading-normal text-muted">{errorMessage(inv.error)} {inviter ? `Ask ${inviter} to resend it.` : "Ask the person who invited you to send a new one."}</p>
+          <p className="m-0 leading-normal text-muted">
+            {errorMessage(inv.error)}{" "}
+            {inviter ? `Ask ${inviter} to resend it.` : "Ask the person who invited you to send a new one."}
+          </p>
           <Link to="/login" className="font-semibold">
             Go to sign in
           </Link>
@@ -77,10 +106,13 @@ export function Component() {
         <div className="flex items-center gap-3.5 bg-graphite-900 px-7 py-6 text-white">
           <Avatar name={invite.invitedBy.displayName} size={44} />
           <span className="flex flex-col gap-[3px]">
-            <span className="font-semibold">{invite.invitedBy.displayName} invited you to the Sports Media newsroom</span>
+            <span className="font-semibold">
+              {invite.invitedBy.displayName} invited you to the Sports Media newsroom
+            </span>
             <span className="text-md text-nav-fg">
               Role: <strong className="text-teal-brand">{ROLE_LABEL[invite.role]}</strong>
-              {invite.desk ? ` · ${invite.desk} desk` : ""} · Invitation expires {days <= 0 ? "today" : `in ${days} day${days === 1 ? "" : "s"}`}
+              {invite.desk ? ` · ${invite.desk} desk` : ""} · Invitation expires{" "}
+              {days <= 0 ? "today" : `in ${days} day${days === 1 ? "" : "s"}`}
             </span>
           </span>
         </div>
@@ -90,6 +122,8 @@ export function Component() {
             <AccountStep
               invite={invite}
               onDone={(t) => {
+                // A server without two-step verification skips enrolment and recovery codes.
+                if (!t) return void finishWithoutTwoStep();
                 setTotp(t);
                 setStep(2);
               }}
@@ -127,21 +161,37 @@ function NoToken({ onToken }: { onToken: (t: string) => void }) {
       >
         <div className="flex flex-col gap-2">
           <h1 className="m-0 font-display text-[28px] font-extrabold">Set up your account</h1>
-          <p className="m-0 leading-normal text-muted">Sports Media accounts are created by invitation. Open the link in your invitation email, or paste it here.</p>
+          <p className="m-0 leading-normal text-muted">
+            Sports Media accounts are created by invitation. Open the link in your invitation email, or paste
+            it here.
+          </p>
         </div>
-        <Field label="Invitation link or code">{(p) => <Input {...p} value={v} onChange={(e) => setV(e.target.value)} inputSize={46} autoComplete="off" />}</Field>
+        <Field label="Invitation link or code">
+          {(p) => (
+            <Input
+              {...p}
+              value={v}
+              onChange={(e) => setV(e.target.value)}
+              inputSize={46}
+              autoComplete="off"
+            />
+          )}
+        </Field>
         <button type="submit" className={authPrimary}>
           Continue
         </button>
         <p className="m-0 text-center text-md text-muted">
-          Already set up? <Link to="/login" className="font-semibold">Sign in</Link>
+          Already set up?{" "}
+          <Link to="/login" className="font-semibold">
+            Sign in
+          </Link>
         </p>
       </form>
     </AuthCardLayout>
   );
 }
 
-function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp) => void }) {
+function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp | null) => void }) {
   const detected = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Chicago", []);
   const zones = ZONES.includes(detected) ? ZONES : [detected, ...ZONES];
   const [serverError, setServerError] = useState<string | null>(null);
@@ -149,18 +199,28 @@ function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp)
   const { register, handleSubmit, watch, setValue, formState } = useForm<Form>({
     resolver: zodResolver(schema),
     mode: "onChange",
-    defaultValues: { fullName: "", displayName: "", password: "", timeZone: detected, agree: false as unknown as true },
+    defaultValues: {
+      fullName: "",
+      displayName: "",
+      password: "",
+      timeZone: detected,
+      agree: false as unknown as true,
+    },
   });
   const pw = watch("password");
   const agree = watch("agree") as boolean;
-  const ready = PASSWORD_RULES.every((r) => r.test(pw)) && agree && !!watch("fullName").trim() && !!watch("displayName").trim();
+  const ready =
+    PASSWORD_RULES.every((r) => r.test(pw)) &&
+    agree &&
+    !!watch("fullName").trim() &&
+    !!watch("displayName").trim();
   const inviter = invite.invitedBy.displayName.split(" ")[0];
 
   const submit = handleSubmit(async (v) => {
     setServerError(null);
     try {
-      const r = await post<{ totp: Totp }>(`/invitations/${invite.token}/accept`, v);
-      onDone(r.totp);
+      const r = await post<{ totp?: Totp }>(`/invitations/${invite.token}/accept`, v);
+      onDone(r.totp ?? null);
     } catch (e) {
       setServerError(errorMessage(e));
     }
@@ -172,7 +232,10 @@ function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp)
         Set up your account
       </h1>
       {serverError && (
-        <div role="alert" className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink">
+        <div
+          role="alert"
+          className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink"
+        >
           {serverError}
         </div>
       )}
@@ -189,7 +252,14 @@ function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp)
       </Field>
       <div className="flex flex-col gap-2">
         <Field label="Create password">
-          {(p) => <PasswordInput {...p} {...register("password")} autoComplete="new-password" aria-describedby={rulesId} />}
+          {(p) => (
+            <PasswordInput
+              {...p}
+              {...register("password")}
+              autoComplete="new-password"
+              aria-describedby={rulesId}
+            />
+          )}
         </Field>
         <PasswordStrength password={pw} id={rulesId} />
       </div>
@@ -215,11 +285,15 @@ function AccountStep({ invite, onDone }: { invite: Invitation; onDone: (t: Totp)
       </button>
       {!ready && (
         <p className="sr-only" aria-live="polite">
-          Create account is available once every password rule is met, both names are filled in and the policy box is ticked.
+          Create account is available once every password rule is met, both names are filled in and the policy
+          box is ticked.
         </p>
       )}
       <p className="m-0 text-center text-md text-muted">
-        Already set up? <Link to="/login" className="font-semibold">Sign in</Link>
+        Already set up?{" "}
+        <Link to="/login" className="font-semibold">
+          Sign in
+        </Link>
       </p>
     </form>
   );
@@ -244,8 +318,17 @@ function FakeQr({ seed }: { seed: string }) {
     });
   }, [seed]);
   return (
-    <svg role="img" aria-label="QR code for your authenticator app" viewBox="-2 -2 25 25" className="h-[168px] w-[168px] rounded-card border border-line bg-gfx-white">
-      {cells.map((on, i) => (on ? <rect key={i} x={i % 21} y={Math.floor(i / 21)} width="1" height="1" className="fill-gfx-ink" /> : null))}
+    <svg
+      role="img"
+      aria-label="QR code for your authenticator app"
+      viewBox="-2 -2 25 25"
+      className="h-[168px] w-[168px] rounded-card border border-line bg-gfx-white"
+    >
+      {cells.map((on, i) =>
+        on ? (
+          <rect key={i} x={i % 21} y={Math.floor(i / 21)} width="1" height="1" className="fill-gfx-ink" />
+        ) : null,
+      )}
     </svg>
   );
 }
@@ -275,20 +358,28 @@ function TwoStepSetup({ totp, onDone }: { totp: Totp; onDone: (codes: string[]) 
         <h1 id="ts-h" className="m-0 font-display text-[28px] font-extrabold">
           Set up two-step verification
         </h1>
-        <p className="m-0 leading-normal text-muted">Scan this with an authenticator app, then enter the 6-digit code it shows. You’ll need it each time you sign in on a new device.</p>
+        <p className="m-0 leading-normal text-muted">
+          Scan this with an authenticator app, then enter the 6-digit code it shows. You’ll need it each time
+          you sign in on a new device.
+        </p>
       </div>
       <div className="flex flex-wrap items-center gap-5">
         <FakeQr seed={totp.secret} />
         <div className="flex min-w-[200px] flex-1 flex-col gap-1.5">
           <span className="text-md font-semibold">Can’t scan? Enter this key</span>
-          <code className="rounded-input bg-surface-2 px-3 py-2 font-mono text-lg tracking-[0.08em]">{totp.secret}</code>
+          <code className="rounded-input bg-surface-2 px-3 py-2 font-mono text-lg tracking-[0.08em]">
+            {totp.secret}
+          </code>
           <span className="text-sm text-muted">
             Account: {totp.issuer} · {totp.account}
           </span>
         </div>
       </div>
       {error && (
-        <div role="alert" className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink">
+        <div
+          role="alert"
+          className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink"
+        >
           {error}
         </div>
       )}
@@ -329,8 +420,14 @@ function Preferences({ codes }: { codes: string[] }) {
   return (
     <div className="flex flex-col gap-[18px]">
       <h1 className="m-0 font-display text-[28px] font-extrabold">Save your recovery codes</h1>
-      <p className="m-0 leading-normal text-muted">If you lose your phone, each code signs you in once. Store them somewhere safe — they won’t be shown again.</p>
-      <ul aria-label="Recovery codes" className="m-0 grid list-none grid-cols-2 gap-2 rounded-card bg-surface-2 p-4 font-mono text-lg tracking-[0.06em]">
+      <p className="m-0 leading-normal text-muted">
+        If you lose your phone, each code signs you in once. Store them somewhere safe — they won’t be shown
+        again.
+      </p>
+      <ul
+        aria-label="Recovery codes"
+        className="m-0 grid list-none grid-cols-2 gap-2 rounded-card bg-surface-2 p-4 font-mono text-lg tracking-[0.06em]"
+      >
         {codes.map((c) => (
           <li key={c}>{c}</li>
         ))}
@@ -363,14 +460,25 @@ function Preferences({ codes }: { codes: string[] }) {
         onValueChange={setDigest}
         className="grid gap-2"
         options={[
-          { value: "instant", label: "Email me right away", description: "For approvals, failures and assignments" },
-          { value: "daily", label: "Daily digest", description: "One email at 08:00 with everything you missed" },
+          {
+            value: "instant",
+            label: "Email me right away",
+            description: "For approvals, failures and assignments",
+          },
+          {
+            value: "daily",
+            label: "Daily digest",
+            description: "One email at 08:00 with everything you missed",
+          },
           { value: "off", label: "No email", description: "In-app only. Failures still reach you in-app" },
         ]}
       />
       <Checkbox checked={saved} onCheckedChange={setSaved} label="I’ve saved my recovery codes" />
       {error && (
-        <div role="alert" className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink">
+        <div
+          role="alert"
+          className="rounded-button border border-danger-border bg-danger-bg px-3.5 py-3 text-md text-danger-ink"
+        >
           {error}
         </div>
       )}

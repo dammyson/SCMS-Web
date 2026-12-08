@@ -21,8 +21,6 @@ export class ApiError extends Error {
   }
 }
 
-export const API_BASE = "/api";
-
 type Method = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 
 export interface RequestOptions {
@@ -32,36 +30,12 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+/** Every screen request goes to the newsroom backend (/api/v1) through src/lib/live. */
 export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T> {
   const { method = "GET", body, headers = {}, signal } = opts;
-  let res: Response;
-  try {
-    res = await fetch(new URL(`${API_BASE}${path}`, globalThis.location?.origin ?? "http://localhost").toString(), {
-      method,
-      signal,
-      credentials: "same-origin",
-      headers: { Accept: "application/json", ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...headers },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
-  } catch (err) {
-    if ((err as Error).name === "AbortError") throw err;
-    throw new ApiError(0, "network", "You're offline or the server can't be reached.");
-  }
-  const text = await res.text();
-  const data: unknown = text ? safeJson(text) : undefined;
-  if (!res.ok) {
-    const b = (data ?? {}) as { code?: string; message?: string };
-    throw new ApiError(res.status, b.code ?? `http_${res.status}`, b.message ?? res.statusText ?? "Request failed", data);
-  }
-  return data as T;
-}
-
-function safeJson(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return text;
-  }
+  const { liveRequest } = await import("./live");
+  if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+  return liveRequest<T>(method, path, body, headers);
 }
 
 export const get = <T>(path: string, signal?: AbortSignal) => api<T>(path, { signal });

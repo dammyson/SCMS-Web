@@ -71,11 +71,22 @@ export function useDraftEditor(data: DraftPayload | undefined) {
     setSave({ kind: "saving" });
     const run = (async () => {
       try {
-        const res = await patch<SavePayload>(`/drafts/${draftId}/revisions/${r.id}`, editablePart(r), { "If-Match": String(versionRef.current) });
+        const res = await patch<SavePayload>(`/drafts/${draftId}/revisions/${r.id}`, editablePart(r), {
+          "If-Match": String(versionRef.current),
+        });
         versionRef.current = res.version;
         savedSeq.current = seq;
         setReadiness(res.readiness);
-        if (revRef.current) revRef.current = { ...revRef.current, version: res.version, updatedAt: res.savedAt };
+        if (revRef.current) {
+          // Each text save is a new server revision: keep the number in the header in step.
+          revRef.current = {
+            ...revRef.current,
+            version: res.version,
+            updatedAt: res.savedAt,
+            number: res.revision?.number ?? revRef.current.number,
+          };
+          setRev(revRef.current);
+        }
         setSave(editSeq.current === seq ? { kind: "saved", at: res.savedAt } : { kind: "dirty" });
         return true;
       } catch (e) {
@@ -155,14 +166,17 @@ export function useDraftEditor(data: DraftPayload | undefined) {
   }, [doSave]);
 
   /** Server-side change that bumped the version but kept our text (render). */
-  const acceptServer = useCallback((patchRev: Partial<Revision>, version: number, checks?: ReadinessCheck[]) => {
-    versionRef.current = version;
-    if (revRef.current) {
-      revRef.current = { ...revRef.current, ...patchRev, version };
-      setRev(revRef.current);
-    }
-    if (checks) setReadiness(checks);
-  }, []);
+  const acceptServer = useCallback(
+    (patchRev: Partial<Revision>, version: number, checks?: ReadinessCheck[]) => {
+      versionRef.current = version;
+      if (revRef.current) {
+        revRef.current = { ...revRef.current, ...patchRev, version };
+        setRev(revRef.current);
+      }
+      if (checks) setReadiness(checks);
+    },
+    [],
+  );
 
   // Don't lose typing when leaving the page.
   useEffect(() => {

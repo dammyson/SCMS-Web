@@ -19,15 +19,25 @@ import type { SaveState } from "./useDraftEditor";
 // ─── Story facts ─────────────────────────────────────────────────────────
 const FACT_STYLE: Record<Claim["state"], { label: string; card: string; fg: string }> = {
   verified: { label: "Verified", card: "border-line bg-surface", fg: "text-ok-fg" },
-  disputed: { label: "Disputed · excluded", card: "border-danger-border bg-danger-tint", fg: "text-danger-fg" },
-  single_source: { label: "Single source · excluded", card: "border-warn-tint-border bg-warn-tint", fg: "text-warn-fg" },
+  disputed: {
+    label: "Disputed · excluded",
+    card: "border-danger-border bg-danger-tint",
+    fg: "text-danger-fg",
+  },
+  single_source: {
+    label: "Single source · excluded",
+    card: "border-warn-tint-border bg-warn-tint",
+    fg: "text-warn-fg",
+  },
 };
 
 export function factSubline(c: Claim, story: Story): string {
   if (c.state === "disputed") return "Kept out of all captions";
   if (c.state === "single_source") return "Kept out until a second source confirms";
   if (c.excludedFromDrafts) return "Excluded by an editor";
-  const srcs = [...new Set(story.evidence.filter((e) => c.evidenceIds.includes(e.id)).map((e) => e.sourceName))];
+  const srcs = [
+    ...new Set(story.evidence.filter((e) => c.evidenceIds.includes(e.id)).map((e) => e.sourceName)),
+  ];
   return srcs.length > 1 ? `${srcs.length} sources agree` : (srcs[0] ?? "Source not linked");
 }
 
@@ -41,7 +51,10 @@ export function StoryFacts({ story, headingId }: { story: Story; headingId: stri
       )}
       <ul aria-labelledby={headingId} className="m-0 flex list-none flex-col gap-2.5 p-0">
         {story.claims.map((c) => {
-          const s = c.state === "verified" && c.excludedFromDrafts ? { ...FACT_STYLE.verified, label: "Verified · excluded" } : FACT_STYLE[c.state];
+          const s =
+            c.state === "verified" && c.excludedFromDrafts
+              ? { ...FACT_STYLE.verified, label: "Verified · excluded" }
+              : FACT_STYLE[c.state];
           return (
             <li key={c.id} className={cx("flex flex-col gap-1 rounded-[10px] border px-3 py-2.5", s.card)}>
               <span className={cx("text-sm font-bold", s.fg)}>{s.label}</span>
@@ -62,7 +75,17 @@ export function StoryFacts({ story, headingId }: { story: Story; headingId: stri
 }
 
 // ─── Autosave status (aria-live) ─────────────────────────────────────────
-export function SaveStatus({ state, savedAt, tz, onRetry }: { state: SaveState; savedAt?: string; tz: string; onRetry: () => void }) {
+export function SaveStatus({
+  state,
+  savedAt,
+  tz,
+  onRetry,
+}: {
+  state: SaveState;
+  savedAt?: string;
+  tz: string;
+  onRetry: () => void;
+}) {
   const stamp = (at: string) => `${fmt(at, "HH:mm:ss", tz)} ${zoneAbbr(tz, at)}`;
   let body: React.ReactNode = null;
   switch (state.kind) {
@@ -142,14 +165,34 @@ function Diff({ a, b }: { a: string; b: string }) {
 function revisionRows(r: Revision): Array<{ key: string; label: string; text: string }> {
   return [
     { key: "headline", label: "Headline", text: r.headline },
-    ...r.platforms.map((p) => ({ key: `cap-${p.platform}`, label: `${PLATFORM_LABEL[p.platform]} caption`, text: p.caption })),
+    ...r.platforms.map((p) => ({
+      key: `cap-${p.platform}`,
+      label: `${PLATFORM_LABEL[p.platform]} caption`,
+      text: p.caption,
+    })),
     { key: "hashtags", label: "Hashtags", text: r.hashtags.join(" ") },
     { key: "attribution", label: "Source attribution", text: r.attribution },
-    { key: "graphic", label: "Graphic", text: r.creative ? `${TEMPLATES[r.creative.templateId]?.name ?? r.creative.templateId} · ${Object.values(r.creative.fields).filter(Boolean).join(" · ")}` : "None" },
+    {
+      key: "graphic",
+      label: "Graphic",
+      text: r.creative
+        ? `${TEMPLATES[r.creative.templateId]?.name ?? r.creative.templateId} · ${Object.values(r.creative.fields).filter(Boolean).join(" · ")}`
+        : "None",
+    },
   ];
 }
 
-export function CompareDialog({ open, onOpenChange, revisions, current }: { open: boolean; onOpenChange: (o: boolean) => void; revisions: Revision[]; current: Revision }) {
+export function CompareDialog({
+  open,
+  onOpenChange,
+  revisions,
+  current,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  revisions: Revision[];
+  current: Revision;
+}) {
   const others = revisions.filter((r) => r.id !== current.id).sort((a, b) => b.number - a.number);
   const [baseId, setBaseId] = useState<string>(others[0]?.id ?? "");
   const base = others.find((r) => r.id === baseId) ?? others[0];
@@ -161,7 +204,11 @@ export function CompareDialog({ open, onOpenChange, revisions, current }: { open
       onOpenChange={onOpenChange}
       width={880}
       title="Compare versions"
-      description={base ? `Revision ${base.number} → revision ${current.number} (the one you’re editing). Removed words are struck through, added words highlighted.` : undefined}
+      description={
+        base
+          ? `Revision ${base.number} → revision ${current.number} (the one you’re editing). Removed words are struck through, added words highlighted.`
+          : undefined
+      }
     >
       {!base ? (
         <p className="m-0 text-muted">There’s only one revision of this draft so far.</p>
@@ -178,9 +225,15 @@ export function CompareDialog({ open, onOpenChange, revisions, current }: { open
             </Select>
           </label>
           <div className="grid grid-cols-1 gap-x-6 md:grid-cols-[160px_1fr_1fr]">
-            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">Field</span>
-            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">Revision {base.number}</span>
-            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">Changes in revision {current.number}</span>
+            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">
+              Field
+            </span>
+            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">
+              Revision {base.number}
+            </span>
+            <span className="hidden text-sm font-bold uppercase tracking-label text-muted md:block">
+              Changes in revision {current.number}
+            </span>
             {rowsB.map((row) => {
               const old = rowsA.find((x) => x.key === row.key)?.text ?? "";
               const changed = old !== row.text;
@@ -218,19 +271,47 @@ const CLEARANCE = {
 } as const;
 
 export const useMedia = (enabled = true) =>
-  useQuery({ queryKey: ["media"], queryFn: () => get<{ items: Asset[] }>("/media"), enabled, staleTime: 60_000 });
+  useQuery({
+    queryKey: ["media"],
+    queryFn: () => get<{ items: Asset[] }>("/media"),
+    enabled,
+    staleTime: 60_000,
+  });
 
 export function blockReason(a: Asset, targets: Platform[]): string | undefined {
-  if (a.clearance !== "cleared") return a.clearance === "expired" ? "Licence expired · can’t be published" : a.clearance === "pending" ? "Clearance pending · ask the rights owner" : "No licence for social use";
+  if (a.clearance !== "cleared")
+    return a.clearance === "expired"
+      ? "Licence expired · can’t be published"
+      : a.clearance === "pending"
+        ? "Clearance pending · ask the rights owner"
+        : "No licence for social use";
   const missing = targets.filter((t) => !a.permittedPlatforms.includes(t));
   if (missing.length) return `Not cleared for ${missing.map((m) => PLATFORM_LABEL[m]).join(", ")}`;
   return undefined;
 }
 
-export function MediaPicker({ open, onOpenChange, targets, onPick, tz }: { open: boolean; onOpenChange: (o: boolean) => void; targets: Platform[]; onPick: (a: Asset) => void; tz: string }) {
+export function MediaPicker({
+  open,
+  onOpenChange,
+  targets,
+  onPick,
+  tz,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  targets: Platform[];
+  onPick: (a: Asset) => void;
+  tz: string;
+}) {
   const q = useMedia(open);
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} width={640} title="Choose a rights-cleared image" description="Only images cleared for every platform this post goes to can be used. Others are shown so you know why they’re unavailable.">
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      width={640}
+      title="Choose a rights-cleared image"
+      description="Only images cleared for every platform this post goes to can be used. Others are shown so you know why they’re unavailable."
+    >
       {q.isPending ? (
         <div className="flex justify-center p-6">
           <Spinner />
@@ -244,8 +325,20 @@ export function MediaPicker({ open, onOpenChange, targets, onPick, tz }: { open:
             .map((a) => {
               const reason = blockReason(a, targets);
               return (
-                <li key={a.id} className={cx("flex items-center gap-3 rounded-card border p-2.5", reason ? "border-line-soft bg-surface-2" : "border-line")}>
-                  <img src={a.thumbnailUrl} alt="" width={72} height={48} className="h-12 w-[72px] flex-none rounded-[6px] object-cover" />
+                <li
+                  key={a.id}
+                  className={cx(
+                    "flex items-center gap-3 rounded-card border p-2.5",
+                    reason ? "border-line-soft bg-surface-2" : "border-line",
+                  )}
+                >
+                  <img
+                    src={a.thumbnailUrl}
+                    alt=""
+                    width={72}
+                    height={48}
+                    className="h-12 w-[72px] flex-none rounded-[6px] object-cover"
+                  />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="text-md font-semibold text-ink">{a.title}</span>
                     <span className="flex flex-wrap items-center gap-2 text-sm text-muted">

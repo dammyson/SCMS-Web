@@ -69,3 +69,23 @@
     @apply border-2 border-danger-fg;
   }
 }
+
+/* X post preview: X's own timeline colours (light and "lights out"), so the preview matches X, not our brand. */
+.x-post {
+  --x-bg: #ffffff;
+  --x-text: #0f1419;
+  --x-muted: #536471;
+  --x-line: #eff3f4;
+  --x-link: #1d9bf0;
+  --x-avatar: #536471;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--x-bg);
+  color: var(--x-text);
+  border-color: var(--x-line);
+}
+.x-post[data-theme="dark"] {
+  --x-bg: #000000;
+  --x-text: #e7e9ea;
+  --x-muted: #71767b;
+  --x-line: #2f3336;
+}

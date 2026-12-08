@@ -23,7 +23,7 @@ Read these before writing code, in this order:
 | Build | Vite + React 18 + TypeScript (strict) |
 | Routing | React Router v6 (data routers, `createBrowserRouter`) |
 | Server state | TanStack Query v5 |
-| Mock API | MSW v2 (browser + node), fixtures in `src/mocks/` |
+| API | The newsroom backend (`/api/v1`) through `src/lib/live/`; no mock API or fixtures |
 | Styling | Tailwind CSS v3 driven by CSS variables in `src/styles/tokens.css` |
 | Accessible primitives | Radix UI (Dialog, AlertDialog, Tabs, DropdownMenu, Popover, Switch, Checkbox, RadioGroup, Tooltip, Toast) |
 | Command palette | `cmdk` |
@@ -31,7 +31,7 @@ Read these before writing code, in this order:
 | Forms | React Hook Form + Zod |
 | Dates / time zones | `date-fns` + `date-fns-tz` (all times shown in the user's zone, label it) |
 | Fonts | `@fontsource/inter` (400–700) and `@fontsource/archivo` (600–900) |
-| Tests | Vitest + Testing Library, Playwright for e2e, `@axe-core/playwright` for a11y |
+| Tests | Vitest + Testing Library (the mock-based screen and e2e tests were removed) |
 | Lint/format | ESLint (typescript-eslint, jsx-a11y, react-hooks) + Prettier |
 
 ## Project layout to create
@@ -47,10 +47,9 @@ src/
   features/       auth, overview, live-news, stories, studio, approvals, calendar,
                   queue, accounts, sources, settings, notifications, command-palette,
                   incident (pause), templates (graphic renderers)
-  mocks/          handlers.ts, fixtures.ts (start from starter/src/mocks/fixtures.ts), browser.ts
   styles/         tokens.css (copy starter/src/styles/tokens.css), globals.css
   types/          domain.ts (copy starter/src/types/domain.ts)
-  lib/            api.ts (fetch wrapper), permissions.ts, time.ts, format.ts
+  lib/            api.ts (request entry point), live/ (backend adapter), permissions.ts, time.ts, format.ts
 ```
 
 ## Non-negotiable rules
@@ -88,8 +87,7 @@ src/
 Build in the phases in `docs/05-build-plan.md`. After each phase:
 1. `npm run typecheck && npm run lint && npm test` must pass.
 2. Compare each finished screen against its screenshot at 1440 width and fix visual drift.
-3. Run the Playwright a11y smoke test for the new routes.
-4. Commit with a message naming the phase.
+3. Commit with a message naming the phase.
 
 Ask the user before: changing the stack, adding a backend, or inventing business rules
 not in the brief/spec. Everything else (component APIs, file names) is your call.

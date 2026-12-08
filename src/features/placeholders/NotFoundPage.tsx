@@ -6,7 +6,14 @@ export function Component() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title="Page not found" subtitle="That link doesn't go anywhere. It may have moved." />
-      <EmptyState title="Try the command palette" action={<ButtonLink to="/" variant="primary" size={40}>Go to Overview</ButtonLink>}>
+      <EmptyState
+        title="Try the command palette"
+        action={
+          <ButtonLink to="/" variant="primary" size={40}>
+            Go to Overview
+          </ButtonLink>
+        }
+      >
         Press ⌘K (Ctrl K on Windows) to search stories, drafts, accounts and pages.
       </EmptyState>
     </div>

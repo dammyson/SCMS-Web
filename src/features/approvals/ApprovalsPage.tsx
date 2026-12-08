@@ -5,6 +5,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-r
 import { ClaimCard } from "@/components/domain/ClaimCard";
 import { EvidenceItem } from "@/components/domain/EvidenceItem";
 import { PlatformPreview, ScoreCardPreview } from "@/components/domain/PlatformPreview";
+import { XPostPreview } from "@/components/domain/XPostPreview";
 import { Alert, ErrorState, ForbiddenInline } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { chipClass } from "@/components/ui/Chip";
@@ -24,7 +25,17 @@ import { age, timeWithZone } from "@/lib/time";
 import { useIsMobile } from "@/lib/useMedia";
 import { TEMPLATES } from "@/features/templates/templates";
 import type { Platform, Revision } from "@/types/domain";
-import { approvalKey, inboxKey, targetsShort, type AccountView, type ApprovalDetail, type ApprovalFilter, type ApprovalTile, type InboxResponse, type InboxRow } from "./api";
+import {
+  approvalKey,
+  inboxKey,
+  targetsShort,
+  type AccountView,
+  type ApprovalDetail,
+  type ApprovalFilter,
+  type ApprovalTile,
+  type InboxResponse,
+  type InboxRow,
+} from "./api";
 import { PublishNowDialog, RejectDialog, RequestChangesDialog, ScheduleDialog } from "./DecisionDialogs";
 
 const FILTERS: Array<{ value: ApprovalFilter; label: string; short: string }> = [
@@ -36,14 +47,23 @@ const MOBILE_FILTERS: ApprovalFilter[] = ["mine", "all", "high"];
 const PRIORITY_LABEL = { high: "High", normal: "Normal", low: "Low" } as const;
 const PRIORITY_CLS = { high: "text-danger-fg", normal: "text-ink", low: "text-ink-2" } as const;
 
-const useAccounts = () => useQuery({ queryKey: ["accounts"], queryFn: () => get<{ items: AccountView[] }>("/accounts"), staleTime: 30_000 });
+const useAccounts = () =>
+  useQuery({
+    queryKey: ["accounts"],
+    queryFn: () => get<{ items: AccountView[] }>("/accounts"),
+    staleTime: 30_000,
+  });
 
 export function Component() {
   const { id } = useParams();
   const [params, setParams] = useSearchParams();
   const filter = (params.get("f") as ApprovalFilter | null) ?? "mine";
   const mobile = useIsMobile();
-  const q = useQuery({ queryKey: inboxKey(filter), queryFn: () => get<InboxResponse>(`/approvals?filter=${filter}`), refetchInterval: 30_000 });
+  const q = useQuery({
+    queryKey: inboxKey(filter),
+    queryFn: () => get<InboxResponse>(`/approvals?filter=${filter}`),
+    refetchInterval: 30_000,
+  });
   const setFilter = (f: ApprovalFilter) => {
     const next = new URLSearchParams(params);
     next.set("f", f);
@@ -52,7 +72,8 @@ export function Component() {
   const suffix = filter === "mine" ? "" : `?f=${filter}`;
 
   // Desktop shows inbox + detail together; open the first item when none is chosen.
-  if (!mobile && !id && q.data?.items[0]) return <Navigate to={`/approvals/${q.data.items[0].id}${suffix}`} replace />;
+  if (!mobile && !id && q.data?.items[0])
+    return <Navigate to={`/approvals/${q.data.items[0].id}${suffix}`} replace />;
 
   const items = q.data?.items ?? [];
   const idx = items.findIndex((x) => x.id === id);
@@ -68,7 +89,13 @@ export function Component() {
       const n = counts?.[f];
       const text = dark ? meta.short : meta.label;
       return (
-        <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chipClass(filter === f, 40, dark)}>
+        <button
+          key={f}
+          type="button"
+          aria-pressed={filter === f}
+          onClick={() => setFilter(f)}
+          className={chipClass(filter === f, 40, dark)}
+        >
           {text}
           {n !== undefined && f !== "high" ? ` · ${n}` : ""}
         </button>
@@ -84,7 +111,9 @@ export function Component() {
     <ErrorState message={(q.error as Error).message} onRetry={() => void q.refetch()} />
   ) : items.length === 0 ? (
     <EmptyState title={filter === "mine" ? "Nothing waiting for you" : "Nothing here"}>
-      {filter === "mine" ? "New submissions assigned to you appear here. Check All for the rest of the desk." : "No reviews match this filter."}
+      {filter === "mine"
+        ? "New submissions assigned to you appear here. Check All for the rest of the desk."
+        : "No reviews match this filter."}
     </EmptyState>
   ) : (
     <InboxList items={items} currentId={id} suffix={suffix} mobile={mobile} />
@@ -118,7 +147,13 @@ export function Component() {
           <section aria-label="Approval inbox" className="min-w-0 max-w-[400px] flex-[1_1_320px]">
             {inbox}
           </section>
-          <div className="min-w-0 flex-[3_1_520px]">{id ? <ReviewPanel key={id} id={id} afterDecision={onDecided} /> : !q.isPending && items.length === 0 ? null : <SkeletonCard />}</div>
+          <div className="min-w-0 flex-[3_1_520px]">
+            {id ? (
+              <ReviewPanel key={id} id={id} afterDecision={onDecided} />
+            ) : !q.isPending && items.length === 0 ? null : (
+              <SkeletonCard />
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -127,13 +162,26 @@ export function Component() {
 Component.displayName = "ApprovalsPage";
 
 // ─── Inbox ───────────────────────────────────────────────────────────────
-function InboxList({ items, currentId, suffix, mobile }: { items: InboxRow[]; currentId?: string; suffix: string; mobile: boolean }) {
+function InboxList({
+  items,
+  currentId,
+  suffix,
+  mobile,
+}: {
+  items: InboxRow[];
+  currentId?: string;
+  suffix: string;
+  mobile: boolean;
+}) {
   if (mobile)
     return (
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
         {items.map((i) => (
           <li key={i.id}>
-            <Link to={`/approvals/${i.id}${suffix}`} className="flex flex-col gap-1.5 rounded-card border border-line bg-surface p-3.5 text-ink no-underline hover:bg-surface-2 hover:text-ink">
+            <Link
+              to={`/approvals/${i.id}${suffix}`}
+              className="flex flex-col gap-1.5 rounded-card border border-line bg-surface p-3.5 text-ink no-underline hover:bg-surface-2 hover:text-ink"
+            >
               <span className="flex justify-between gap-2 text-sm">
                 <span className={cx("font-bold", PRIORITY_CLS[i.priority])}>
                   {PRIORITY_LABEL[i.priority]} · {CATEGORY_LABEL[i.category]}
@@ -161,18 +209,27 @@ function InboxList({ items, currentId, suffix, mobile }: { items: InboxRow[]; cu
             <Link
               to={`/approvals/${i.id}${suffix}`}
               aria-current={cur ? "page" : undefined}
-              className={cx("flex flex-col gap-1.5 px-4 py-3.5 text-ink no-underline hover:text-ink", cur ? "bg-teal-tint shadow-[inset_3px_0_0_var(--teal-action)]" : "hover:bg-surface-2")}
+              className={cx(
+                "flex flex-col gap-1.5 px-4 py-3.5 text-ink no-underline hover:text-ink",
+                cur ? "bg-teal-tint shadow-[inset_3px_0_0_var(--teal-action)]" : "hover:bg-surface-2",
+              )}
             >
               <span className="flex justify-between gap-2 text-sm text-muted">
-                <span className={cx("font-bold", PRIORITY_CLS[i.priority])}>{PRIORITY_LABEL[i.priority]}</span>
+                <span className={cx("font-bold", PRIORITY_CLS[i.priority])}>
+                  {PRIORITY_LABEL[i.priority]}
+                </span>
                 <span className="tabular">{age(i.submittedAt)}</span>
               </span>
               <span className="font-semibold leading-[1.35]">{i.title}</span>
               <span className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
-                <span className="rounded-[5px] bg-chip px-[7px] py-px font-semibold text-ink-2">{CATEGORY_LABEL[i.category]}</span>
+                <span className="rounded-[5px] bg-chip px-[7px] py-px font-semibold text-ink-2">
+                  {CATEGORY_LABEL[i.category]}
+                </span>
                 <span>{targetsShort(i.targets)}</span>
                 <span>· {i.submittedByName}</span>
-                {i.status === "changes_requested" && <StatusBadge domain="draft" status="changes_requested" />}
+                {i.status === "changes_requested" && (
+                  <StatusBadge domain="draft" status="changes_requested" />
+                )}
               </span>
             </Link>
           </li>
@@ -184,7 +241,8 @@ function InboxList({ items, currentId, suffix, mobile }: { items: InboxRow[]; cu
 
 function InboxBadge({ row }: { row: InboxRow }) {
   if (row.status === "changes_requested") return <StatusBadge domain="draft" status="changes_requested" />;
-  if (row.storyHasDispute) return <StatusBadge meta={{ label: row.dispute ?? "Disputed claim", tone: "danger", dot: "square" }} />;
+  if (row.storyHasDispute)
+    return <StatusBadge meta={{ label: row.dispute ?? "Disputed claim", tone: "danger", dot: "square" }} />;
   if (row.storyStatus) return <StatusBadge domain="story" status={row.storyStatus} />;
   return null;
 }
@@ -198,7 +256,13 @@ function useDecisions(d: ApprovalDetail | undefined, afterDecision: () => string
   const toast = useToast();
   const [dlg, setDlg] = useState<Dlg>(null);
   const m = useMutation({
-    mutationFn: ({ op, body }: { op: "approve" | "reject" | "request-changes"; body: Record<string, unknown> }) => post<ApprovalDetail>(`/approvals/${d!.id}/${op}`, body),
+    mutationFn: ({
+      op,
+      body,
+    }: {
+      op: "approve" | "reject" | "request-changes";
+      body: Record<string, unknown>;
+    }) => post<ApprovalDetail>(`/approvals/${d!.id}/${op}`, body),
     onSuccess: (r, { op, body }) => {
       setDlg(null);
       void qc.invalidateQueries({ queryKey: ["approvals"] });
@@ -217,8 +281,17 @@ function useDecisions(d: ApprovalDetail | undefined, afterDecision: () => string
             : "Changes requested";
       toast({
         title,
-        body: op === "approve" ? `“${r.title}” · one delivery per platform` : `${r.submittedByName} has been told.`,
-        action: op === "approve" ? { label: body.mode === "now" ? "Open queue" : "Open calendar", onClick: () => navigate(body.mode === "now" ? "/queue" : "/calendar") } : undefined,
+        body:
+          op === "approve"
+            ? `“${r.title}” · one delivery per platform`
+            : `${r.submittedByName} has been told.`,
+        action:
+          op === "approve"
+            ? {
+                label: body.mode === "now" ? "Open queue" : "Open calendar",
+                onClick: () => navigate(body.mode === "now" ? "/queue" : "/calendar"),
+              }
+            : undefined,
       });
       navigate(afterDecision(), { replace: true });
     },
@@ -231,15 +304,57 @@ function useDecisions(d: ApprovalDetail | undefined, afterDecision: () => string
   return { dlg, setDlg: open, m, err };
 }
 
-function DecisionDialogs({ d, dec, accounts, tz }: { d: ApprovalDetail; dec: ReturnType<typeof useDecisions>; accounts?: AccountView[]; tz: string }) {
+function DecisionDialogs({
+  d,
+  dec,
+  accounts,
+  tz,
+}: {
+  d: ApprovalDetail;
+  dec: ReturnType<typeof useDecisions>;
+  accounts?: AccountView[];
+  tz: string;
+}) {
   const paused = !!usePublishing().data?.globalPaused;
   const close = (o: boolean) => !o && dec.setDlg(null);
   return (
     <>
-      <ScheduleDialog open={dec.dlg === "schedule"} onOpenChange={close} detail={d} accounts={accounts} tz={tz} pending={dec.m.isPending} error={dec.err} onSubmit={(at, targets) => dec.m.mutate({ op: "approve", body: { mode: "schedule", at, targets } })} />
-      <PublishNowDialog open={dec.dlg === "now"} onOpenChange={close} detail={d} accounts={accounts} paused={paused} pending={dec.m.isPending} error={dec.err} onConfirm={() => dec.m.mutate({ op: "approve", body: { mode: "now" } })} />
-      <RequestChangesDialog open={dec.dlg === "changes"} onOpenChange={close} submitter={d.submittedByName} pending={dec.m.isPending} error={dec.err} onSubmit={(note) => dec.m.mutate({ op: "request-changes", body: { note } })} />
-      <RejectDialog open={dec.dlg === "reject"} onOpenChange={close} detail={d} pending={dec.m.isPending} error={dec.err} onSubmit={(reason, note) => dec.m.mutate({ op: "reject", body: { reason, note } })} />
+      <ScheduleDialog
+        open={dec.dlg === "schedule"}
+        onOpenChange={close}
+        detail={d}
+        accounts={accounts}
+        tz={tz}
+        pending={dec.m.isPending}
+        error={dec.err}
+        onSubmit={(at, targets) => dec.m.mutate({ op: "approve", body: { mode: "schedule", at, targets } })}
+      />
+      <PublishNowDialog
+        open={dec.dlg === "now"}
+        onOpenChange={close}
+        detail={d}
+        accounts={accounts}
+        paused={paused}
+        pending={dec.m.isPending}
+        error={dec.err}
+        onConfirm={() => dec.m.mutate({ op: "approve", body: { mode: "now" } })}
+      />
+      <RequestChangesDialog
+        open={dec.dlg === "changes"}
+        onOpenChange={close}
+        submitter={d.submittedByName}
+        pending={dec.m.isPending}
+        error={dec.err}
+        onSubmit={(note) => dec.m.mutate({ op: "request-changes", body: { note } })}
+      />
+      <RejectDialog
+        open={dec.dlg === "reject"}
+        onOpenChange={close}
+        detail={d}
+        pending={dec.m.isPending}
+        error={dec.err}
+        onSubmit={(reason, note) => dec.m.mutate({ op: "reject", body: { reason, note } })}
+      />
     </>
   );
 }
@@ -251,7 +366,8 @@ function useDecisionGate(d?: ApprovalDetail) {
   if (!d) return { allowed: false, why: null as string | null };
   if (!canDecide) return { allowed: false, why: null };
   if (d.status !== "pending") return { allowed: false, why: null };
-  if (me?.id === d.submittedBy) return { allowed: false, why: "You submitted this revision. Another approver has to review it." };
+  if (me?.id === d.submittedBy)
+    return { allowed: false, why: "You submitted this revision. Another approver has to review it." };
   return { allowed: true, why: null };
 }
 
@@ -262,7 +378,11 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
   const me = useMe().data;
   const q = useQuery({ queryKey: approvalKey(id), queryFn: () => get<ApprovalDetail>(`/approvals/${id}`) });
   const accounts = useAccounts().data?.items;
-  const users = useQuery({ queryKey: ["users"], queryFn: () => get<{ items: Array<{ id: string; name: string; role: string }> }>("/users"), staleTime: 300_000 }).data?.items;
+  const users = useQuery({
+    queryKey: ["users"],
+    queryFn: () => get<{ items: Array<{ id: string; name: string; role: string }> }>("/users"),
+    staleTime: 300_000,
+  }).data?.items;
   const canDecide = useCan("approval.decide");
   const dec = useDecisions(q.data, afterDecision);
   const gate = useDecisionGate(q.data);
@@ -277,15 +397,28 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
   if (q.isPending) return <SkeletonCard />;
   if (q.isError) {
     const e = q.error as ApiError;
-    return e.status === 403 ? <ForbiddenInline message={e.message} /> : <ErrorState title={e.status === 404 ? "This review doesn’t exist" : undefined} message={e.message} onRetry={() => void q.refetch()} />;
+    return e.status === 403 ? (
+      <ForbiddenInline message={e.message} />
+    ) : (
+      <ErrorState
+        title={e.status === 404 ? "This review doesn’t exist" : undefined}
+        message={e.message}
+        onRetry={() => void q.refetch()}
+      />
+    );
   }
   const d = q.data;
   const rev = d.revision;
   const blockers = d.checks.filter((c) => c.blocking && !c.passed);
-  const approvers = (users ?? []).filter((u) => (u.role === "approver" || u.role === "owner") && u.id !== d.submittedBy);
+  const approvers = (users ?? []).filter(
+    (u) => (u.role === "approver" || u.role === "owner") && u.id !== d.submittedBy,
+  );
 
   return (
-    <section aria-labelledby="rv-h" className="flex flex-col gap-[18px] rounded-[16px] border border-line bg-surface p-[22px]">
+    <section
+      aria-labelledby="rv-h"
+      className="flex flex-col gap-[18px] rounded-[16px] border border-line bg-surface p-[22px]"
+    >
       <div className="flex flex-wrap justify-between gap-3">
         <div className="flex min-w-[240px] flex-1 flex-col gap-1.5">
           <span className="flex flex-wrap gap-2">
@@ -312,7 +445,12 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
         {canDecide && d.status === "pending" && (
           <label className="flex flex-col gap-1.5 text-md font-semibold">
             Assignee
-            <Select className="min-w-[160px]" value={d.assigneeId ?? ""} disabled={reassign.isPending} onChange={(e) => reassign.mutate(e.target.value)}>
+            <Select
+              className="min-w-[160px]"
+              value={d.assigneeId ?? ""}
+              disabled={reassign.isPending}
+              onChange={(e) => reassign.mutate(e.target.value)}
+            >
               {!d.assigneeId && <option value="">Unassigned</option>}
               {approvers.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -321,7 +459,11 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
                 </option>
               ))}
             </Select>
-            {reassign.error && <span role="alert" className="text-sm font-semibold text-danger-fg">{errorMessage(reassign.error)}</span>}
+            {reassign.error && (
+              <span role="alert" className="text-sm font-semibold text-danger-fg">
+                {errorMessage(reassign.error)}
+              </span>
+            )}
           </label>
         )}
       </div>
@@ -346,7 +488,8 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
         <>
           {blockers.length > 0 && (
             <Alert tone="danger" title="Can’t approve yet">
-              {blockers.map((b) => `${b.label}: ${b.detail}`).join(" · ")}. Request changes so the editor can fix it.
+              {blockers.map((b) => `${b.label}: ${b.detail}`).join(" · ")}. Request changes so the editor can
+              fix it.
             </Alert>
           )}
           {dec.err && !dec.dlg && (
@@ -355,16 +498,33 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
             </Alert>
           )}
           <div className="flex flex-wrap gap-2 border-t border-line-soft pt-3.5">
-            <Button variant="primary" size={46} className="rounded-[10px] px-5" disabled={blockers.length > 0} onClick={() => dec.setDlg("schedule")}>
+            <Button
+              variant="primary"
+              size={46}
+              className="rounded-[10px] px-5"
+              disabled={blockers.length > 0}
+              onClick={() => dec.setDlg("schedule")}
+            >
               Approve & schedule
             </Button>
-            <Button variant="outline" size={46} className="rounded-[10px] font-bold" disabled={blockers.length > 0} onClick={() => dec.setDlg("now")}>
+            <Button
+              variant="outline"
+              size={46}
+              className="rounded-[10px] font-bold"
+              disabled={blockers.length > 0}
+              onClick={() => dec.setDlg("now")}
+            >
               Approve & publish now
             </Button>
             <Button size={46} className="rounded-[10px]" onClick={() => dec.setDlg("changes")}>
               Request changes
             </Button>
-            <Button variant="ghost-danger" size={46} className="ml-auto rounded-[10px]" onClick={() => dec.setDlg("reject")}>
+            <Button
+              variant="ghost-danger"
+              size={46}
+              className="ml-auto rounded-[10px]"
+              onClick={() => dec.setDlg("reject")}
+            >
               Reject…
             </Button>
           </div>
@@ -377,8 +537,12 @@ function ReviewPanel({ id, afterDecision }: { id: string; afterDecision: () => s
 
 function DecisionBadge({ d }: { d: ApprovalDetail }) {
   if (d.status === "pending") return <StatusBadge domain="draft" status="in_review" />;
-  if (d.status === "approved") return <StatusBadge domain="draft" status={d.revision?.status === "superseded" ? "superseded" : "approved"} />;
-  if (d.status === "rejected") return <StatusBadge meta={{ label: "Rejected", tone: "danger", dot: "square" }} />;
+  if (d.status === "approved")
+    return (
+      <StatusBadge domain="draft" status={d.revision?.status === "superseded" ? "superseded" : "approved"} />
+    );
+  if (d.status === "rejected")
+    return <StatusBadge meta={{ label: "Rejected", tone: "danger", dot: "square" }} />;
   return <StatusBadge domain="draft" status="changes_requested" />;
 }
 
@@ -388,12 +552,20 @@ function DecisionOutcome({ d, tz }: { d: ApprovalDetail; tz: string }) {
   if (d.status === "approved")
     return (
       <Alert tone={d.decision.note ? "warn" : "ok"} title={`Approved by ${by}`}>
-        {d.decision.note ? `${d.decision.note}.` : d.scheduled ? `Scheduled for ${timeWithZone(d.scheduled.at, tz)}.` : "Deliveries are in the Publish Queue."}
+        {d.decision.note
+          ? `${d.decision.note}.`
+          : d.scheduled
+            ? `Scheduled for ${timeWithZone(d.scheduled.at, tz)}.`
+            : "Deliveries are in the Publish Queue."}
       </Alert>
     );
   return (
-    <Alert tone={d.status === "rejected" ? "danger" : "warn"} title={`${d.status === "rejected" ? "Rejected" : "Changes requested"} by ${by}`}>
-      {[d.decision.reason, d.decision.note && `“${d.decision.note}”`].filter(Boolean).join(" · ") || "No note."}
+    <Alert
+      tone={d.status === "rejected" ? "danger" : "warn"}
+      title={`${d.status === "rejected" ? "Rejected" : "Changes requested"} by ${by}`}
+    >
+      {[d.decision.reason, d.decision.note && `“${d.decision.note}”`].filter(Boolean).join(" · ") ||
+        "No note."}
     </Alert>
   );
 }
@@ -402,9 +574,20 @@ const TILE_FG = { ok: "text-ok-fg", warn: "text-warn-fg", danger: "text-danger-f
 function Tiles({ tiles, only, compact }: { tiles: ApprovalTile[]; only?: string[]; compact?: boolean }) {
   const shown = only ? tiles.filter((t) => only.includes(t.key)) : tiles;
   return (
-    <ul className={cx("m-0 grid list-none gap-2.5 p-0", compact ? "grid-cols-2" : "grid-cols-[repeat(auto-fit,minmax(200px,1fr))]")}>
+    <ul
+      className={cx(
+        "m-0 grid list-none gap-2.5 p-0",
+        compact ? "grid-cols-2" : "grid-cols-[repeat(auto-fit,minmax(200px,1fr))]",
+      )}
+    >
       {shown.map((t) => (
-        <li key={t.key} className={cx("flex flex-col gap-1 rounded-card", compact ? "border border-line bg-surface px-3 py-2.5" : "bg-surface-2 px-3.5 py-3")}>
+        <li
+          key={t.key}
+          className={cx(
+            "flex flex-col gap-1 rounded-card",
+            compact ? "border border-line bg-surface px-3 py-2.5" : "bg-surface-2 px-3.5 py-3",
+          )}
+        >
           <span className="text-sm font-semibold text-muted">{t.label}</span>
           <span className={cx("font-bold", TILE_FG[t.tone], compact && "text-md")}>
             {t.tone === "ok" ? "✓ " : t.tone === "danger" ? "■ " : ""}
@@ -421,10 +604,26 @@ function previewMeta(p: Revision["platforms"][number], rev: Revision) {
   const count = captionCount(p.platform, p.caption);
   const media = rev.creative?.render?.status === "ready";
   if (p.platform === "facebook") return `${media ? "Photo post" : "Text post"} · ${count.label}`;
-  return [count.label, p.platform === "instagram" ? (media ? "media ✓" : "no media") : null, p.altText?.trim() ? "alt text ✓" : "no alt text"].filter(Boolean).join(" · ");
+  return [
+    count.label,
+    p.platform === "instagram" ? (media ? "media ✓" : "no media") : null,
+    p.altText?.trim() ? "alt text ✓" : "no alt text",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
-function PreviewCard({ p, rev, accounts, full }: { p: Platform; rev: Revision; accounts?: AccountView[]; full?: boolean }) {
+function PreviewCard({
+  p,
+  rev,
+  accounts,
+  full,
+}: {
+  p: Platform;
+  rev: Revision;
+  accounts?: AccountView[];
+  full?: boolean;
+}) {
   const pv = rev.platforms.find((x) => x.platform === p);
   const acc = accounts?.find((a) => a.platform === p);
   const creative = rev.creative;
@@ -437,6 +636,35 @@ function PreviewCard({ p, rev, accounts, full }: { p: Platform; rev: Revision; a
       className="rounded-[8px]"
     />
   );
+  if (p === "x")
+    return (
+      <div className="flex flex-col gap-2 rounded-card border border-line p-3">
+        <XPostPreview
+          name={acc?.profileName ?? "Sports Media"}
+          handle={(acc?.handle.split(" · ")[0] ?? "account").replace(/^@/, "")}
+          avatarUrl={acc?.avatarUrl}
+          verified={!!acc?.verifiedType}
+          caption={pv?.caption ?? ""}
+          altText={pv?.altText}
+          notConnected={!acc}
+          imageUrl={pv?.mediaUrl}
+          imageFallback={
+            creative && !pv?.mediaCount ? (
+              <ScoreCardPreview
+                templateId={creative.templateId}
+                ratio="16:9"
+                fields={creative.fields}
+                label={`Draft of the ${TEMPLATES[creative.templateId]?.name ?? "graphic"} for X`}
+                className="rounded-none"
+              />
+            ) : undefined
+          }
+        />
+        {pv?.problems.length ? (
+          <span className="text-sm font-semibold text-danger-fg">{pv.problems.join(" · ")}</span>
+        ) : null}
+      </div>
+    );
   if (full)
     return (
       <PlatformPreview
@@ -444,22 +672,42 @@ function PreviewCard({ p, rev, accounts, full }: { p: Platform; rev: Revision; a
         handle={acc ? channelName(acc) : `${PLATFORM_LABEL[p]} · not connected`}
         caption={pv?.caption ?? ""}
         media={graphic}
-        meta={pv ? (pv.problems.length ? pv.problems.join(" · ") : previewMeta(pv, rev)) : "No version for this platform"}
+        meta={
+          pv
+            ? pv.problems.length
+              ? pv.problems.join(" · ")
+              : previewMeta(pv, rev)
+            : "No version for this platform"
+        }
         metaTone={pv?.problems.length ? "danger" : "muted"}
       />
     );
   return (
     <div className="flex flex-col gap-2 rounded-card border border-line p-3">
-      <span className="text-md font-bold">{acc ? channelName(acc) : `${PLATFORM_LABEL[p]} · not connected`}</span>
+      <span className="text-md font-bold">
+        {acc ? channelName(acc) : `${PLATFORM_LABEL[p]} · not connected`}
+      </span>
       {graphic}
       <span className="line-clamp-3 text-md leading-[1.45] text-ink-2">{pv?.caption}</span>
-      {pv && <span className={cx("text-sm", pv.problems.length ? "font-semibold text-danger-fg" : "text-muted")}>{pv.problems.length ? pv.problems.join(" · ") : previewMeta(pv, rev)}</span>}
+      {pv && (
+        <span className={cx("text-sm", pv.problems.length ? "font-semibold text-danger-fg" : "text-muted")}>
+          {pv.problems.length ? pv.problems.join(" · ") : previewMeta(pv, rev)}
+        </span>
+      )}
     </div>
   );
 }
 
 // ─── Mobile review (shot 11) ─────────────────────────────────────────────
-function MobileReview({ id, back, afterDecision }: { id: string; back: string; afterDecision: () => string }) {
+function MobileReview({
+  id,
+  back,
+  afterDecision,
+}: {
+  id: string;
+  back: string;
+  afterDecision: () => string;
+}) {
   const tz = useTz();
   const q = useQuery({ queryKey: approvalKey(id), queryFn: () => get<ApprovalDetail>(`/approvals/${id}`) });
   const accounts = useAccounts().data?.items;
@@ -476,7 +724,11 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
   return (
     <div className="-mx-4 -mt-5 flex min-h-full flex-col">
       <div className="flex items-start gap-1 bg-surface px-2 pb-1 pt-2">
-        <Link to={back} aria-label="Back to approvals" className="flex h-11 w-11 flex-none items-center justify-center rounded-button text-ink hover:bg-surface-2">
+        <Link
+          to={back}
+          aria-label="Back to approvals"
+          className="flex h-11 w-11 flex-none items-center justify-center rounded-button text-ink hover:bg-surface-2"
+        >
           <ChevronLeft size={22} aria-hidden="true" />
         </Link>
         <div className="flex min-w-0 flex-col py-1">
@@ -487,7 +739,16 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
         </div>
       </div>
       <Tabs value={tab} onValueChange={setTab} className="flex flex-1 flex-col">
-        <TabsList label="Review panels" grid className="bg-surface" items={[{ value: "evidence", label: "Evidence" }, { value: "draft", label: "Draft" }, { value: "preview", label: "Preview" }]} />
+        <TabsList
+          label="Review panels"
+          grid
+          className="bg-surface"
+          items={[
+            { value: "evidence", label: "Evidence" },
+            { value: "draft", label: "Draft" },
+            { value: "preview", label: "Preview" },
+          ]}
+        />
         <div className="flex flex-1 flex-col gap-3 px-4 pb-4 pt-3">
           <DecisionOutcome d={d} tz={tz} />
           {gate.why && <Alert tone="info">{gate.why}</Alert>}
@@ -517,7 +778,9 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
                 <span className="font-semibold">{rev.headline}</span>
                 {rev.platforms.map((pv) => (
                   <div key={pv.platform} className="flex flex-col gap-1 border-t border-line-soft pt-2.5">
-                    <span className="text-sm font-semibold text-muted">{PLATFORM_LABEL[pv.platform]} caption</span>
+                    <span className="text-sm font-semibold text-muted">
+                      {PLATFORM_LABEL[pv.platform]} caption
+                    </span>
                     <span className="whitespace-pre-line">{pv.caption}</span>
                     <span className="text-sm text-muted">{captionCount(pv.platform, pv.caption).label}</span>
                   </div>
@@ -532,7 +795,13 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
           <TabsContent value="preview" className="flex flex-col gap-3">
             <div role="group" aria-label="Platform" className="flex gap-1.5">
               {d.targets.map((t) => (
-                <button key={t} type="button" aria-pressed={t === p} onClick={() => setPlatform(t)} className={chipClass(t === p, 40)}>
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={t === p}
+                  onClick={() => setPlatform(t)}
+                  className={chipClass(t === p, 40)}
+                >
                   {PLATFORM_LABEL[t]}
                 </button>
               ))}
@@ -549,7 +818,13 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
               {dec.err}
             </p>
           )}
-          <Button variant="primary" size={50} className="w-full rounded-[12px]" disabled={blocked} onClick={() => dec.setDlg("now")}>
+          <Button
+            variant="primary"
+            size={50}
+            className="w-full rounded-[12px]"
+            disabled={blocked}
+            onClick={() => dec.setDlg("now")}
+          >
             Approve & publish now
           </Button>
           <div className="grid grid-cols-3 gap-2">
@@ -563,7 +838,11 @@ function MobileReview({ id, back, afterDecision }: { id: string; back: string; a
               Reject
             </Button>
           </div>
-          {blocked && <span className="text-center text-sm font-semibold text-danger-fg">Readiness checks failed · request changes instead</span>}
+          {blocked && (
+            <span className="text-center text-sm font-semibold text-danger-fg">
+              Readiness checks failed · request changes instead
+            </span>
+          )}
           <DecisionDialogs d={d} dec={dec} accounts={accounts} tz={tz} />
         </div>
       )}

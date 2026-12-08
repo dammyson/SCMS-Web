@@ -20,7 +20,10 @@ export function RequireAuth() {
   if (me.isError)
     return (
       <div className="mx-auto max-w-[520px] p-8">
-        <ErrorState message="We couldn't reach Sports Media. Check your connection." onRetry={() => void me.refetch()} />
+        <ErrorState
+          message="We couldn't reach Sports Media. Check your connection."
+          onRetry={() => void me.refetch()}
+        />
       </div>
     );
   if (!me.data) {

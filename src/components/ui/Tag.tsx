@@ -2,7 +2,15 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/format";
 
 /** Small 5px-radius label ("Tier 1", "Result"). */
-export function Tag({ children, tone = "neutral", className }: { children: ReactNode; tone?: "neutral" | "warn" | "teal"; className?: string }) {
+export function Tag({
+  children,
+  tone = "neutral",
+  className,
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "warn" | "teal";
+  className?: string;
+}) {
   return (
     <span
       className={cx(
@@ -19,7 +27,15 @@ export function Tag({ children, tone = "neutral", className }: { children: React
 }
 
 /** Rounded pill label ("Football · Continental League", "Draft · Revision 2"). */
-export function Pill({ children, tone = "neutral", className }: { children: ReactNode; tone?: "neutral" | "info" | "teal" | "ok" | "danger" | "warn"; className?: string }) {
+export function Pill({
+  children,
+  tone = "neutral",
+  className,
+}: {
+  children: ReactNode;
+  tone?: "neutral" | "info" | "teal" | "ok" | "danger" | "warn";
+  className?: string;
+}) {
   return (
     <span
       className={cx(

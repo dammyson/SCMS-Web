@@ -22,7 +22,9 @@ const onSystemChange = () => applyAppearance(loadAppearance());
 
 export function applyAppearance(a: Appearance): void {
   const root = document.documentElement;
-  const dark = a.theme === "dark" || (a.theme === "system" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+  const dark =
+    a.theme === "dark" ||
+    (a.theme === "system" && window.matchMedia?.("(prefers-color-scheme: dark)").matches);
   root.dataset.theme = dark ? "dark" : "light";
   root.dataset.density = a.density;
   root.dataset.reduceMotion = String(a.reduceMotion);

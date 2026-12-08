@@ -62,7 +62,9 @@ export function Table<T>({
       onRowOpen(r);
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      const sib = (e.key === "ArrowDown" ? e.currentTarget.nextElementSibling : e.currentTarget.previousElementSibling) as HTMLElement | null;
+      const sib = (
+        e.key === "ArrowDown" ? e.currentTarget.nextElementSibling : e.currentTarget.previousElementSibling
+      ) as HTMLElement | null;
       sib?.focus();
     }
   };
@@ -88,8 +90,20 @@ export function Table<T>({
                 <th
                   key={c.key}
                   scope="col"
-                  aria-sort={c.sortable ? (active ? (sort.dir === "asc" ? "ascending" : "descending") : "none") : undefined}
-                  className={cx("whitespace-nowrap px-3 py-2.5 text-xs font-bold uppercase tracking-label text-muted", c.align === "right" && "text-right", c.align === "center" && "text-center")}
+                  aria-sort={
+                    c.sortable
+                      ? active
+                        ? sort.dir === "asc"
+                          ? "ascending"
+                          : "descending"
+                        : "none"
+                      : undefined
+                  }
+                  className={cx(
+                    "whitespace-nowrap px-3 py-2.5 text-xs font-bold uppercase tracking-label text-muted",
+                    c.align === "right" && "text-right",
+                    c.align === "center" && "text-center",
+                  )}
                   style={{ width: c.width }}
                 >
                   {c.srHeader && !c.header ? (
@@ -97,11 +111,25 @@ export function Table<T>({
                   ) : c.sortable && onSort ? (
                     <button
                       type="button"
-                      onClick={() => onSort(active && sort.dir === "desc" ? { key: c.key, dir: "asc" } : { key: c.key, dir: active ? "desc" : "asc" })}
+                      onClick={() =>
+                        onSort(
+                          active && sort.dir === "desc"
+                            ? { key: c.key, dir: "asc" }
+                            : { key: c.key, dir: active ? "desc" : "asc" },
+                        )
+                      }
                       className="relative inline-flex items-center gap-1 uppercase after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-ink"
                     >
                       {c.header}
-                      {active ? sort.dir === "asc" ? <ArrowUp size={14} aria-hidden="true" /> : <ArrowDown size={14} aria-hidden="true" /> : <ArrowUpDown size={14} aria-hidden="true" className="opacity-50" />}
+                      {active ? (
+                        sort.dir === "asc" ? (
+                          <ArrowUp size={14} aria-hidden="true" />
+                        ) : (
+                          <ArrowDown size={14} aria-hidden="true" />
+                        )
+                      ) : (
+                        <ArrowUpDown size={14} aria-hidden="true" className="opacity-50" />
+                      )}
                     </button>
                   ) : (
                     c.header
@@ -129,19 +157,34 @@ export function Table<T>({
                 aria-label={onRowOpen && rowLabel ? rowLabel(r) : undefined}
                 aria-selected={selectable ? on : undefined}
                 onKeyDown={(e) => onRowKey(e, r)}
-                className={cx("border-b border-line align-middle last:border-b-0", on && "bg-row-selected", onRowOpen && "focus-visible:outline-offset-[-3px]", rowClassName?.(r))}
+                className={cx(
+                  "border-b border-line align-middle last:border-b-0",
+                  on && "bg-row-selected",
+                  onRowOpen && "focus-visible:outline-offset-[-3px]",
+                  rowClassName?.(r),
+                )}
               >
                 {selectable && (
                   <td className="px-3 py-3">
                     <Checkbox
                       ariaLabel={`Select ${rowLabel?.(r) ?? id}`}
                       checked={on}
-                      onCheckedChange={(v) => onSelectionChange(v ? [...selection, id] : selection.filter((x) => x !== id))}
+                      onCheckedChange={(v) =>
+                        onSelectionChange(v ? [...selection, id] : selection.filter((x) => x !== id))
+                      }
                     />
                   </td>
                 )}
                 {columns.map((c) => (
-                  <td key={c.key} className={cx("density-row px-3 py-3", c.align === "right" && "text-right", c.align === "center" && "text-center", c.className)}>
+                  <td
+                    key={c.key}
+                    className={cx(
+                      "density-row px-3 py-3",
+                      c.align === "right" && "text-right",
+                      c.align === "center" && "text-center",
+                      c.className,
+                    )}
+                  >
                     {c.cell(r)}
                   </td>
                 ))}
@@ -154,7 +197,11 @@ export function Table<T>({
   );
 }
 
-export function sortRows<T>(rows: T[], sort: SortState, get: (r: T, key: string) => string | number | undefined): T[] {
+export function sortRows<T>(
+  rows: T[],
+  sort: SortState,
+  get: (r: T, key: string) => string | number | undefined,
+): T[] {
   if (!sort) return rows;
   const m = sort.dir === "asc" ? 1 : -1;
   return [...rows].sort((a, b) => {

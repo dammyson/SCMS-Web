@@ -23,7 +23,13 @@ export function Component() {
       <EmptyState
         center
         title="No drafts yet"
-        action={canEdit ? <ButtonLink to="/studio/new" variant="primary">Compose from a story</ButtonLink> : undefined}
+        action={
+          canEdit ? (
+            <ButtonLink to="/studio/new" variant="primary">
+              Compose from a story
+            </ButtonLink>
+          ) : undefined
+        }
       >
         Drafts are generated from verified stories. Open a story and choose Generate draft.
       </EmptyState>

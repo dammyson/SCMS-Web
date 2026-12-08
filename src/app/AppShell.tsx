@@ -1,9 +1,13 @@
 import * as RDialog from "@radix-ui/react-dialog";
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation, useMatches } from "react-router-dom";
 import { OfflineBanner } from "@/components/ui/Alert";
 import { CommandPalette } from "@/features/command-palette/CommandPalette";
 import { PauseAllDialog, ResumeDialog } from "@/features/incident/PauseDialogs";
+import { setCardBrand } from "@/features/templates/brand";
+import { get } from "@/lib/api";
+import type { Brand } from "@/lib/live/handlers/admin";
 import { useIsDesktop, useIsWide } from "@/lib/useMedia";
 import { useOnline } from "@/lib/useOnline";
 import type { RouteHandle } from "./router";
@@ -31,6 +35,12 @@ export function AppShell() {
 
   useEffect(() => setDrawer(false), [loc.pathname]);
 
+  // Cards everywhere (previews, Studio and the captured post image) are drawn in the saved brand.
+  const brand = useQuery({ queryKey: ["brand"], queryFn: () => get<Brand>("/brand"), staleTime: 5 * 60_000 });
+  useEffect(() => {
+    if (brand.data) setCardBrand({ name: brand.data.name, colours: brand.data.colours ?? undefined });
+  }, [brand.data]);
+
   useEffect(() => {
     document.title = handle.title ? `${handle.title} · Sports Media` : "Sports Media";
   }, [handle.title]);
@@ -47,7 +57,12 @@ export function AppShell() {
   }, []);
 
   const api = useMemo<ShellApi>(
-    () => ({ openPalette: () => setPalette(true), openPause: () => setPause(true), openResume: () => setResume(true), openNavDrawer: () => setDrawer(true) }),
+    () => ({
+      openPalette: () => setPalette(true),
+      openPause: () => setPause(true),
+      openResume: () => setResume(true),
+      openNavDrawer: () => setDrawer(true),
+    }),
     [],
   );
 
@@ -59,7 +74,10 @@ export function AppShell() {
 
   return (
     <ShellContext.Provider value={api}>
-      <a href="#main" className="sr-only z-[70] rounded-button bg-surface px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <a
+        href="#main"
+        className="sr-only z-[70] rounded-button bg-surface px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+      >
         Skip to content
       </a>
       <div className="flex min-h-dvh bg-canvas">
@@ -86,7 +104,11 @@ export function AppShell() {
           <div className="max-md:hidden">
             <TopBar showMenuButton={!desktop} />
           </div>
-          <main id="main" tabIndex={-1} className="mx-auto w-full max-w-content flex-1 px-4 pb-24 pt-5 outline-none md:px-6 md:pb-10 lg:px-8 lg:pt-7">
+          <main
+            id="main"
+            tabIndex={-1}
+            className="mx-auto w-full max-w-content flex-1 px-4 pb-24 pt-5 outline-none md:px-6 md:pb-10 lg:px-8 lg:pt-7"
+          >
             <Outlet />
           </main>
         </div>

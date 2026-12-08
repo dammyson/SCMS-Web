@@ -21,7 +21,10 @@ export function Component() {
   const [params] = useSearchParams();
   const highlight = params.get("story");
   const [pendingId, setPendingId] = useState<string | null>(null);
-  const q = useQuery({ queryKey: ["stories", "compose"], queryFn: () => get<{ items: StoryListItem[] }>("/stories") });
+  const q = useQuery({
+    queryKey: ["stories", "compose"],
+    queryFn: () => get<{ items: StoryListItem[] }>("/stories"),
+  });
   const gen = useMutation({
     mutationFn: (id: string) => {
       setPendingId(id);
@@ -50,10 +53,16 @@ export function Component() {
 
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader title="Compose" size="studio" subtitle="Choose a story. The draft is written from its verified facts only; disputed and single-source facts stay out." />
+      <PageHeader
+        title="Compose"
+        size="studio"
+        subtitle="Choose a story. The draft is written from its verified facts only; disputed and single-source facts stay out."
+      />
       {gen.error && (
         <Alert tone="danger" live="alert">
-          {gen.error instanceof ApiError && gen.error.isForbidden ? gen.error.message : errorMessage(gen.error)}
+          {gen.error instanceof ApiError && gen.error.isForbidden
+            ? gen.error.message
+            : errorMessage(gen.error)}
         </Alert>
       )}
       {stories.length === 0 ? (
@@ -66,13 +75,20 @@ export function Component() {
             const verified = s.claims.filter((c) => c.state === "verified" && !c.excludedFromDrafts).length;
             const excluded = s.claims.length - verified;
             return (
-              <li key={s.id} className={cx("flex flex-wrap items-center gap-3 rounded-card border bg-surface p-3.5", s.id === highlight ? "border-teal-action" : "border-line")}>
+              <li
+                key={s.id}
+                className={cx(
+                  "flex flex-wrap items-center gap-3 rounded-card border bg-surface p-3.5",
+                  s.id === highlight ? "border-teal-action" : "border-line",
+                )}
+              >
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="font-semibold text-ink">{s.title}</span>
                   <span className="flex flex-wrap items-center gap-2 text-sm text-muted">
                     <StatusBadge domain="story" status={s.status} />
                     <span>
-                      {s.id} · {CATEGORY_LABEL[s.category]} · {verified} verified {verified === 1 ? "fact" : "facts"}
+                      {s.id} · {CATEGORY_LABEL[s.category]} · {verified} verified{" "}
+                      {verified === 1 ? "fact" : "facts"}
                       {excluded ? ` · ${excluded} excluded` : ""}
                     </span>
                   </span>
@@ -82,7 +98,14 @@ export function Component() {
                     Open draft<span className="sr-only"> for {s.title}</span>
                   </ButtonLink>
                 ) : (
-                  <Button size={40} variant="primary" loading={pendingId === s.id} disabled={!!pendingId || verified === 0} disabledReason="No verified facts to write from yet" onClick={() => gen.mutate(s.id)}>
+                  <Button
+                    size={40}
+                    variant="primary"
+                    loading={pendingId === s.id}
+                    disabled={!!pendingId || verified === 0}
+                    disabledReason="No verified facts to write from yet"
+                    onClick={() => gen.mutate(s.id)}
+                  >
                     Generate draft<span className="sr-only"> for {s.title}</span>
                   </Button>
                 )}

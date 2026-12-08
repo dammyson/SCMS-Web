@@ -1,7 +1,7 @@
 import type { Role } from "@/types/domain";
 
-// Spec §19. The UI hides what a role can't do; the mock server enforces the same table and
-// returns 403 so the UI's inline "You don't have permission…" path is exercised too.
+// Spec §19. The UI hides what a role can't do; the backend enforces permissions and returns 403,
+// which the UI shows inline as "You don't have permission…".
 export type Action =
   | "content.edit" // create/edit stories & drafts
   | "approval.decide" // approve / reject / request changes (never own work)
@@ -12,6 +12,7 @@ export type Action =
   | "admin.users"
   | "admin.automation"
   | "admin.brand"
+  | "admin.catalog"
   | "reporting.view";
 
 const TABLE: Record<Action, Role[]> = {
@@ -24,6 +25,7 @@ const TABLE: Record<Action, Role[]> = {
   "admin.users": ["owner"],
   "admin.automation": ["owner"],
   "admin.brand": ["owner"],
+  "admin.catalog": ["owner"],
   "reporting.view": ["owner", "editor", "approver", "analyst"],
 };
 
@@ -32,7 +34,11 @@ export function can(role: Role | undefined, action: Action): boolean {
 }
 
 /** Approvers can't approve their own work, whatever their role. */
-export function canDecideOn(role: Role | undefined, userId: string | undefined, submittedBy: string): boolean {
+export function canDecideOn(
+  role: Role | undefined,
+  userId: string | undefined,
+  submittedBy: string,
+): boolean {
   return can(role, "approval.decide") && !!userId && userId !== submittedBy;
 }
 

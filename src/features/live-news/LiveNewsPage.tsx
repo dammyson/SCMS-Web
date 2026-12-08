@@ -23,7 +23,8 @@ import { timeWithZone } from "@/lib/time";
 import type { Story } from "@/types/domain";
 import type { ItemRow, ItemsResponse } from "./api";
 
-const DEFAULTS = { league: "Continental League", freshness: "2h" };
+// Opens on everything from the last day.
+const DEFAULTS: Record<string, string> = { freshness: "24h" };
 const FILTER_KEYS = ["q", "league", "freshness", "tier", "lang", "status", "assignee"] as const;
 const STATUS_OPTIONS = [
   { value: "new", label: "New" },
@@ -54,7 +55,7 @@ export function Component() {
   const [actionError, setActionError] = useState<unknown>(null);
   const [kw, setKw] = useState(sp.get("q") ?? "");
 
-  // First visit: apply the default view (Continental League, last 2 h), kept in the URL.
+  // First visit: apply the default view, kept in the URL.
   useEffect(() => {
     if ([...sp.keys()].length === 0) setSp(DEFAULTS, { replace: true });
   }, [sp, setSp]);
@@ -172,7 +173,7 @@ export function Component() {
     <div className="flex flex-col gap-[18px]">
       <PageHeader
         title="Live News"
-        subtitle="Incoming items from 14 authorized sources · grouped into duplicate clusters"
+        subtitle={`Incoming items from ${d?.sourceCount ?? 14} authorized sources · grouped into duplicate clusters`}
         actions={
           canEdit && (
             <div className={cx("flex flex-wrap gap-2", selected.length === 0 && "max-md:hidden")}>
@@ -242,7 +243,10 @@ export function Component() {
             label="League"
             value={list("league")}
             onChange={(v) => update({ league: v.join(",") })}
-            options={(d?.facets.leagues ?? [DEFAULTS.league]).map((l) => ({ value: l, label: l }))}
+            options={(d?.facets.leagues ?? (DEFAULTS.league ? [DEFAULTS.league] : [])).map((l) => ({
+              value: l,
+              label: l,
+            }))}
           />
           <ChipSelect
             label="Freshness"
@@ -557,7 +561,10 @@ function SortButton({
       <span className="sr-only">Sort by </span>
       {label}
       {srLabel && <span className="sr-only"> ({srLabel.toLowerCase()})</span>}
-      <span className="sr-only"> time{active ? (dir === "desc" ? ", newest first" : ", oldest first") : ""}</span>
+      <span className="sr-only">
+        {" "}
+        time{active ? (dir === "desc" ? ", newest first" : ", oldest first") : ""}
+      </span>
       {active ? (
         dir === "desc" ? (
           <ArrowDown size={13} aria-hidden="true" />

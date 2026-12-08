@@ -40,13 +40,19 @@ interface FormApi {
 export function Component() {
   const { tab = "profile" } = useParams();
   const [form, setForm] = useState<FormApi | null>(null);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => !!form?.dirty && currentLocation.pathname !== nextLocation.pathname);
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      !!form?.dirty && currentLocation.pathname !== nextLocation.pathname,
+  );
   if (!TABS.some((t) => t.id === tab)) return <Navigate to="/settings/profile" replace />;
   const t = tab as TabId;
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Settings" subtitle="Your account and preferences. Workspace settings live under Administration." />
+      <PageHeader
+        title="Settings"
+        subtitle="Your account and preferences. Workspace settings live under Administration."
+      />
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
         <nav aria-label="Settings sections" className="md:w-[210px] md:flex-none">
           <ul className="m-0 flex list-none gap-1 overflow-x-auto p-0 md:flex-col">
@@ -57,7 +63,9 @@ export function Component() {
                   aria-current={id === t ? "page" : undefined}
                   className={cx(
                     "flex h-11 items-center gap-3 whitespace-nowrap rounded-[10px] px-4 text-base font-semibold no-underline",
-                    id === t ? "bg-surface text-teal-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink hover:bg-surface-2 hover:text-ink",
+                    id === t
+                      ? "bg-surface text-teal-ink shadow-[0_0_0_1px_var(--line)]"
+                      : "text-ink hover:bg-surface-2 hover:text-ink",
                   )}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -67,7 +75,10 @@ export function Component() {
             ))}
           </ul>
         </nav>
-        <section aria-labelledby="settings-h" className="flex min-w-0 flex-1 flex-col gap-5 rounded-[16px] border border-line bg-surface p-5 md:p-[30px]">
+        <section
+          aria-labelledby="settings-h"
+          className="flex min-w-0 flex-1 flex-col gap-5 rounded-[16px] border border-line bg-surface p-5 md:p-[30px]"
+        >
           {t === "profile" && <ProfileTab onForm={setForm} />}
           {t === "notifications" && <NotificationsTab onForm={setForm} />}
           {t === "security" && <SecurityTab onForm={setForm} />}
@@ -82,10 +93,22 @@ export function Component() {
               <span role="status" aria-live="polite" className="mr-auto text-md text-muted empty:hidden">
                 {form.dirty ? "Unsaved changes" : ""}
               </span>
-              <Button size={46} className="rounded-[10px]" disabled={!form.dirty || form.saving} onClick={form.discard}>
+              <Button
+                size={46}
+                className="rounded-[10px]"
+                disabled={!form.dirty || form.saving}
+                onClick={form.discard}
+              >
                 Discard
               </Button>
-              <Button size={46} variant="primary" className="rounded-[10px]" disabled={!form.dirty} loading={form.saving} onClick={form.save}>
+              <Button
+                size={46}
+                variant="primary"
+                className="rounded-[10px]"
+                disabled={!form.dirty}
+                loading={form.saving}
+                onClick={form.save}
+              >
                 Save changes
               </Button>
             </div>
@@ -119,7 +142,12 @@ const Heading = ({ title, sub }: { title: string; sub: string }) => (
 );
 
 /** Wires a draft value to the page footer. */
-function useDraft<T>(server: T | undefined, onForm: (f: FormApi | null) => void, persist: (v: T) => Promise<unknown>, onSaved?: (v: T) => void) {
+function useDraft<T>(
+  server: T | undefined,
+  onForm: (f: FormApi | null) => void,
+  persist: (v: T) => Promise<unknown>,
+  onSaved?: (v: T) => void,
+) {
   const toast = useToast();
   const [draft, setDraft] = useState<T | undefined>(server);
   useEffect(() => setDraft(server), [server]);
@@ -132,7 +160,13 @@ function useDraft<T>(server: T | undefined, onForm: (f: FormApi | null) => void,
     },
   });
   useEffect(() => {
-    onForm({ dirty, saving: m.isPending, save: () => m.mutate(), discard: () => setDraft(server), error: m.error ? errorMessage(m.error) : undefined });
+    onForm({
+      dirty,
+      saving: m.isPending,
+      save: () => m.mutate(),
+      discard: () => setDraft(server),
+      error: m.error ? errorMessage(m.error) : undefined,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dirty, m.isPending, m.error, server, draft]);
   useEffect(() => () => onForm(null), [onForm]);
@@ -140,13 +174,31 @@ function useDraft<T>(server: T | undefined, onForm: (f: FormApi | null) => void,
 }
 
 // ─── Profile ─────────────────────────────────────────────────────────────
-const ZONES = ["America/Chicago", "America/New_York", "America/Denver", "America/Los_Angeles", "Europe/London", "Europe/Berlin", "Africa/Lagos", "Asia/Singapore", "Australia/Sydney", "UTC"];
+const ZONES = [
+  "America/Chicago",
+  "America/New_York",
+  "America/Denver",
+  "America/Los_Angeles",
+  "Europe/London",
+  "Europe/Berlin",
+  "Africa/Lagos",
+  "Asia/Singapore",
+  "Australia/Sydney",
+  "UTC",
+];
 
 function ProfileTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
   const qc = useQueryClient();
   const me = useMe().data;
-  const server = me ? { fullName: me.fullName, displayName: me.displayName, timeZone: me.timeZone } : undefined;
-  const [draft, setDraft] = useDraft(server && JSON.stringify(server), onForm, (v) => patch<User>("/me", JSON.parse(v)), () => void qc.invalidateQueries({ queryKey: meKey }));
+  const server = me
+    ? { fullName: me.fullName, displayName: me.displayName, timeZone: me.timeZone }
+    : undefined;
+  const [draft, setDraft] = useDraft(
+    server && JSON.stringify(server),
+    onForm,
+    (v) => patch<User>("/me", JSON.parse(v)),
+    () => void qc.invalidateQueries({ queryKey: meKey }),
+  );
   if (!me || !draft) return <SkeletonCard />;
   const v = JSON.parse(draft) as NonNullable<typeof server>;
   const set = (p: Partial<typeof v>) => setDraft(JSON.stringify({ ...v, ...p }));
@@ -155,18 +207,71 @@ function ProfileTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
       <Heading title="Profile" sub="How you appear to the desk, and the time zone every time is shown in." />
       <div className="flex items-center gap-4">
         <Avatar name={v.displayName || me.fullName} size={72} />
-        <p className="m-0 text-md text-muted">Your initials are shown wherever you’re named. Photo upload isn’t available yet.</p>
+        <p className="m-0 text-md text-muted">
+          Your initials are shown wherever you’re named. Photo upload isn’t available yet.
+        </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name">{(c) => <Input {...c} inputSize={44} value={v.fullName} onChange={(e) => set({ fullName: e.target.value })} autoComplete="name" />}</Field>
-        <Field label="Display name" hint="Shown in bylines, approvals and activity." error={!v.displayName.trim() ? "Display name can’t be empty." : undefined}>
-          {(c) => <Input {...c} inputSize={44} value={v.displayName} onChange={(e) => set({ displayName: e.target.value })} />}
-        </Field>
-        <Field label="Work email" hint="Managed by your Owner.">{(c) => <Input {...c} inputSize={44} value={me.email} readOnly aria-readonly="true" className="bg-surface-2" />}</Field>
-        <Field label="Role" hint="Ask an Owner to change it.">{(c) => <Input {...c} inputSize={44} value={ROLE_LABEL[me.role]} readOnly aria-readonly="true" className="bg-surface-2" />}</Field>
-        <Field label="Time zone" hint={`Every time in the app is shown in this zone, labelled (now ${zoneAbbr(v.timeZone)}, ${zoneOffset(v.timeZone)}).`}>
+        <Field label="Full name">
           {(c) => (
-            <Select {...c} inputSize={44} value={v.timeZone} onChange={(e) => set({ timeZone: e.target.value })}>
+            <Input
+              {...c}
+              inputSize={44}
+              value={v.fullName}
+              onChange={(e) => set({ fullName: e.target.value })}
+              autoComplete="name"
+            />
+          )}
+        </Field>
+        <Field
+          label="Display name"
+          hint="Shown in bylines, approvals and activity."
+          error={!v.displayName.trim() ? "Display name can’t be empty." : undefined}
+        >
+          {(c) => (
+            <Input
+              {...c}
+              inputSize={44}
+              value={v.displayName}
+              onChange={(e) => set({ displayName: e.target.value })}
+            />
+          )}
+        </Field>
+        <Field label="Work email" hint="Managed by your Owner.">
+          {(c) => (
+            <Input
+              {...c}
+              inputSize={44}
+              value={me.email}
+              readOnly
+              aria-readonly="true"
+              className="bg-surface-2"
+            />
+          )}
+        </Field>
+        <Field label="Role" hint="Ask an Owner to change it.">
+          {(c) => (
+            <Input
+              {...c}
+              inputSize={44}
+              value={ROLE_LABEL[me.role]}
+              readOnly
+              aria-readonly="true"
+              className="bg-surface-2"
+            />
+          )}
+        </Field>
+        <Field
+          label="Time zone"
+          hint={`Every time in the app is shown in this zone, labelled (now ${zoneAbbr(v.timeZone)}, ${zoneOffset(v.timeZone)}).`}
+        >
+          {(c) => (
+            <Select
+              {...c}
+              inputSize={44}
+              value={v.timeZone}
+              onChange={(e) => set({ timeZone: e.target.value })}
+            >
               {[...new Set([v.timeZone, ...ZONES])].map((z) => (
                 <option key={z} value={z}>
                   {z.replace("_", " ")} ({zoneAbbr(z)})
@@ -199,14 +304,26 @@ const CHANNELS = [
 function NotificationsTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
   const tz = useTz();
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["prefs"], queryFn: () => get<NotificationPrefs>("/me/notification-prefs") });
-  const [p, setP] = useDraft(q.data, onForm, (v) => put<NotificationPrefs>("/me/notification-prefs", v), (v) => qc.setQueryData(["prefs"], v));
+  const q = useQuery({
+    queryKey: ["prefs"],
+    queryFn: () => get<NotificationPrefs>("/me/notification-prefs"),
+  });
+  const [p, setP] = useDraft(
+    q.data,
+    onForm,
+    (v) => put<NotificationPrefs>("/me/notification-prefs", v),
+    (v) => qc.setQueryData(["prefs"], v),
+  );
   if (q.isError) return <ErrorState message={(q.error as Error).message} onRetry={() => void q.refetch()} />;
   if (!p) return <SkeletonCard />;
-  const setEvent = (k: keyof NotificationPrefs["events"], ch: "inApp" | "email" | "push", v: boolean) => setP({ ...p, events: { ...p.events, [k]: { ...p.events[k], [ch]: v } } });
+  const setEvent = (k: keyof NotificationPrefs["events"], ch: "inApp" | "email" | "push", v: boolean) =>
+    setP({ ...p, events: { ...p.events, [k]: { ...p.events[k], [ch]: v } } });
   return (
     <>
-      <Heading title="Notifications" sub="Choose where each alert reaches you. Failures and incidents can’t be turned off in-app." />
+      <Heading
+        title="Notifications"
+        sub="Choose where each alert reaches you. Failures and incidents can’t be turned off in-app."
+      />
       <div className="overflow-x-auto rounded-[12px] border border-line">
         <table className="w-full min-w-[560px] border-collapse">
           <caption className="sr-only">Notification channels for each event</caption>
@@ -236,7 +353,13 @@ function NotificationsTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
                     return (
                       <td key={c.key} className="px-2 py-3 text-center">
                         <span className="inline-flex">
-                          <Checkbox size={20} checked={row[c.key]} disabled={locked} onCheckedChange={(v) => setEvent(e.key, c.key, v)} ariaLabel={`${e.title}: ${c.label}${locked ? " (always on)" : ""}`} />
+                          <Checkbox
+                            size={20}
+                            checked={row[c.key]}
+                            disabled={locked}
+                            onCheckedChange={(v) => setEvent(e.key, c.key, v)}
+                            ariaLabel={`${e.title}: ${c.label}${locked ? " (always on)" : ""}`}
+                          />
                         </span>
                       </td>
                     );
@@ -251,22 +374,53 @@ function NotificationsTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
         <div className="flex flex-col gap-3 rounded-[12px] border border-line p-4">
           <div className="flex items-center justify-between gap-3">
             <span className="font-semibold">Quiet hours</span>
-            <Switch label="Quiet hours" checked={p.quietHours.enabled} onCheckedChange={(v) => setP({ ...p, quietHours: { ...p.quietHours, enabled: v } })} />
+            <Switch
+              label="Quiet hours"
+              checked={p.quietHours.enabled}
+              onCheckedChange={(v) => setP({ ...p, quietHours: { ...p.quietHours, enabled: v } })}
+            />
           </div>
           {p.quietHours.enabled && (
             <div className="grid grid-cols-2 gap-2.5">
-              <Field label={`From (${zoneAbbr(tz)})`}>{(c) => <Input {...c} type="time" value={p.quietHours.start} onChange={(e) => setP({ ...p, quietHours: { ...p.quietHours, start: e.target.value } })} />}</Field>
-              <Field label={`Until (${zoneAbbr(tz)})`}>{(c) => <Input {...c} type="time" value={p.quietHours.end} onChange={(e) => setP({ ...p, quietHours: { ...p.quietHours, end: e.target.value } })} />}</Field>
+              <Field label={`From (${zoneAbbr(tz)})`}>
+                {(c) => (
+                  <Input
+                    {...c}
+                    type="time"
+                    value={p.quietHours.start}
+                    onChange={(e) => setP({ ...p, quietHours: { ...p.quietHours, start: e.target.value } })}
+                  />
+                )}
+              </Field>
+              <Field label={`Until (${zoneAbbr(tz)})`}>
+                {(c) => (
+                  <Input
+                    {...c}
+                    type="time"
+                    value={p.quietHours.end}
+                    onChange={(e) => setP({ ...p, quietHours: { ...p.quietHours, end: e.target.value } })}
+                  />
+                )}
+              </Field>
             </div>
           )}
           <p className="m-0 text-md text-ink-2">
-            {p.quietHours.enabled ? `${p.quietHours.start} – ${p.quietHours.end} ${zoneAbbr(tz)} · push muted. Failures and incidents still come through.` : "Off · push notifications arrive at any time."}
+            {p.quietHours.enabled
+              ? `${p.quietHours.start} – ${p.quietHours.end} ${zoneAbbr(tz)} · push muted. Failures and incidents still come through.`
+              : "Off · push notifications arrive at any time."}
           </p>
         </div>
         <div className="flex flex-col gap-3 rounded-[12px] border border-line p-4">
           <Field label="Email digest">
             {(c) => (
-              <Select {...c} inputSize={44} value={p.emailDigest} onChange={(e) => setP({ ...p, emailDigest: e.target.value as NotificationPrefs["emailDigest"] })}>
+              <Select
+                {...c}
+                inputSize={44}
+                value={p.emailDigest}
+                onChange={(e) =>
+                  setP({ ...p, emailDigest: e.target.value as NotificationPrefs["emailDigest"] })
+                }
+              >
                 <option value="daily">Daily at 08:00 {zoneAbbr(tz)}</option>
                 <option value="instant">Instant (each email on its own)</option>
                 <option value="off">Off</option>
@@ -292,7 +446,10 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
   const signOut = useSignOut();
   const q = useQuery({ queryKey: ["sessions"], queryFn: () => get<SessionsResponse>("/me/sessions") });
   const [confirmCodes, setConfirmCodes] = useState(false);
-  const codes = useMutation({ mutationFn: () => post<{ codes: string[] }>("/me/recovery-codes"), onSuccess: () => setConfirmCodes(false) });
+  const codes = useMutation({
+    mutationFn: () => post<{ codes: string[] }>("/me/recovery-codes"),
+    onSuccess: () => setConfirmCodes(false),
+  });
   const end = useMutation({
     mutationFn: (id: string) => del(`/me/sessions/${id}`),
     onSuccess: () => {
@@ -308,8 +465,12 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
       <Heading title="Security" sub="Two-step verification, your password and where you’re signed in." />
       <Block title="Two-step verification">
         <p className="m-0">
-          <strong className={s.twoFactor ? "text-ok-fg" : "text-danger-fg"}>{s.twoFactor ? "On" : "Off"}</strong>
-          {s.twoFactor ? ` · ${s.method} · ${s.recoveryCodesLeft} recovery codes left` : " · ask an Owner to require it for your account"}
+          <strong className={s.twoFactor ? "text-ok-fg" : "text-danger-fg"}>
+            {s.twoFactor ? "On" : "Off"}
+          </strong>
+          {s.twoFactor
+            ? ` · ${s.method} · ${s.recoveryCodesLeft} recovery codes left`
+            : " · ask an Owner to require it for your account"}
         </p>
         {s.twoFactor && (
           <div>
@@ -329,7 +490,14 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
               ))}
             </ul>
             <div>
-              <Button size={36} onClick={() => void navigator.clipboard?.writeText(codes.data.codes.join("\n")).then(() => toast({ title: "Codes copied" }))}>
+              <Button
+                size={36}
+                onClick={() =>
+                  void navigator.clipboard
+                    ?.writeText(codes.data.codes.join("\n"))
+                    .then(() => toast({ title: "Codes copied" }))
+                }
+              >
                 Copy codes
               </Button>
             </div>
@@ -340,11 +508,18 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
       <Block title="Where you’re signed in">
         <ul className="m-0 flex list-none flex-col p-0">
           {q.data.items.map((x) => (
-            <li key={x.id} className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft py-3 first:border-t-0 first:pt-0">
+            <li
+              key={x.id}
+              className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft py-3 first:border-t-0 first:pt-0"
+            >
               <span className="flex flex-col">
                 <span className="font-semibold">
                   {x.device}
-                  {x.current && <span className="ml-2 rounded-full bg-ok-tint px-2 py-px text-sm font-semibold text-ok-fg">This device</span>}
+                  {x.current && (
+                    <span className="ml-2 rounded-full bg-ok-tint px-2 py-px text-sm font-semibold text-ok-fg">
+                      This device
+                    </span>
+                  )}
                 </span>
                 <span className="text-md text-muted">{x.meta}</span>
               </span>
@@ -353,7 +528,12 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
                   Sign out
                 </Button>
               ) : (
-                <Button size={36} variant="ghost-danger" loading={end.isPending && end.variables === x.id} onClick={() => end.mutate(x.id)}>
+                <Button
+                  size={36}
+                  variant="ghost-danger"
+                  loading={end.isPending && end.variables === x.id}
+                  onClick={() => end.mutate(x.id)}
+                >
                   Sign out<span className="sr-only"> {x.device}</span>
                 </Button>
               )}
@@ -366,7 +546,10 @@ function SecurityTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
         open={confirmCodes}
         onOpenChange={setConfirmCodes}
         title="Generate new recovery codes?"
-        consequences={["Your current recovery codes stop working straight away.", "You’ll see 8 new codes once. Save them before leaving the page."]}
+        consequences={[
+          "Your current recovery codes stop working straight away.",
+          "You’ll see 8 new codes once. Save them before leaving the page.",
+        ]}
         confirmLabel="Generate new codes"
         confirmVariant="primary"
         cancelLabel="Keep current codes"
@@ -406,7 +589,10 @@ function PasswordBlock() {
       setNext("");
       setAgain("");
       setTouched(false);
-      toast({ title: "Password changed", body: "Other devices stay signed in. Sign them out below if you need to." });
+      toast({
+        title: "Password changed",
+        body: "Other devices stay signed in. Sign them out below if you need to.",
+      });
     },
   });
   return (
@@ -419,14 +605,46 @@ function PasswordBlock() {
           if (cur && !weak && !mismatch) m.mutate();
         }}
       >
-        <Field label="Current password" className="sm:col-span-2" error={touched && !cur ? "Enter your current password." : undefined}>
-          {(c) => <Input {...c} type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} />}
+        <Field
+          label="Current password"
+          className="sm:col-span-2"
+          error={touched && !cur ? "Enter your current password." : undefined}
+        >
+          {(c) => (
+            <Input
+              {...c}
+              type="password"
+              autoComplete="current-password"
+              value={cur}
+              onChange={(e) => setCur(e.target.value)}
+            />
+          )}
         </Field>
         <Field label="New password" error={touched && weak ? "Meet every rule below." : undefined}>
-          {(c) => <Input {...c} type="password" autoComplete="new-password" aria-describedby={cx(c["aria-describedby"], strengthId)} value={next} onChange={(e) => setNext(e.target.value)} />}
+          {(c) => (
+            <Input
+              {...c}
+              type="password"
+              autoComplete="new-password"
+              aria-describedby={cx(c["aria-describedby"], strengthId)}
+              value={next}
+              onChange={(e) => setNext(e.target.value)}
+            />
+          )}
         </Field>
-        <Field label="Repeat new password" error={touched && mismatch ? "The passwords don’t match." : undefined}>
-          {(c) => <Input {...c} type="password" autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} />}
+        <Field
+          label="Repeat new password"
+          error={touched && mismatch ? "The passwords don’t match." : undefined}
+        >
+          {(c) => (
+            <Input
+              {...c}
+              type="password"
+              autoComplete="new-password"
+              value={again}
+              onChange={(e) => setAgain(e.target.value)}
+            />
+          )}
         </Field>
         <div className="sm:col-span-2">
           <PasswordStrength password={next} id={strengthId} />
@@ -449,7 +667,13 @@ function PasswordBlock() {
 // ─── Appearance (this device) ────────────────────────────────────────────
 function Swatch({ dark }: { dark?: boolean }) {
   return (
-    <span aria-hidden="true" className={cx("flex h-14 w-full gap-1.5 rounded-[8px] border border-line p-1.5", dark ? "bg-swatch-dark-bg" : "bg-canvas")}>
+    <span
+      aria-hidden="true"
+      className={cx(
+        "flex h-14 w-full gap-1.5 rounded-[8px] border border-line p-1.5",
+        dark ? "bg-swatch-dark-bg" : "bg-canvas",
+      )}
+    >
       <span className={cx("w-4 rounded-[4px]", dark ? "bg-swatch-dark-side" : "bg-graphite-900")} />
       <span className={cx("flex-1 rounded-[4px]", dark ? "bg-swatch-dark-card" : "bg-surface")} />
     </span>
@@ -458,7 +682,12 @@ function Swatch({ dark }: { dark?: boolean }) {
 
 function AppearanceTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
   const [saved, setSaved] = useState<Appearance>(loadAppearance);
-  const [a, setA] = useDraft(saved, onForm, async (v) => saveAppearance(v), (v) => setSaved(v));
+  const [a, setA] = useDraft(
+    saved,
+    onForm,
+    async (v) => saveAppearance(v),
+    (v) => setSaved(v),
+  );
   // Preview live; Discard (or leaving) restores the saved look.
   useEffect(() => {
     if (a) applyAppearance(a);
@@ -478,22 +707,41 @@ function AppearanceTab({ onForm }: { onForm: (f: FormApi | null) => void }) {
           options={[
             { value: "light", label: "Light", preview: <Swatch /> },
             { value: "dark", label: "Dark", preview: <Swatch dark /> },
-            { value: "system", label: "Match system", preview: <Swatch />, description: "Follows your device setting" },
+            {
+              value: "system",
+              label: "Match system",
+              preview: <Swatch />,
+              description: "Follows your device setting",
+            },
           ]}
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="text-md font-semibold">Table density</span>
         <div className="self-start">
-          <SegmentedControl<Appearance["density"]> label="Table density" value={a.density} onChange={(density) => setA({ ...a, density })} options={[{ value: "comfortable", label: "Comfortable" }, { value: "compact", label: "Compact" }]} />
+          <SegmentedControl<Appearance["density"]>
+            label="Table density"
+            value={a.density}
+            onChange={(density) => setA({ ...a, density })}
+            options={[
+              { value: "comfortable", label: "Comfortable" },
+              { value: "compact", label: "Compact" },
+            ]}
+          />
         </div>
       </div>
       <div className="flex items-center justify-between gap-3 rounded-[12px] border border-line p-4">
         <span className="flex flex-col">
           <span className="font-semibold">Reduce motion</span>
-          <span className="text-md text-muted">Turns off transitions and animated loading states. Your system setting is always respected.</span>
+          <span className="text-md text-muted">
+            Turns off transitions and animated loading states. Your system setting is always respected.
+          </span>
         </span>
-        <Switch label="Reduce motion" checked={a.reduceMotion} onCheckedChange={(reduceMotion) => setA({ ...a, reduceMotion })} />
+        <Switch
+          label="Reduce motion"
+          checked={a.reduceMotion}
+          onCheckedChange={(reduceMotion) => setA({ ...a, reduceMotion })}
+        />
       </div>
     </>
   );

@@ -4,7 +4,15 @@ import type { Platform } from "@/types/domain";
 const SHORT: Record<Platform, string> = { x: "X", instagram: "IG", facebook: "FB" };
 
 /** Square platform identity tile (graphite, Archivo 800). */
-export function PlatformMark({ platform, size = 36, className }: { platform: Platform; size?: 28 | 32 | 36 | 44; className?: string }) {
+export function PlatformMark({
+  platform,
+  size = 36,
+  className,
+}: {
+  platform: Platform;
+  size?: 28 | 32 | 36 | 44;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden="true"

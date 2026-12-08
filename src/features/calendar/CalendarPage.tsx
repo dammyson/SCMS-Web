@@ -2,7 +2,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useState, type DragEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { scheduleError, scheduleFromIso, ScheduleFields, scheduleToIso, type ScheduleValue } from "@/components/domain/ScheduleFields";
+import {
+  scheduleError,
+  scheduleFromIso,
+  ScheduleFields,
+  scheduleToIso,
+  type ScheduleValue,
+} from "@/components/domain/ScheduleFields";
 import { Alert, ErrorState } from "@/components/ui/Alert";
 import { Button, IconButton } from "@/components/ui/Button";
 import { SegmentedControl } from "@/components/ui/Chip";
@@ -29,7 +35,12 @@ interface ScheduleItem extends ScheduledPost {
   league: string;
   draftId?: string;
   failedTargets: Platform[];
-  warnings: Array<{ accountId: string; platform: Platform; tokenHealth: SocialAccount["tokenHealth"]; tokenExpiresAt?: string }>;
+  warnings: Array<{
+    accountId: string;
+    platform: Platform;
+    tokenHealth: SocialAccount["tokenHealth"];
+    tokenExpiresAt?: string;
+  }>;
   jobs: Array<DeliveryJob & { accountHandle: string; accountName: string }>;
 }
 
@@ -52,12 +63,20 @@ const CARD_TONE: Record<string, string> = {
   unknown: "border-warn-tint-border bg-warn-tint",
   cancelled: "border-line bg-surface-2",
 };
-const STATUS_FG: Record<string, string> = { ok: "text-ok-fg", danger: "text-danger-fg", warn: "text-warn-fg", info: "text-info-fg", active: "text-active-fg", neutral: "text-ink-2" };
+const STATUS_FG: Record<string, string> = {
+  ok: "text-ok-fg",
+  danger: "text-danger-fg",
+  warn: "text-warn-fg",
+  info: "text-info-fg",
+  active: "text-active-fg",
+  neutral: "text-ink-2",
+};
 
 function statusText(s: ScheduleItem) {
   const meta = POST_META[s.status] ?? POST_META.scheduled!;
   if (s.status === "partial") return { ...meta, label: `Partial · ${s.failedTargets.length} failed` };
-  if (s.status === "scheduled" && s.revisionStatus && s.revisionStatus !== "approved") return { ...meta, label: "Scheduled · editing" };
+  if (s.status === "scheduled" && s.revisionStatus && s.revisionStatus !== "approved")
+    return { ...meta, label: "Scheduled · editing" };
   return meta;
 }
 
@@ -92,10 +111,17 @@ export function Component() {
   const end = addDays(range.start, range.days);
   const q = useQuery({
     queryKey: ["schedule", range.start, end, account],
-    queryFn: () => get<{ items: ScheduleItem[] }>(`/schedule${qs({ from: zonedToUtcIso(range.start, "00:00", tz), to: zonedToUtcIso(end, "00:00", tz), account })}`),
+    queryFn: () =>
+      get<{ items: ScheduleItem[] }>(
+        `/schedule${qs({ from: zonedToUtcIso(range.start, "00:00", tz), to: zonedToUtcIso(end, "00:00", tz), account })}`,
+      ),
     refetchInterval: 30_000,
   });
-  const accounts = useQuery({ queryKey: ["accounts"], queryFn: () => get<{ items: SocialAccount[] }>("/accounts"), staleTime: 30_000 }).data?.items;
+  const accounts = useQuery({
+    queryKey: ["accounts"],
+    queryFn: () => get<{ items: SocialAccount[] }>("/accounts"),
+    staleTime: 30_000,
+  }).data?.items;
   const items = (q.data?.items ?? []).filter((s) => !league || s.league === league);
   const leagues = [...new Set((q.data?.items ?? []).map((s) => s.league))];
   const byDay = useMemo(() => {
@@ -154,11 +180,15 @@ export function Component() {
         className={cx(
           "flex w-full flex-col gap-1 rounded-[10px] border text-left text-sm text-ink",
           compact ? "px-2 py-1" : "px-2.5 py-2",
-          sel ? "border-teal-action bg-teal-tint shadow-[0_0_0_1px_var(--teal-action)]" : (CARD_TONE[s.status] ?? "border-info-tint-border bg-info-bg"),
+          sel
+            ? "border-teal-action bg-teal-tint shadow-[0_0_0_1px_var(--teal-action)]"
+            : (CARD_TONE[s.status] ?? "border-info-tint-border bg-info-bg"),
         )}
       >
         <Time at={s.at} className="font-bold" zoneClassName="text-muted" />
-        <span className={cx("font-semibold leading-[1.3]", compact ? "line-clamp-1 text-sm" : "text-md")}>{s.title}</span>
+        <span className={cx("font-semibold leading-[1.3]", compact ? "line-clamp-1 text-sm" : "text-md")}>
+          {s.title}
+        </span>
         {!compact && (
           <>
             <span className="text-muted">
@@ -190,8 +220,23 @@ export function Component() {
           <IconButton label={`Next ${unit}`} size={40} variant="secondary" onClick={() => step(1)}>
             <ChevronRight size={16} aria-hidden="true" />
           </IconButton>
-          <SegmentedControl<View> label="View" value={view} onChange={(v) => set({ view: v })} size={34} options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "list", label: "List" }]} />
-          <Select aria-label="Account filter" className="w-auto font-medium" value={account} onChange={(e) => set({ account: e.target.value || null })}>
+          <SegmentedControl<View>
+            label="View"
+            value={view}
+            onChange={(v) => set({ view: v })}
+            size={34}
+            options={[
+              { value: "week", label: "Week" },
+              { value: "month", label: "Month" },
+              { value: "list", label: "List" },
+            ]}
+          />
+          <Select
+            aria-label="Account filter"
+            className="w-auto font-medium"
+            value={account}
+            onChange={(e) => set({ account: e.target.value || null })}
+          >
             <option value="">All accounts</option>
             {PLATFORMS.map((p) => (
               <option key={p} value={p}>
@@ -199,7 +244,12 @@ export function Component() {
               </option>
             ))}
           </Select>
-          <Select aria-label="League filter" className="w-auto font-medium" value={league} onChange={(e) => set({ league: e.target.value || null })}>
+          <Select
+            aria-label="League filter"
+            className="w-auto font-medium"
+            value={league}
+            onChange={(e) => set({ league: e.target.value || null })}
+          >
             <option value="">All leagues</option>
             {(leagues.length ? leagues : ["Continental League"]).map((l) => (
               <option key={l}>{l}</option>
@@ -216,7 +266,11 @@ export function Component() {
     <ErrorState message={(q.error as Error).message} onRetry={() => void q.refetch()} />
   ) : view === "week" ? (
     <div className="min-w-0 overflow-x-auto rounded-[16px] border border-line bg-surface">
-      <div role="list" aria-label={`Week of ${keyLabel(range.start, "d MMMM")}`} className="grid min-w-[840px] grid-cols-7">
+      <div
+        role="list"
+        aria-label={`Week of ${keyLabel(range.start, "d MMMM")}`}
+        className="grid min-w-[840px] grid-cols-7"
+      >
         {Array.from({ length: 7 }, (_, i) => addDays(range.start, i)).map((day) => {
           const isToday = day === today;
           const posts = byDay.get(day) ?? [];
@@ -227,11 +281,23 @@ export function Component() {
               aria-label={`${keyLabel(day, "EEEE d MMMM")}${isToday ? ", today" : ""}, ${plural(posts.length, "post")}`}
               onDragOver={(e) => canManage && e.preventDefault()}
               onDrop={onDrop(day)}
-              className={cx("flex min-h-[640px] flex-col border-r border-line-soft last:border-r-0", isToday && "bg-today")}
+              className={cx(
+                "flex min-h-[640px] flex-col border-r border-line-soft last:border-r-0",
+                isToday && "bg-today",
+              )}
             >
               <div className="flex flex-col gap-0.5 border-b border-line-soft p-3" aria-hidden="true">
-                <span className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">{keyLabel(day, "EEE")}</span>
-                <span className={cx("tabular font-display text-h2-lg font-extrabold", isToday ? "text-teal-action" : "text-ink")}>{keyLabel(day, "d")}</span>
+                <span className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">
+                  {keyLabel(day, "EEE")}
+                </span>
+                <span
+                  className={cx(
+                    "tabular font-display text-h2-lg font-extrabold",
+                    isToday ? "text-teal-action" : "text-ink",
+                  )}
+                >
+                  {keyLabel(day, "d")}
+                </span>
               </div>
               <div className="flex flex-col gap-2 p-2">{posts.map((s) => card(s))}</div>
             </div>
@@ -259,14 +325,28 @@ export function Component() {
               aria-label={`${keyLabel(day, "EEEE d MMMM")}, ${plural(posts.length, "post")}`}
               onDragOver={(e) => canManage && e.preventDefault()}
               onDrop={onDrop(day)}
-              className={cx("flex min-h-[112px] flex-col gap-1 border-b border-r border-line-soft p-1.5", day === today && "bg-today", other && "bg-surface-2")}
+              className={cx(
+                "flex min-h-[112px] flex-col gap-1 border-b border-r border-line-soft p-1.5",
+                day === today && "bg-today",
+                other && "bg-surface-2",
+              )}
             >
-              <span aria-hidden="true" className={cx("tabular px-1 text-md font-bold", day === today ? "text-teal-action" : other ? "text-muted" : "text-ink")}>
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "tabular px-1 text-md font-bold",
+                  day === today ? "text-teal-action" : other ? "text-muted" : "text-ink",
+                )}
+              >
                 {keyLabel(day, "d")}
               </span>
               {posts.slice(0, 3).map((s) => card(s, true))}
               {posts.length > 3 && (
-                <button type="button" onClick={() => set({ view: "week", date: day })} className="min-h-[32px] rounded-input px-1 text-left text-sm font-semibold text-teal-ink hover:bg-surface-2">
+                <button
+                  type="button"
+                  onClick={() => set({ view: "week", date: day })}
+                  className="min-h-[32px] rounded-input px-1 text-left text-sm font-semibold text-teal-ink hover:bg-surface-2"
+                >
                   +{posts.length - 3} more<span className="sr-only"> on {keyLabel(day, "d MMMM")}</span>
                 </button>
               )}
@@ -276,10 +356,24 @@ export function Component() {
       </div>
     </div>
   ) : (
-    <ListView days={Array.from({ length: range.days }, (_, i) => addDays(range.start, i))} byDay={byDay} today={today} selectedId={selectedId} onSelect={(id) => set({ post: id === selectedId ? null : id })} />
+    <ListView
+      days={Array.from({ length: range.days }, (_, i) => addDays(range.start, i))}
+      byDay={byDay}
+      today={today}
+      selectedId={selectedId}
+      onSelect={(id) => set({ post: id === selectedId ? null : id })}
+    />
   );
 
-  const panel = selected && <PostPanel key={selected.id} s={selected} accounts={accounts} tz={tz} onClose={() => set({ post: null })} />;
+  const panel = selected && (
+    <PostPanel
+      key={selected.id}
+      s={selected}
+      accounts={accounts}
+      tz={tz}
+      onClose={() => set({ post: null })}
+    />
+  );
 
   return (
     <div className="flex flex-col gap-[18px]">
@@ -289,7 +383,14 @@ export function Component() {
         {desktop && panel && <div className="min-w-[300px] max-w-[360px] flex-[1_1_300px]">{panel}</div>}
       </div>
       {!desktop && (
-        <Drawer open={!!selected} onOpenChange={(o) => !o && set({ post: null })} title={selected?.title ?? "Scheduled post"} hideTitle side="right" width={420}>
+        <Drawer
+          open={!!selected}
+          onOpenChange={(o) => !o && set({ post: null })}
+          title={selected?.title ?? "Scheduled post"}
+          hideTitle
+          side="right"
+          width={420}
+        >
           {panel}
         </Drawer>
       )}
@@ -298,9 +399,26 @@ export function Component() {
 }
 Component.displayName = "CalendarPage";
 
-function ListView({ days, byDay, today, selectedId, onSelect }: { days: string[]; byDay: Map<string, ScheduleItem[]>; today: string; selectedId: string | null; onSelect: (id: string) => void }) {
+function ListView({
+  days,
+  byDay,
+  today,
+  selectedId,
+  onSelect,
+}: {
+  days: string[];
+  byDay: Map<string, ScheduleItem[]>;
+  today: string;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+}) {
   const withPosts = days.filter((d) => (byDay.get(d) ?? []).length > 0);
-  if (!withPosts.length) return <p className="m-0 rounded-card border border-dashed border-line-strong bg-surface p-5 text-muted">Nothing scheduled in these two weeks.</p>;
+  if (!withPosts.length)
+    return (
+      <p className="m-0 rounded-card border border-dashed border-line-strong bg-surface p-5 text-muted">
+        Nothing scheduled in these two weeks.
+      </p>
+    );
   return (
     <div className="flex flex-col gap-4">
       {withPosts.map((day) => (
@@ -318,7 +436,10 @@ function ListView({ days, byDay, today, selectedId, onSelect }: { days: string[]
                     type="button"
                     aria-expanded={s.id === selectedId}
                     onClick={() => onSelect(s.id)}
-                    className={cx("flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-card border bg-surface p-3 text-left", s.id === selectedId ? "border-teal-action" : "border-line hover:bg-surface-2")}
+                    className={cx(
+                      "flex w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-card border bg-surface p-3 text-left",
+                      s.id === selectedId ? "border-teal-action" : "border-line hover:bg-surface-2",
+                    )}
                   >
                     <Time at={s.at} className="w-[84px] font-bold" zoneClassName="text-muted" />
                     <span className="min-w-[160px] flex-1 font-semibold">{s.title}</span>
@@ -338,7 +459,8 @@ function ListView({ days, byDay, today, selectedId, onSelect }: { days: string[]
 // ─── Side panel: reschedule without drag ─────────────────────────────────
 function warningText(w: ScheduleItem["warnings"][number], at: string, tz: string): string {
   const name = PLATFORM_LABEL[w.platform];
-  if (w.tokenHealth === "rejected") return `${name} token was rejected. Reconnect it in Social Accounts or this target will fail.`;
+  if (w.tokenHealth === "rejected")
+    return `${name} token was rejected. Reconnect it in Social Accounts or this target will fail.`;
   if (w.tokenHealth === "expired") return `${name} token has expired. Reconnect before this slot.`;
   if (w.tokenExpiresAt) {
     const d = daysUntil(w.tokenExpiresAt);
@@ -348,7 +470,17 @@ function warningText(w: ScheduleItem["warnings"][number], at: string, tz: string
   return `${name} token needs attention.`;
 }
 
-function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: SocialAccount[]; tz: string; onClose: () => void }) {
+function PostPanel({
+  s,
+  accounts,
+  tz,
+  onClose,
+}: {
+  s: ScheduleItem;
+  accounts?: SocialAccount[];
+  tz: string;
+  onClose: () => void;
+}) {
   const qc = useQueryClient();
   const toast = useToast();
   const canManage = useCan("publish.manage");
@@ -357,7 +489,8 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
   const [v, setV] = useState<ScheduleValue>(initial);
   const [confirmCancel, setConfirmCancel] = useState(false);
   useEffect(() => setV(scheduleFromIso(s.at, tz, s.targets)), [s.at, s.targets, tz]);
-  const changed = v.date !== initial.date || v.time !== initial.time || v.targets.join() !== initial.targets.join();
+  const changed =
+    v.date !== initial.date || v.time !== initial.time || v.targets.join() !== initial.targets.join();
   const problem = changed ? scheduleError(v, tz) : undefined;
   const invalidate = () => {
     void qc.invalidateQueries({ queryKey: ["schedule"] });
@@ -365,10 +498,14 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
     void qc.invalidateQueries({ queryKey: qk.navCounts });
   };
   const save = useMutation({
-    mutationFn: () => patch<ScheduledPost>(`/schedule/${s.id}`, { at: scheduleToIso(v, tz), targets: v.targets }),
+    mutationFn: () =>
+      patch<ScheduledPost>(`/schedule/${s.id}`, { at: scheduleToIso(v, tz), targets: v.targets }),
     onSuccess: (r) => {
       invalidate();
-      toast({ title: "Schedule saved", body: `${fmt(r.at, "EEE d MMM", tz)}, ${timeWithZone(r.at, tz)} · ${r.targets.map((t) => PLATFORM_LABEL[t]).join(", ")}` });
+      toast({
+        title: "Schedule saved",
+        body: `${fmt(r.at, "EEE d MMM", tz)}, ${timeWithZone(r.at, tz)} · ${r.targets.map((t) => PLATFORM_LABEL[t]).join(", ")}`,
+      });
     },
   });
   const cancel = useMutation({
@@ -376,7 +513,10 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
     onSuccess: (r) => {
       setConfirmCancel(false);
       invalidate();
-      toast({ title: "Post cancelled", body: `${plural(r.cancelled, "delivery", "deliveries")} won’t go out.` });
+      toast({
+        title: "Post cancelled",
+        body: `${plural(r.cancelled, "delivery", "deliveries")} won’t go out.`,
+      });
       onClose();
     },
   });
@@ -384,14 +524,20 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
   const revOk = s.revisionStatus === "approved";
 
   return (
-    <section id="post-panel" aria-labelledby="post-panel-h" className="flex flex-col gap-3.5 rounded-[16px] border border-line bg-surface p-[18px] shadow-drawer">
+    <section
+      id="post-panel"
+      aria-labelledby="post-panel-h"
+      className="flex flex-col gap-3.5 rounded-[16px] border border-line bg-surface p-[18px] shadow-drawer"
+    >
       <div className="flex flex-col gap-1">
         <span className="text-sm font-semibold text-muted">Scheduled post</span>
         <h2 id="post-panel-h" className="m-0 font-display text-h2 font-extrabold">
           {s.title}
         </h2>
         <span className={cx("text-md font-semibold", revOk ? "text-ok-fg" : "text-warn-fg")}>
-          {s.revisionStatus ? `${s.revisionStatus === "approved" ? "Approved" : s.revisionStatus === "in_review" ? "In review" : s.revisionStatus.replace("_", " ")} · revision ${s.revisionNumber}` : "Revision unavailable"}
+          {s.revisionStatus
+            ? `${s.revisionStatus === "approved" ? "Approved" : s.revisionStatus === "in_review" ? "In review" : s.revisionStatus.replace("_", " ")} · revision ${s.revisionNumber}`
+            : "Revision unavailable"}
         </span>
         {s.draftId && (
           <Link to={`/studio/${s.draftId}`} className="text-md font-semibold">
@@ -437,7 +583,10 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
             />
           </fieldset>
           {s.warnings.map((w) => (
-            <p key={w.accountId} className="m-0 rounded-[10px] bg-warn-bg px-3 py-2.5 text-md leading-[1.45] text-warn-ink-2">
+            <p
+              key={w.accountId}
+              className="m-0 rounded-[10px] bg-warn-bg px-3 py-2.5 text-md leading-[1.45] text-warn-ink-2"
+            >
               {warningText(w, s.at, tz)}
             </p>
           ))}
@@ -448,10 +597,22 @@ function PostPanel({ s, accounts, tz, onClose }: { s: ScheduleItem; accounts?: S
           )}
           {editable ? (
             <div className="flex gap-2">
-              <Button variant="primary" size={44} className="flex-1 rounded-[10px] font-bold" disabled={!changed || !!problem} loading={save.isPending} onClick={() => save.mutate()}>
+              <Button
+                variant="primary"
+                size={44}
+                className="flex-1 rounded-[10px] font-bold"
+                disabled={!changed || !!problem}
+                loading={save.isPending}
+                onClick={() => save.mutate()}
+              >
                 Save schedule
               </Button>
-              <Button variant="destructive" size={44} className="rounded-[10px]" onClick={() => setConfirmCancel(true)}>
+              <Button
+                variant="destructive"
+                size={44}
+                className="rounded-[10px]"
+                onClick={() => setConfirmCancel(true)}
+              >
                 Cancel post…
               </Button>
             </div>

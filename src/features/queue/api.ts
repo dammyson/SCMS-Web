@@ -1,13 +1,25 @@
 import type { DeliveryJob, Platform, PublishingState, SocialAccount } from "@/types/domain";
 
-export type JobView = DeliveryJob & { accountHandle: string; accountName: string; accountTokenHealth?: SocialAccount["tokenHealth"]; accountPaused: boolean };
+export type JobView = DeliveryJob & {
+  accountHandle: string;
+  accountName: string;
+  accountTokenHealth?: SocialAccount["tokenHealth"];
+  accountPaused: boolean;
+};
 
 export interface PartialPost {
   postId: string;
   title: string;
   total: number;
   published: Platform[];
-  failed: Array<{ jobId: string; platform: Platform; accountId: string; error?: string; retryEligible: boolean; tokenHealth?: SocialAccount["tokenHealth"] }>;
+  failed: Array<{
+    jobId: string;
+    platform: Platform;
+    accountId: string;
+    error?: string;
+    retryEligible: boolean;
+    tokenHealth?: SocialAccount["tokenHealth"];
+  }>;
 }
 
 export interface QueueResponse {

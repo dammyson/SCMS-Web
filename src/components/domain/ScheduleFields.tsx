@@ -29,7 +29,8 @@ export const scheduleToIso = (v: ScheduleValue, tz: string) => zonedToUtcIso(v.d
 export function scheduleError(v: ScheduleValue, tz: string): string | undefined {
   if (!v.date || !v.time) return "Pick a date and time.";
   if (v.targets.length === 0) return "Pick at least one platform.";
-  if (Date.parse(scheduleToIso(v, tz)) < now().getTime() - 60_000) return "That time has passed. Pick a time in the future.";
+  if (Date.parse(scheduleToIso(v, tz)) < now().getTime() - 60_000)
+    return "That time has passed. Pick a time in the future.";
   return undefined;
 }
 
@@ -53,12 +54,34 @@ export function ScheduleFields({
   error?: string;
 }) {
   const legendId = useId();
-  const zone = zoneAbbr(tz, value.date ? scheduleToIso({ ...value, time: value.time || "12:00" }, tz) : now());
+  const zone = zoneAbbr(
+    tz,
+    value.date ? scheduleToIso({ ...value, time: value.time || "12:00" }, tz) : now(),
+  );
   return (
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-2.5">
-        <Field label="Date">{(c) => <Input {...c} type="date" value={value.date} onChange={(e) => onChange({ ...value, date: e.target.value })} />}</Field>
-        <Field label={`Time (${zone})`}>{(c) => <Input {...c} type="time" step={300} value={value.time} onChange={(e) => onChange({ ...value, time: e.target.value })} />}</Field>
+        <Field label="Date">
+          {(c) => (
+            <Input
+              {...c}
+              type="date"
+              value={value.date}
+              onChange={(e) => onChange({ ...value, date: e.target.value })}
+            />
+          )}
+        </Field>
+        <Field label={`Time (${zone})`}>
+          {(c) => (
+            <Input
+              {...c}
+              type="time"
+              step={300}
+              value={value.time}
+              onChange={(e) => onChange({ ...value, time: e.target.value })}
+            />
+          )}
+        </Field>
       </div>
       <div role="group" aria-labelledby={legendId} className="flex flex-col gap-2">
         <span id={legendId} className="text-md font-semibold">
@@ -68,7 +91,12 @@ export function ScheduleFields({
           <Checkbox
             key={p}
             checked={value.targets.includes(p)}
-            onCheckedChange={(on) => onChange({ ...value, targets: on ? [...value.targets, p] : value.targets.filter((t) => t !== p) })}
+            onCheckedChange={(on) =>
+              onChange({
+                ...value,
+                targets: on ? [...value.targets, p] : value.targets.filter((t) => t !== p),
+              })
+            }
             label={PLATFORM_LABEL[p]}
             description={targetNote?.(p)}
           />

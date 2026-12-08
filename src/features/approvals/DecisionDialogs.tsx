@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { defaultSlot, scheduleError, scheduleFromIso, ScheduleFields, scheduleToIso, type ScheduleValue } from "@/components/domain/ScheduleFields";
+import {
+  defaultSlot,
+  scheduleError,
+  scheduleFromIso,
+  ScheduleFields,
+  scheduleToIso,
+  type ScheduleValue,
+} from "@/components/domain/ScheduleFields";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog, Dialog, DialogClose } from "@/components/ui/Dialog";
 import { Field, Select, Textarea } from "@/components/ui/Field";
@@ -14,7 +21,8 @@ function accountNote(accounts: AccountView[] | undefined, p: Platform): string |
   const a = accounts?.find((x) => x.platform === p);
   if (!a) return "Not connected · this target will be skipped";
   if (a.paused) return "Account paused · deliveries are held until it’s resumed";
-  if (a.tokenHealth === "rejected" || a.tokenHealth === "expired") return "Token rejected · reconnect before it publishes, or it will fail";
+  if (a.tokenHealth === "rejected" || a.tokenHealth === "expired")
+    return "Token rejected · reconnect before it publishes, or it will fail";
   if (a.tokenHealth === "expiring") return "Token expiring soon";
   return undefined;
 }
@@ -38,7 +46,14 @@ export function ScheduleDialog({
   error?: string;
   onSubmit: (at: string, targets: Platform[]) => void;
 }) {
-  const initial = () => scheduleFromIso(detail.scheduled?.at && Date.parse(detail.scheduled.at) > defaultSlot(0).getTime() ? detail.scheduled.at : defaultSlot().toISOString(), tz, detail.targets);
+  const initial = () =>
+    scheduleFromIso(
+      detail.scheduled?.at && Date.parse(detail.scheduled.at) > defaultSlot(0).getTime()
+        ? detail.scheduled.at
+        : defaultSlot().toISOString(),
+      tz,
+      detail.targets,
+    );
   const [v, setV] = useState<ScheduleValue>(initial);
   const [touched, setTouched] = useState(false);
   const problem = scheduleError(v, tz);
@@ -75,8 +90,20 @@ export function ScheduleDialog({
       }
     >
       <div className="flex flex-col gap-3">
-        <ScheduleFields value={v} onChange={setV} tz={tz} available={detail.targets} targetNote={(p) => accountNote(accounts, p)} error={touched ? problem : undefined} />
-        {!problem && <p className="m-0 text-md text-muted">Goes out {v.date ? timeWithZone(scheduleToIso(v, tz), tz) : ""} on {v.date} to {joinNames(v.targets)}.</p>}
+        <ScheduleFields
+          value={v}
+          onChange={setV}
+          tz={tz}
+          available={detail.targets}
+          targetNote={(p) => accountNote(accounts, p)}
+          error={touched ? problem : undefined}
+        />
+        {!problem && (
+          <p className="m-0 text-md text-muted">
+            Goes out {v.date ? timeWithZone(scheduleToIso(v, tz), tz) : ""} on {v.date} to{" "}
+            {joinNames(v.targets)}.
+          </p>
+        )}
         {error && (
           <p role="alert" className="m-0 rounded-card bg-danger-bg px-3.5 py-2.5 text-md text-danger-ink">
             {error}
@@ -87,7 +114,25 @@ export function ScheduleDialog({
   );
 }
 
-export function PublishNowDialog({ open, onOpenChange, detail, accounts, paused, pending, error, onConfirm }: { open: boolean; onOpenChange: (o: boolean) => void; detail: ApprovalDetail; accounts?: AccountView[]; paused: boolean; pending: boolean; error?: string; onConfirm: () => void }) {
+export function PublishNowDialog({
+  open,
+  onOpenChange,
+  detail,
+  accounts,
+  paused,
+  pending,
+  error,
+  onConfirm,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  detail: ApprovalDetail;
+  accounts?: AccountView[];
+  paused: boolean;
+  pending: boolean;
+  error?: string;
+  onConfirm: () => void;
+}) {
   const notes = detail.targets.map((p) => [p, accountNote(accounts, p)] as const).filter(([, n]) => n);
   return (
     <ConfirmDialog
@@ -111,7 +156,21 @@ export function PublishNowDialog({ open, onOpenChange, detail, accounts, paused,
   );
 }
 
-export function RequestChangesDialog({ open, onOpenChange, pending, error, onSubmit, submitter }: { open: boolean; onOpenChange: (o: boolean) => void; pending: boolean; error?: string; onSubmit: (note: string) => void; submitter: string }) {
+export function RequestChangesDialog({
+  open,
+  onOpenChange,
+  pending,
+  error,
+  onSubmit,
+  submitter,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  pending: boolean;
+  error?: string;
+  onSubmit: (note: string) => void;
+  submitter: string;
+}) {
   const [note, setNote] = useState("");
   const [touched, setTouched] = useState(false);
   const empty = !note.trim();
@@ -147,8 +206,15 @@ export function RequestChangesDialog({ open, onOpenChange, pending, error, onSub
         </>
       }
     >
-      <Field label="What needs to change?" required error={touched && empty ? "Tell the editor what to change." : undefined} hint={`${note.length} / 500`}>
-        {(c) => <Textarea {...c} rows={4} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />}
+      <Field
+        label="What needs to change?"
+        required
+        error={touched && empty ? "Tell the editor what to change." : undefined}
+        hint={`${note.length} / 500`}
+      >
+        {(c) => (
+          <Textarea {...c} rows={4} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+        )}
       </Field>
       {error && (
         <p role="alert" className="m-0 mt-3 rounded-card bg-danger-bg px-3.5 py-2.5 text-md text-danger-ink">
@@ -159,7 +225,21 @@ export function RequestChangesDialog({ open, onOpenChange, pending, error, onSub
   );
 }
 
-export function RejectDialog({ open, onOpenChange, detail, pending, error, onSubmit }: { open: boolean; onOpenChange: (o: boolean) => void; detail: ApprovalDetail; pending: boolean; error?: string; onSubmit: (reason: string, note: string) => void }) {
+export function RejectDialog({
+  open,
+  onOpenChange,
+  detail,
+  pending,
+  error,
+  onSubmit,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  detail: ApprovalDetail;
+  pending: boolean;
+  error?: string;
+  onSubmit: (reason: string, note: string) => void;
+}) {
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   return (
@@ -197,7 +277,15 @@ export function RejectDialog({ open, onOpenChange, detail, pending, error, onSub
           )}
         </Field>
         <Field label="Note" hint={`${note.length} / 500`}>
-          {(c) => <Textarea {...c} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />}
+          {(c) => (
+            <Textarea
+              {...c}
+              rows={2}
+              maxLength={500}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          )}
         </Field>
       </div>
     </ConfirmDialog>

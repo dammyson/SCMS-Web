@@ -8,9 +8,23 @@ export const TabsContent = ({ className, ...p }: RTabs.TabsContentProps) => (
 );
 
 /** Underline tabs (platform tabs, mobile review panels). Arrow keys move between tabs. */
-export function TabsList({ label, items, className, grid }: { label: string; items: Array<{ value: string; label: ReactNode }>; className?: string; grid?: boolean }) {
+export function TabsList({
+  label,
+  items,
+  className,
+  grid,
+}: {
+  label: string;
+  items: Array<{ value: string; label: ReactNode }>;
+  className?: string;
+  grid?: boolean;
+}) {
   return (
-    <RTabs.List aria-label={label} className={cx(grid ? "grid" : "flex gap-1", "border-b border-line", className)} style={grid ? { gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` } : undefined}>
+    <RTabs.List
+      aria-label={label}
+      className={cx(grid ? "grid" : "flex gap-1", "border-b border-line", className)}
+      style={grid ? { gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` } : undefined}
+    >
       {items.map((t) => (
         <RTabs.Trigger
           key={t.value}
@@ -25,7 +39,13 @@ export function TabsList({ label, items, className, grid }: { label: string; ite
 }
 
 /** Pill-style tab list (Notifications filters). */
-export function PillTabsList({ label, items }: { label: string; items: Array<{ value: string; label: ReactNode; count?: number }> }) {
+export function PillTabsList({
+  label,
+  items,
+}: {
+  label: string;
+  items: Array<{ value: string; label: ReactNode; count?: number }>;
+}) {
   return (
     <RTabs.List aria-label={label} className="flex flex-wrap gap-1.5">
       {items.map((t) => (

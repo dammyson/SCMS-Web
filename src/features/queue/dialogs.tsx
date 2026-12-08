@@ -17,7 +17,19 @@ const errBox = (error?: string) =>
   ) : null;
 
 /** Flag correction: what's wrong, corrected text, how to correct it. Records the outcome on the job. */
-export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }: { job: JobView | null; onOpenChange: (o: boolean) => void; pending: boolean; error?: string; onSubmit: (b: { issue: string; text: string; action: CorrectionAction }) => void }) {
+export function CorrectionDialog({
+  job,
+  onOpenChange,
+  pending,
+  error,
+  onSubmit,
+}: {
+  job: JobView | null;
+  onOpenChange: (o: boolean) => void;
+  pending: boolean;
+  error?: string;
+  onSubmit: (b: { issue: string; text: string; action: CorrectionAction }) => void;
+}) {
   const [issue, setIssue] = useState("");
   const [text, setText] = useState("");
   const [action, setAction] = useState<CorrectionAction>("reply");
@@ -40,7 +52,11 @@ export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }
       }}
       width={560}
       title="Flag a correction"
-      description={job ? `${PLATFORM_LABEL[job.platform]} post for “${job.postTitle}”${job.externalPostId ? ` (post ${job.externalPostId})` : ""}. The outcome is recorded on the delivery and in the activity log.` : undefined}
+      description={
+        job
+          ? `${PLATFORM_LABEL[job.platform]} post for “${job.postTitle}”${job.externalPostId ? ` (post ${job.externalPostId})` : ""}. The outcome is recorded on the delivery and in the activity log.`
+          : undefined
+      }
       footer={
         <>
           <DialogClose asChild>
@@ -52,7 +68,8 @@ export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }
             loading={pending}
             onClick={() => {
               setTouched(true);
-              if (!problems.issue && !problems.text) onSubmit({ issue: issue.trim(), text: text.trim(), action });
+              if (!problems.issue && !problems.text)
+                onSubmit({ issue: issue.trim(), text: text.trim(), action });
             }}
           >
             Record correction
@@ -62,9 +79,26 @@ export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }
     >
       <div className="flex flex-col gap-3.5">
         <Field label="What’s wrong?" required error={touched ? problems.issue : undefined}>
-          {(c) => <Textarea {...c} rows={2} value={issue} onChange={(e) => setIssue(e.target.value)} placeholder="e.g. The score in the caption is wrong" />}
+          {(c) => (
+            <Textarea
+              {...c}
+              rows={2}
+              value={issue}
+              onChange={(e) => setIssue(e.target.value)}
+              placeholder="e.g. The score in the caption is wrong"
+            />
+          )}
         </Field>
-        <Field label="Corrected text" required={action !== "delete_repost"} error={touched ? problems.text : undefined} hint={action === "delete_repost" ? "Optional: the repost uses the approved revision unless you add text here." : undefined}>
+        <Field
+          label="Corrected text"
+          required={action !== "delete_repost"}
+          error={touched ? problems.text : undefined}
+          hint={
+            action === "delete_repost"
+              ? "Optional: the repost uses the approved revision unless you add text here."
+              : undefined
+          }
+        >
           {(c) => <Textarea {...c} rows={3} value={text} onChange={(e) => setText(e.target.value)} />}
         </Field>
         <div className="flex flex-col gap-1.5">
@@ -75,9 +109,22 @@ export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }
             onValueChange={setAction}
             className="flex flex-col gap-2"
             options={[
-              { value: "reply", label: "Reply with a correction", description: "Keeps the original up with a visible correction underneath." },
-              { value: "delete_repost", label: "Delete & repost", description: "Removes the original and queues a corrected post." },
-              { value: "edit", label: isX ? "Edit in place · not available on X" : "Edit in place", description: isX ? "X doesn’t allow editing this post." : "Supported on this platform.", disabled: isX },
+              {
+                value: "reply",
+                label: "Reply with a correction",
+                description: "Keeps the original up with a visible correction underneath.",
+              },
+              {
+                value: "delete_repost",
+                label: "Delete & repost",
+                description: "Removes the original and queues a corrected post.",
+              },
+              {
+                value: "edit",
+                label: isX ? "Edit in place · not available on X" : "Edit in place",
+                description: isX ? "X doesn’t allow editing this post." : "Supported on this platform.",
+                disabled: isX,
+              },
             ]}
           />
         </div>
@@ -88,7 +135,19 @@ export function CorrectionDialog({ job, onOpenChange, pending, error, onSubmit }
 }
 
 /** Reconcile an unknown delivery as posted: needs the post URL or ID. */
-export function LinkPostDialog({ job, onOpenChange, pending, error, onSubmit }: { job: JobView | null; onOpenChange: (o: boolean) => void; pending: boolean; error?: string; onSubmit: (url: string) => void }) {
+export function LinkPostDialog({
+  job,
+  onOpenChange,
+  pending,
+  error,
+  onSubmit,
+}: {
+  job: JobView | null;
+  onOpenChange: (o: boolean) => void;
+  pending: boolean;
+  error?: string;
+  onSubmit: (url: string) => void;
+}) {
   const [url, setUrl] = useState("");
   const [touched, setTouched] = useState(false);
   return (
@@ -102,7 +161,11 @@ export function LinkPostDialog({ job, onOpenChange, pending, error, onSubmit }: 
       }}
       width={480}
       title="It was posted — link it"
-      description={job ? `Paste the ${PLATFORM_LABEL[job.platform]} post URL or ID. The delivery is marked published and nothing is sent again.` : undefined}
+      description={
+        job
+          ? `Paste the ${PLATFORM_LABEL[job.platform]} post URL or ID. The delivery is marked published and nothing is sent again.`
+          : undefined
+      }
       footer={
         <>
           <DialogClose asChild>
@@ -123,8 +186,20 @@ export function LinkPostDialog({ job, onOpenChange, pending, error, onSubmit }: 
       }
     >
       <div className="flex flex-col gap-3">
-        <Field label="Post URL or ID" required error={touched && !url.trim() ? "Paste the post URL or ID so we can link it." : undefined}>
-          {(c) => <Input {...c} value={url} onChange={(e) => setUrl(e.target.value)} inputMode="url" autoComplete="off" />}
+        <Field
+          label="Post URL or ID"
+          required
+          error={touched && !url.trim() ? "Paste the post URL or ID so we can link it." : undefined}
+        >
+          {(c) => (
+            <Input
+              {...c}
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              inputMode="url"
+              autoComplete="off"
+            />
+          )}
         </Field>
         {errBox(error)}
       </div>
@@ -132,7 +207,21 @@ export function LinkPostDialog({ job, onOpenChange, pending, error, onSubmit }: 
   );
 }
 
-export function PauseAccountDialog({ open, onOpenChange, accounts, pending, error, onConfirm }: { open: boolean; onOpenChange: (o: boolean) => void; accounts: SocialAccount[]; pending: boolean; error?: string; onConfirm: (id: string) => void }) {
+export function PauseAccountDialog({
+  open,
+  onOpenChange,
+  accounts,
+  pending,
+  error,
+  onConfirm,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  accounts: SocialAccount[];
+  pending: boolean;
+  error?: string;
+  onConfirm: (id: string) => void;
+}) {
   const live = accounts.filter((a) => !a.paused);
   const [id, setId] = useState("");
   const acc = live.find((a) => a.id === id);
@@ -178,9 +267,27 @@ export function PauseAccountDialog({ open, onOpenChange, accounts, pending, erro
   );
 }
 
-export function CancelUnsentDialog({ open, onOpenChange, jobs, accounts, pending, error, onConfirm }: { open: boolean; onOpenChange: (o: boolean) => void; jobs: JobView[]; accounts: SocialAccount[]; pending: boolean; error?: string; onConfirm: (accountId?: string) => void }) {
+export function CancelUnsentDialog({
+  open,
+  onOpenChange,
+  jobs,
+  accounts,
+  pending,
+  error,
+  onConfirm,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  jobs: JobView[];
+  accounts: SocialAccount[];
+  pending: boolean;
+  error?: string;
+  onConfirm: (accountId?: string) => void;
+}) {
   const [id, setId] = useState("");
-  const unsent = jobs.filter((j) => (j.status === "scheduled" || j.status === "queued") && (!id || j.accountId === id));
+  const unsent = jobs.filter(
+    (j) => (j.status === "scheduled" || j.status === "queued") && (!id || j.accountId === id),
+  );
   return (
     <ConfirmDialog
       open={open}

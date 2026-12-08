@@ -37,20 +37,33 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             )}
           >
             <span className="mt-px shrink-0" aria-hidden="true">
-              {t.tone === "error" ? <AlertTriangle size={18} className="text-on-dark-warn-fg" /> : t.tone === "info" ? <Info size={18} /> : <CheckCircle2 size={18} className="text-on-dark-ok-fg" />}
+              {t.tone === "error" ? (
+                <AlertTriangle size={18} className="text-on-dark-warn-fg" />
+              ) : t.tone === "info" ? (
+                <Info size={18} />
+              ) : (
+                <CheckCircle2 size={18} className="text-on-dark-ok-fg" />
+              )}
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <RToast.Title className="text-base font-semibold">{t.title}</RToast.Title>
               {t.body && <RToast.Description className="text-md text-nav-text">{t.body}</RToast.Description>}
               {t.action && (
                 <RToast.Action altText={t.action.label} asChild>
-                  <button type="button" onClick={t.action.onClick} className="mt-1 self-start text-md font-semibold text-teal-brand underline">
+                  <button
+                    type="button"
+                    onClick={t.action.onClick}
+                    className="mt-1 self-start text-md font-semibold text-teal-brand underline"
+                  >
                     {t.action.label}
                   </button>
                 </RToast.Action>
               )}
             </div>
-            <RToast.Close aria-label="Dismiss" className="relative flex h-7 w-7 items-center justify-center rounded-input text-nav-text after:absolute after:-inset-2 after:content-[''] hover:text-white">
+            <RToast.Close
+              aria-label="Dismiss"
+              className="relative flex h-7 w-7 items-center justify-center rounded-input text-nav-text after:absolute after:-inset-2 after:content-[''] hover:text-white"
+            >
               <X size={16} aria-hidden="true" />
             </RToast.Close>
           </RToast.Root>
