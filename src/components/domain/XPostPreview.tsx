@@ -60,6 +60,7 @@ export function XPostPreview({
   altText,
   notConnected,
   pendingNote,
+  pendingAction,
 }: {
   name: string;
   /** Without the "@". */
@@ -75,6 +76,8 @@ export function XPostPreview({
   notConnected?: boolean;
   /** The image shown is out of date: dim it and say why (e.g. "Updating image…"). */
   pendingNote?: string;
+  /** A way to fix what the note describes (e.g. jump to the empty field). */
+  pendingAction?: { label: string; onClick: () => void };
 }) {
   const [theme, setTheme] = useState<XTheme>("light");
   const [broken, setBroken] = useState<string | null>(null);
@@ -168,11 +171,19 @@ export function XPostPreview({
                 )}
                 {image && pendingNote && (
                   <span
-                    role="status"
-                    className="absolute inset-x-3 top-1/2 -translate-y-1/2 rounded-lg px-3 py-2 text-center text-[14px] font-semibold text-white"
+                    className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 flex-col items-center gap-2 rounded-lg px-3 py-2 text-center text-[14px] font-semibold text-white"
                     style={{ background: "rgba(0,0,0,0.72)" }}
                   >
-                    {pendingNote}
+                    <span role="status">{pendingNote}</span>
+                    {pendingAction && (
+                      <button
+                        type="button"
+                        onClick={pendingAction.onClick}
+                        className="rounded-md bg-white px-3 py-1 text-[13px] font-bold text-graphite-900 hover:opacity-90"
+                      >
+                        {pendingAction.label}
+                      </button>
+                    )}
                   </span>
                 )}
                 {altText?.trim() && (

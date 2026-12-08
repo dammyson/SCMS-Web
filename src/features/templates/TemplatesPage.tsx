@@ -3,7 +3,7 @@ import { SegmentedControl } from "@/components/ui/Chip";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Tag } from "@/components/ui/Tag";
 import type { Ratio } from "@/types/domain";
-import { ScaledTemplate, TEMPLATE_LIST, type Fields } from "./templates";
+import { ScaledTemplate, TEMPLATE_LIST, TEMPLATES, type Fields } from "./templates";
 
 const LONG: Fields = {
   label: "DEVELOPING",
@@ -96,7 +96,7 @@ export function Component() {
           <ScaledTemplate
             templateId="full_time"
             ratio={ratio}
-            fields={{ ...TEMPLATE_LIST[0]!.sample, crests: "on" }}
+            fields={{ ...TEMPLATES.full_time!.sample, crests: "on" }}
             width={300}
             className="self-center rounded-input"
           />

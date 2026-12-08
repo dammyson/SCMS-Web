@@ -18,7 +18,16 @@ export { Crest, RATIO_SIZE, stepDown };
 export type { FieldSpec, Fields, TemplateProps };
 import { cx } from "@/lib/format";
 import { useCardBrand } from "./brand";
-import { SfBreaking, SfMatchday, SfQuote, SfResult, SfStat, SfTransfer } from "./sportflux";
+import {
+  ROUNDUP_SLOTS,
+  SfBreaking,
+  SfMatchday,
+  SfQuote,
+  SfResult,
+  SfRoundup,
+  SfStat,
+  SfTransfer,
+} from "./sportflux";
 import type { Ratio, TemplateId } from "@/types/domain";
 
 function Wordmark({ size, dark }: { size: number; dark?: boolean }) {
@@ -846,7 +855,7 @@ export interface TemplateDef {
 export const TEMPLATES: Partial<Record<TemplateId, TemplateDef>> = {
   full_time: {
     id: "full_time",
-    name: "Full-time result",
+    name: "Classic · Full-time result",
     version: "v4",
     component: FullTimeResult,
     supportsImage: false,
@@ -877,7 +886,7 @@ export const TEMPLATES: Partial<Record<TemplateId, TemplateDef>> = {
   },
   breaking: {
     id: "breaking",
-    name: "Breaking / confirmed news",
+    name: "Classic · Breaking news",
     version: "v3",
     component: BreakingNews,
     supportsImage: true,
@@ -904,7 +913,7 @@ export const TEMPLATES: Partial<Record<TemplateId, TemplateDef>> = {
   },
   transfer: {
     id: "transfer",
-    name: "Transfer update",
+    name: "Classic · Transfer update",
     version: "v3",
     component: TransferUpdate,
     supportsImage: true,
@@ -927,7 +936,7 @@ export const TEMPLATES: Partial<Record<TemplateId, TemplateDef>> = {
   },
   preview: {
     id: "preview",
-    name: "Match preview",
+    name: "Classic · Match preview",
     version: "v2",
     component: MatchPreview,
     supportsImage: false,
@@ -1088,9 +1097,54 @@ export const TEMPLATES: Partial<Record<TemplateId, TemplateDef>> = {
       source: "Source: league statistics",
     },
   },
+  sf_roundup: {
+    id: "sf_roundup",
+    name: "SportFlux · Results roundup",
+    version: "v1",
+    component: SfRoundup,
+    supportsImage: false,
+    fields: [
+      {
+        key: "title",
+        label: "Title",
+        max: 24,
+        kind: "select",
+        options: [
+          "Full-time results",
+          "Half-time scores",
+          "Live scores",
+          "Matchday previews",
+          "Today's fixtures",
+          "Upcoming fixtures",
+        ],
+      },
+      { key: "competition", label: "Competition", max: 40 },
+      { key: "date", label: "Date", max: 20 },
+      ...Array.from({ length: ROUNDUP_SLOTS }, (_, i) => ({
+        key: `g${i + 1}`,
+        label: `Game ${i + 1} (Home 2-1 Away, or Home v Away 15:30 / SAT 15:30)`,
+        max: 48,
+        required: i < 2,
+      })),
+    ],
+    sample: {
+      title: "Full-time results",
+      competition: "CONTINENTAL LEAGUE · MATCHWEEK 15",
+      date: "SAT 5 DEC 2026",
+      g1: "North City 3-1 East United",
+      g2: "Westbrook FC 0-0 Lakeside Town",
+      g3: "Harbor Athletic 2-2 Riverside Rovers",
+      g4: "South Athletic 1-4 West Rovers",
+      g5: "Kingsport 2-0 Millbrook",
+      g6: "Ashford City 1-3 Northgate",
+    },
+  },
 };
 
-export const TEMPLATE_LIST = Object.values(TEMPLATES) as TemplateDef[];
+// SportFlux designs first (the default for new drafts), then the classic ones.
+export const TEMPLATE_LIST = (Object.values(TEMPLATES) as TemplateDef[]).sort(
+  (a, b) => Number(!a.id.startsWith("sf_")) - Number(!b.id.startsWith("sf_")),
+);
 
 export function TemplateRender({
   templateId,

@@ -575,6 +575,15 @@ export const monitorRoutes = [
   }),
   route("post", "/stories", createStory),
   route("post", "/stories/merge", mergeStories),
+  // Several games → one roundup story (copies of their verified scores/fixtures; originals untouched).
+  route("post", "/stories/roundup", async ({ body }) => {
+    const b = (body ?? {}) as { storyIds?: string[]; title?: string };
+    const s = await bpost<{ id: string; title: string; claims: unknown[] }>("/stories/roundup", {
+      story_ids: b.storyIds ?? [],
+      title: b.title?.trim() || undefined,
+    });
+    return { id: s.id, title: s.title, games: s.claims.length };
+  }),
   route("post", "/stories/:id/split", splitStory),
   route("get", "/stories/:id", async ({ params }) => storyPayload(params.id!)),
   route("patch", "/stories/:id", patchStory),

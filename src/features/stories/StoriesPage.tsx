@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ErrorState } from "@/components/ui/Alert";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { FilterChip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { MobileBand } from "@/components/ui/MobileBand";
@@ -16,6 +16,8 @@ import { get } from "@/lib/api";
 import { CATEGORY_LABEL } from "@/lib/format";
 import type { StoryStatus } from "@/types/domain";
 import { confidenceLabel, type StoryListItem } from "./api";
+import { BulkPostsDialog, RoundupDialog } from "./BulkActions";
+import { useCan } from "@/lib/session";
 
 const STATUSES: Array<StoryStatus | "open"> = [
   "open",
@@ -40,6 +42,9 @@ export function Component() {
   const status = (sp.get("status") ?? "open") as StoryStatus | "open";
   const [kw, setKw] = useState("");
   const [sort, setSort] = useState<SortState>({ key: "created", dir: "desc" });
+  const [selected, setSelected] = useState<string[]>([]);
+  const [dialog, setDialog] = useState<"roundup" | "each" | null>(null);
+  const canDraft = useCan("content.edit");
   const q = useQuery({ queryKey: ["stories"], queryFn: () => get<{ items: StoryListItem[] }>("/stories") });
 
   const rows = useMemo(() => {
@@ -51,6 +56,11 @@ export function Component() {
       k === "created" ? s.createdAt : k === "confidence" ? s.confidence : s.title,
     );
   }, [q.data, status, kw, sort]);
+  const picked = useMemo(
+    () =>
+      (q.data?.items ?? []).filter((s) => selected.includes(s.id)).map((s) => ({ id: s.id, title: s.title })),
+    [q.data, selected],
+  );
   const counts = useMemo(
     () =>
       Object.fromEntries(
@@ -119,6 +129,43 @@ export function Component() {
         </label>
       </div>
 
+      {canDraft && picked.length > 0 && (
+        <div
+          role="region"
+          aria-label="Selected stories"
+          className="sticky top-2 z-10 flex flex-wrap items-center gap-2.5 rounded-card border border-teal-action bg-teal-tint px-4 py-2.5 max-md:hidden"
+        >
+          <span className="text-md font-semibold">{picked.length} selected</span>
+          <Button size={36} variant="primary" onClick={() => setDialog("each")}>
+            Make a post for each
+          </Button>
+          <Button
+            size={36}
+            onClick={() => setDialog("roundup")}
+            disabled={picked.length < 2}
+            title={picked.length < 2 ? "Pick at least two games" : undefined}
+          >
+            Make one roundup post
+          </Button>
+          <Button size={36} variant="ghost" className="ml-auto" onClick={() => setSelected([])}>
+            Clear
+          </Button>
+        </div>
+      )}
+      <RoundupDialog
+        open={dialog === "roundup"}
+        onOpenChange={(o) => setDialog(o ? "roundup" : null)}
+        stories={picked}
+      />
+      <BulkPostsDialog
+        open={dialog === "each"}
+        onOpenChange={(o) => {
+          setDialog(o ? "each" : null);
+          if (!o) setSelected([]);
+        }}
+        stories={picked}
+      />
+
       {q.isPending ? (
         <SkeletonCard lines={4} />
       ) : q.isError ? (
@@ -135,6 +182,8 @@ export function Component() {
               rows={rows}
               rowKey={(s) => s.id}
               rowLabel={(s) => `${s.title}, ${LABEL[s.status]}`}
+              selection={canDraft ? selected : undefined}
+              onSelectionChange={canDraft ? setSelected : undefined}
               onRowOpen={(s) => navigate(`/stories/${s.id}`)}
               sort={sort}
               onSort={setSort}

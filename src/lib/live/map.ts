@@ -333,6 +333,7 @@ export const TEMPLATE_FOR_SLUG: Record<string, TemplateId> = {
   sf_matchday_v1: "sf_matchday",
   sf_quote_v1: "sf_quote",
   sf_stat_v1: "sf_stat",
+  sf_roundup_v1: "sf_roundup",
 };
 export const SLUG_FOR_TEMPLATE: Partial<Record<TemplateId, string>> = {
   full_time: "full_time_v1",
@@ -346,7 +347,18 @@ export const SLUG_FOR_TEMPLATE: Partial<Record<TemplateId, string>> = {
   sf_matchday: "sf_matchday_v1",
   sf_quote: "sf_quote_v1",
   sf_stat: "sf_stat_v1",
+  sf_roundup: "sf_roundup_v1",
 };
+
+/** "2027-01-10T15:00:00Z" → "SUN 10 JAN" (UTC, as the kickoff times are). */
+function dayOf(iso: string): string {
+  const t = Date.parse(iso);
+  if (!iso || Number.isNaN(t)) return "";
+  return new Date(t)
+    .toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
+    .replace(/,/g, "")
+    .toUpperCase();
+}
 
 /**
  * Graphic text for every template, filled from the story's verified facts, so switching template
@@ -377,7 +389,7 @@ export function templateSeeds(
       away: str(match.away),
       kickoff: ko.slice(11, 16),
       tz: ko ? "UTC" : "",
-      date: ko.slice(0, 10),
+      date: dayOf(ko),
       venue: str(fixture?.venue ?? match.venue),
       competition: str(match.competition).toUpperCase(),
     };
@@ -397,6 +409,31 @@ export function templateSeeds(
   if (seeds.full_time) seeds.sf_result = seeds.full_time;
   if (seeds.preview) seeds.sf_matchday = seeds.preview;
   if (seeds.transfer) seeds.sf_transfer = seeds.transfer;
+  // Several games' scores or fixtures (a roundup story) fill the roundup card, one line per game.
+  const gameClaims = usable.filter((c) => c.claim_type === "score" || c.claim_type === "fixture");
+  const fixtures = gameClaims.filter(
+    (c) => c.claim_type !== "score" || c.value_json.home_score === undefined,
+  );
+  const days = [...new Set(fixtures.map((c) => dayOf(str(c.value_json.kickoff))).filter(Boolean))];
+  const oneDay = days.length <= 1;
+  const games = gameClaims.map((c) => {
+    const v = c.value_json;
+    if (c.claim_type === "score" && v.home_score !== undefined)
+      return `${str(v.home)} ${str(v.home_score)}-${str(v.away_score)} ${str(v.away)}`;
+    const ko = str(v.kickoff);
+    const when = ko ? `${oneDay ? "" : `${dayOf(ko).slice(0, 3)} `}${ko.slice(11, 16)}` : "";
+    return `${str(v.home)} v ${str(v.away)} ${when}`.trim();
+  });
+  if (games.length >= 2) {
+    const comps = [...new Set(gameClaims.map((c) => str(c.value_json.competition)).filter(Boolean))];
+    const allFixtures = fixtures.length === gameClaims.length;
+    seeds.sf_roundup = {
+      title: !allFixtures ? "Full-time results" : oneDay ? "Matchday previews" : "Upcoming fixtures",
+      date: allFixtures ? (oneDay && days[0] ? `${days[0]} · UTC` : "KICK-OFFS UTC") : "",
+      competition: comps.length === 1 ? comps[0]!.toUpperCase() : "",
+      ...Object.fromEntries(games.slice(0, 8).map((g, i) => [`g${i + 1}`, g])),
+    };
+  }
   return seeds;
 }
 
@@ -407,14 +444,24 @@ export function defaultCreative(
 ): NonNullable<Revision["creative"]> {
   const seeds = templateSeeds(story, headline);
   const usable = story?.claims.filter(claimUsable) ?? [];
-  const templateId: TemplateId = usable.some((c) => c.claim_type === "score")
-    ? "full_time"
-    : seeds.preview
-      ? "preview"
-      : seeds.transfer
-        ? "transfer"
-        : "breaking";
-  return { templateId, fields: seeds[templateId]! };
+  // New drafts start on the SportFlux designs; the classic ones stay available in Studio.
+  const templateId: TemplateId = seeds.sf_roundup
+    ? "sf_roundup"
+    : usable.some((c) => c.claim_type === "score")
+      ? "sf_result"
+      : seeds.preview
+        ? "sf_matchday"
+        : seeds.transfer
+          ? "sf_transfer"
+          : "sf_breaking";
+  const fields = { ...seeds[templateId]! };
+  // The SportFlux result and news cards show a date: the story's date (UTC).
+  if (templateId === "sf_result" || templateId === "sf_breaking") {
+    const at = story?.created_at ?? new Date().toISOString();
+    fields.date ??= dayOf(at);
+  }
+  if (templateId === "sf_breaking") fields.label ??= "BREAKING";
+  return { templateId, fields };
 }
 
 export function mapRevision(

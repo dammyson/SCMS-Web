@@ -13,6 +13,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Select } from "@/components/ui/Field";
 import { MobileBand } from "@/components/ui/MobileBand";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { BulkApproveButton } from "./BulkApprove";
 import { PageSkeleton, SkeletonCard } from "@/components/ui/Skeleton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/Tabs";
@@ -70,6 +71,7 @@ export function Component() {
     setParams(next, { replace: true });
   };
   const suffix = filter === "mine" ? "" : `?f=${filter}`;
+  const canDecide = useCan("approval.decide");
 
   // Desktop shows inbox + detail together; open the first item when none is chosen.
   if (!mobile && !id && q.data?.items[0])
@@ -134,8 +136,11 @@ export function Component() {
           title="Approvals"
           subtitle={counts ? `${counts.all} waiting · sorted by priority, then age` : " "}
           actions={
-            <div role="group" aria-label="Filter" className="flex flex-wrap gap-1.5">
-              {chips(false, ["mine", "all", "changes"])}
+            <div className="flex flex-wrap items-center gap-3">
+              <div role="group" aria-label="Filter" className="flex flex-wrap gap-1.5">
+                {chips(false, ["mine", "all", "changes"])}
+              </div>
+              {canDecide && <BulkApproveButton disabled={(counts?.all ?? 0) < 2} />}
             </div>
           }
         />

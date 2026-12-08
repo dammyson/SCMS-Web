@@ -348,9 +348,17 @@ async function renderRevision(r: LiveReq) {
   if (!RATIO_SIZE[ratio])
     return failed(`The server templates don't have a ${ratio} size yet. Pick 4:5, 1:1 or 16:9.`);
   const slug = SLUG_FOR_TEMPLATE[templateId];
-  const tmpl = (await refTemplates()).find((t) => t.slug === slug);
+  let tmpl = (await refTemplates()).find((t) => t.slug === slug);
+  if (!tmpl) {
+    // The list is cached briefly; a template added on the server since (e.g. by `seed`) needs a fresh look.
+    invalidateRef("templates");
+    tmpl = (await refTemplates()).find((t) => t.slug === slug);
+  }
   const tv = tmpl?.versions[tmpl.versions.length - 1];
-  if (!tv) return failed("This template isn't set up on the server yet.");
+  if (!tv)
+    return failed(
+      "This template isn't set up on the server yet. Run `python -m app.cli seed` in the backend folder, then choose Retry render.",
+    );
   const ratios = [...new Set([ratio, ...cur.variants.map((v) => PLATFORM_RATIO[v.platform])])];
   const captured = b.images as Record<string, string> | undefined;
   let job;

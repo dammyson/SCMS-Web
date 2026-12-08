@@ -198,6 +198,19 @@ function Studio({ data, refetch }: { data: DraftPayload; refetch: () => Promise<
     },
   );
   const missing = creative ? missingFields(creative.templateId, creative.fields) : [];
+  /** Opens Graphic text and puts the cursor in the first field the image still needs. */
+  const focusMissing = () => {
+    const def = creative ? TEMPLATES[creative.templateId] : undefined;
+    const key = def?.fields.find((f) =>
+      missing.some((m) => m === f.label || m.startsWith(`${f.label} (`)),
+    )?.key;
+    const el = key ? document.querySelector<HTMLElement>(`[data-gfx="${key}"]`) : null;
+    if (!el) return;
+    const details = el.closest("details");
+    if (details) details.open = true;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.focus({ preventScroll: true });
+  };
   const renderNow = async () => {
     if (missing.length)
       throw new Error(`Fill in ${missing.join(", ")} under Graphic text to render the image.`);
@@ -731,11 +744,12 @@ function Studio({ data, refetch }: { data: DraftPayload; refetch: () => Promise<
       altText={xv.altText}
       notConnected={!xAccount}
       imageUrl={platformMedia.x ?? xv.mediaUrl}
+      pendingAction={missing.length ? { label: "Fill them in", onClick: focusMissing } : undefined}
       pendingNote={
         !needsRender
           ? undefined
           : missing.length
-            ? `Fill in ${missing.join(", ")} to update the image`
+            ? `Add ${missing.join(" and ")} under Graphic text to make the image`
             : creative?.render?.status === "failed" && !render.isPending
               ? "The image couldn’t be updated: see Render below"
               : "Updating image…"
@@ -804,6 +818,18 @@ function Studio({ data, refetch }: { data: DraftPayload; refetch: () => Promise<
           }
           metaTone={pv.problems.length ? "danger" : "muted"}
         />
+      )}
+      {creative && TEMPLATES[creative.templateId] && (
+        <p className="m-0 text-sm text-ink-2">
+          Card: <span className="font-semibold text-ink">{TEMPLATES[creative.templateId]!.name}</span>, shown
+          in {PLATFORM_LABEL[pv.platform]}’s {PLATFORM_RATIO[pv.platform]} size
+          {PLATFORM_RATIO[pv.platform] === "4:5"
+            ? ""
+            : " (the Templates page shows 4:5 unless you switch it)"}
+          .
+          {!creative.templateId.startsWith("sf_") &&
+            " This is a classic design; pick a SportFlux one under Template."}
+        </p>
       )}
       {pv.platform === "x" && pv.problems.length > 0 && (
         <p className="m-0 text-md font-semibold text-danger-fg">{pv.problems.join(" · ")}</p>
@@ -1287,7 +1313,7 @@ function GraphicText({
             >
               {(c) =>
                 f.kind === "select" ? (
-                  <Select {...c} value={v} onChange={(e) => onChange(f.key, e.target.value)}>
+                  <Select {...c} data-gfx={f.key} value={v} onChange={(e) => onChange(f.key, e.target.value)}>
                     {f.options!.map((o) => (
                       <option key={o} value={o}>
                         {o}
@@ -1297,6 +1323,7 @@ function GraphicText({
                 ) : (
                   <Input
                     {...c}
+                    data-gfx={f.key}
                     value={v}
                     inputMode={f.numeric ? "numeric" : undefined}
                     onChange={(e) => onChange(f.key, e.target.value)}

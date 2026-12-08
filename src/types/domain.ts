@@ -327,7 +327,8 @@ export type TemplateId =
   | "sf_transfer"
   | "sf_matchday"
   | "sf_quote"
-  | "sf_stat";
+  | "sf_stat"
+  | "sf_roundup";
 
 export interface MediaAsset {
   id: ID;

@@ -925,3 +925,188 @@ export function SfStat({ ratio, fields: f }: TemplateProps) {
     </Canvas>
   );
 }
+
+// ─── 7. Results / fixtures roundup ───────────────────────────────────────
+export const ROUNDUP_SLOTS = 8;
+
+export interface RoundupGame {
+  home: string;
+  away: string;
+  /** Final or live score, when it's a result. */
+  hs?: string;
+  as?: string;
+  /** Kickoff time, when it's a fixture, and its day when the games span several days. */
+  ko?: string;
+  day?: string;
+}
+
+/** "North City 2-1 East United" or "Westbrook v Lakeside 15:30" → a game; anything else is skipped. */
+export function parseGame(line: string | undefined): RoundupGame | null {
+  const t = (line ?? "").trim().replace(/\s+/g, " ");
+  if (!t) return null;
+  const score = /^(.+?) (\d{1,2}) ?[-–:] ?(\d{1,2}) (.+)$/.exec(t);
+  if (score) return { home: score[1]!, hs: score[2]!, as: score[3]!, away: score[4]! };
+  const fx = /^(.+?) (?:v|vs\.?|-|–) (.+?)(?:(?: (mon|tue|wed|thu|fri|sat|sun))? (\d{1,2}[:.]\d{2}))?$/i.exec(
+    t,
+  );
+  if (fx) return { home: fx[1]!, away: fx[2]!, day: fx[3]?.toUpperCase(), ko: fx[4]?.replace(".", ":") };
+  return null;
+}
+
+export function SfRoundup({ ratio, fields: f }: TemplateProps) {
+  const { w, h, s, landscape } = frame(ratio);
+  const games = Array.from({ length: ROUNDUP_SLOTS }, (_, i) => parseGame(f[`g${i + 1}`])).filter(
+    (g): g is RoundupGame => !!g,
+  );
+  const pad = 64 * s;
+  const cols = landscape && games.length > 4 ? 2 : 1;
+  const perCol = Math.max(1, Math.ceil(games.length / cols));
+  const listH = h * (landscape ? 0.6 : 0.62);
+  const gap = 12 * s;
+  const rowH = Math.min(132 * s, (listH - gap * (perCol - 1)) / perCol);
+  const k = rowH / (132 * s); // shrink type with the rows
+  const [first, last] = splitLast((f.title ?? "Full-time results").toUpperCase());
+  const longest = Math.max(0, ...games.flatMap((g) => [g.home.length, g.away.length]));
+  const nameSize =
+    38 *
+    s *
+    k *
+    (cols === 2 ? 0.64 : 1) *
+    stepDown("x".repeat(longest), [
+      [12, 0.88],
+      [16, 0.76],
+      [20, 0.66],
+    ]);
+  const row = (g: RoundupGame, i: number) => {
+    const result = g.hs !== undefined;
+    const hw = result && Number(g.hs) > Number(g.as);
+    const aw = result && Number(g.as) > Number(g.hs);
+    return (
+      <div
+        key={i}
+        className="flex items-center"
+        style={{
+          height: px(rowH),
+          gap: px(16 * s * k),
+          padding: `0 ${px(22 * s * k)}`,
+          background: `linear-gradient(90deg, ${tint(DEEP, 88)} 0%, ${tint(NAVY, 72)} 50%, ${tint(DEEP, 88)} 100%)`,
+          borderLeft: `${px(8 * s)} solid ${hw ? RED : tint(WHITE, 18)}`,
+          borderRight: `${px(8 * s)} solid ${aw ? RED : tint(WHITE, 18)}`,
+          transform: "skewX(-6deg)",
+        }}
+      >
+        <span
+          className="min-w-0 flex-1 truncate text-right font-black italic uppercase"
+          style={{ fontSize: px(nameSize), transform: "skewX(6deg)", opacity: aw ? 0.72 : 1 }}
+        >
+          {g.home}
+        </span>
+        <span
+          className="tabular flex shrink-0 items-center justify-center font-black italic"
+          style={{
+            minWidth: px(150 * s * k),
+            height: px(rowH * 0.7),
+            padding: `0 ${px(14 * s * k)}`,
+            background: result ? RED : tint(WHITE, 10),
+            fontSize: px((result ? 54 : 38) * s * k),
+            lineHeight: 1,
+            gap: px(12 * s * k),
+          }}
+        >
+          <span style={{ transform: "skewX(6deg)", display: "flex", gap: px(12 * s * k) }}>
+            {result ? (
+              <>
+                <span>{g.hs}</span>
+                <span style={{ opacity: 0.6 }}>–</span>
+                <span>{g.as}</span>
+              </>
+            ) : g.day && g.ko ? (
+              <span className="flex flex-col items-center" style={{ gap: px(4 * s * k) }}>
+                <span
+                  className="font-body font-bold"
+                  style={{ fontSize: px(17 * s * k), letterSpacing: "0.14em", color: LIGHT }}
+                >
+                  {g.day}
+                </span>
+                <span>{g.ko}</span>
+              </span>
+            ) : (
+              (g.ko ?? "VS")
+            )}
+          </span>
+        </span>
+        <span
+          className="min-w-0 flex-1 truncate font-black italic uppercase"
+          style={{ fontSize: px(nameSize), transform: "skewX(6deg)", opacity: hw ? 0.72 : 1 }}
+        >
+          {g.away}
+        </span>
+      </div>
+    );
+  };
+  return (
+    <Canvas
+      ratio={ratio}
+      label={`${f.title}: ${games
+        .map((g) =>
+          g.hs !== undefined ? `${g.home} ${g.hs}, ${g.away} ${g.as}` : `${g.home} v ${g.away} ${g.ko ?? ""}`,
+        )
+        .join("; ")}`}
+      className="flex flex-col"
+      style={{ padding: px(pad), color: WHITE, gap: px((landscape ? 14 : 26) * s) }}
+    >
+      <Stadium w={w} h={h} s={s} />
+      <CornerSweeps w={w} h={h} s={s} />
+
+      <div className="relative flex items-center justify-between" style={{ gap: px(24 * s) }}>
+        <Brand size={36 * s} />
+        {f.date && <Meta size={22 * s}>{f.date}</Meta>}
+      </div>
+
+      <div className="relative flex flex-col items-center" style={{ gap: px(10 * s) }}>
+        <span
+          className="whitespace-nowrap font-black italic"
+          style={{
+            fontSize: px(
+              (landscape ? 70 : 96) *
+                s *
+                stepDown(f.title, [
+                  [12, 0.88],
+                  [15, 0.76],
+                  [19, 0.66],
+                ]),
+            ),
+            lineHeight: 0.9,
+            letterSpacing: "-0.03em",
+          }}
+        >
+          {first} <span style={{ color: RED }}>{last}</span>
+        </span>
+        <Underline width={(landscape ? 320 : 420) * s} s={s} />
+        {f.competition && <Meta size={(landscape ? 18 : 22) * s}>{f.competition}</Meta>}
+      </div>
+
+      <div
+        className="relative grid flex-1 content-center"
+        style={{
+          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+          gridAutoFlow: cols === 2 ? "column" : "row",
+          gridTemplateRows: `repeat(${perCol}, ${px(rowH)})`,
+          gap: `${px(gap)} ${px(28 * s)}`,
+          marginBottom: px((landscape ? 0 : 50) * s),
+        }}
+      >
+        {games.length ? (
+          games.map(row)
+        ) : (
+          <span
+            className="text-center font-body font-semibold"
+            style={{ fontSize: px(28 * s), color: LIGHT }}
+          >
+            Add games as “Home 2-1 Away” or “Home v Away 15:30”.
+          </span>
+        )}
+      </div>
+    </Canvas>
+  );
+}
