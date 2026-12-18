@@ -1,5 +1,5 @@
-// Usage & Cost, Integration Health, Analytics and Activity Log on the backend's /usage,
-// /health/integrations, /analytics (+ /analytics/refresh) and /audit-events endpoints.
+// Usage & Cost, Integration Health, Pull Schedule, Analytics and Activity Log on the backend's /usage,
+// /health/integrations, /ingest/schedule, /analytics (+ /analytics/refresh) and /audit-events endpoints.
 import type { Platform } from "@/types/domain";
 import { bget, bpost } from "../backend";
 import { ctx, nameOf } from "../ref";
@@ -123,7 +123,73 @@ const SECRETISH = /token|secret|password|key|hash/i;
 const safeSummary = (s: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(s ?? {}).filter(([k]) => !SECRETISH.test(k) || k === "content_hash"));
 
+// ─── Pull Schedule ────────────────────────────────────────────────────────
+export type PullStatus = "on_time" | "overdue" | "failing" | "waiting" | "off";
+export interface PullRun {
+  state: string;
+  started_at: string;
+  ended_at: string | null;
+  items_new: number;
+  items_duplicate: number;
+  error: string | null;
+}
+export interface PullFeed {
+  id: string;
+  name: string;
+  kind: string;
+  enabled: boolean;
+  poll_minutes: number;
+  last_synced_at: string | null;
+  next_due_at: string | null;
+  overdue_minutes: number;
+  status: PullStatus;
+  last_error: string | null;
+  expected_24h: number;
+  ran_24h: number;
+  succeeded_24h: number;
+  failed_24h: number;
+  missed_24h: number;
+  new_items_24h: number;
+  last_run: PullRun | null;
+}
+export interface PullSchedule {
+  checked_at: string;
+  scheduler: { last_tick_at: string | null; tick_seconds: number; running: boolean };
+  totals: {
+    expected_24h: number;
+    ran_24h: number;
+    succeeded_24h: number;
+    failed_24h: number;
+    missed_24h: number;
+    new_items_24h: number;
+    on_schedule_percent: number | null;
+  };
+  next_pull: { source_id: string; name: string; at: string } | null;
+  sources: PullFeed[];
+  hourly: { hour: string; ran: number; failed: number; expected: number }[];
+  recent_runs: (PullRun & {
+    id: string;
+    source_id: string;
+    source_name: string;
+    duration_ms: number | null;
+  })[];
+  x: {
+    monitoring_enabled: boolean;
+    interval_minutes: number;
+    last_run_at: string | null;
+    next_run_at: string | null;
+    paused_until: string | null;
+    pause_reason: string | null;
+    token_configured: boolean;
+    accounts: { total: number; enabled: number; verified: number; pending: number; failing: number };
+    spent_today_usd: number;
+    daily_budget_usd: number;
+    posts_today: number;
+  };
+}
+
 export const insightRoutes = [
+  route("get", "/insights/pulls", async () => bget<PullSchedule>("/ingest/schedule")),
   route("get", "/insights/usage", async ({ query }) =>
     bget<Usage>("/usage", { months: query.get("months") ?? 6 }),
   ),

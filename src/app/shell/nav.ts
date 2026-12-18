@@ -15,6 +15,7 @@ import {
   Rss,
   Send,
   Share2,
+  Timer,
   Trophy,
   Users,
   Zap,
@@ -68,6 +69,7 @@ export const NAV: NavGroup[] = [
     name: "Administration",
     items: [
       { key: "sources", label: "Sources", to: "/sources", icon: Database },
+      { key: "pulls", label: "Pull Schedule", to: "/pulls", icon: Timer },
       { key: "leagues", label: "Sports & Leagues", to: "/leagues", icon: Trophy },
       { key: "automation", label: "Automation", to: "/automation", icon: Zap },
       { key: "users", label: "Users & Roles", to: "/users", icon: Users },

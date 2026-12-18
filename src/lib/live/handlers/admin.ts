@@ -251,12 +251,43 @@ export interface AutomationRule {
   minConfidence: number | null;
   maxSourceTier: number | null;
   perDay: number | null;
+  /** auto_publish only: minutes between approval and posting (0 = post at once). */
+  holdMinutes: number;
+  /** auto_publish only: minimum minutes between automated posts on one account. */
+  minGapMinutes: number;
   platforms: Platform[];
   enabled: boolean;
   version: number;
   effectiveAt: string | null;
   createdAt: string;
 }
+
+export interface Autopost {
+  enabled: boolean;
+  /** AUTOMATION_AUTO_PUBLISH_ENABLED on the server; the switch can't turn on without it. */
+  serverAllows: boolean;
+  changedAt: string | null;
+  pendingJobs: number;
+  cancelledJobs?: number;
+}
+
+interface BAutopost {
+  enabled: boolean;
+  server_allows: boolean;
+  changed_at: string | null;
+  pending_jobs?: number;
+  cancelled_jobs?: number;
+}
+
+const toAutopost = (a: BAutopost): Autopost => ({
+  enabled: a.enabled,
+  serverAllows: a.server_allows,
+  changedAt: a.changed_at,
+  pendingJobs: a.pending_jobs ?? 0,
+  cancelledJobs: a.cancelled_jobs,
+});
+
+export const DEFAULT_HOLD_MINUTES = 30;
 
 export interface Simulation {
   hours: number;
@@ -273,7 +304,7 @@ interface BRule {
   allowed_source_ids: string[];
   mode: RuleMode;
   thresholds: { min_verified_claims?: number; min_confidence?: number; max_source_tier?: number };
-  quotas: { per_day?: number };
+  quotas: { per_day?: number; hold_minutes?: number; min_gap_minutes?: number };
   platforms: Platform[];
   enabled: boolean;
   version: number;
@@ -292,6 +323,8 @@ const toRule = (r: BRule): AutomationRule => ({
   minConfidence: r.thresholds?.min_confidence ?? null,
   maxSourceTier: r.thresholds?.max_source_tier ?? null,
   perDay: r.quotas?.per_day ?? null,
+  holdMinutes: Number(r.quotas?.hold_minutes ?? DEFAULT_HOLD_MINUTES),
+  minGapMinutes: Number(r.quotas?.min_gap_minutes ?? 0),
   platforms: r.platforms ?? [],
   enabled: r.enabled,
   version: r.version,
@@ -306,11 +339,7 @@ function ruleBody(b: Record<string, unknown>) {
     if (!name) invalid("Give the rule a name.");
     out.name = name;
   }
-  if ("mode" in b) {
-    // The screen never offers auto-publish: every post goes through approval.
-    if (b.mode === "auto_publish") invalid("Rules can't publish on their own. Pick Suggest or Auto-draft.");
-    out.mode = b.mode;
-  }
+  if ("mode" in b) out.mode = b.mode;
   if ("enabled" in b) out.enabled = !!b.enabled;
   if ("platforms" in b) out.platforms = b.platforms;
   if ("allowedSourceIds" in b) out.allowed_source_ids = b.allowedSourceIds;
@@ -324,7 +353,14 @@ function ruleBody(b: Record<string, unknown>) {
     if (b.maxSourceTier != null && b.maxSourceTier !== "") t.max_source_tier = Number(b.maxSourceTier);
     out.thresholds = t;
   }
-  if ("perDay" in b) out.quotas = b.perDay ? { per_day: Number(b.perDay) } : {};
+  if ("perDay" in b || "holdMinutes" in b || "minGapMinutes" in b) {
+    // quotas is replaced as a whole, so the form always sends all three
+    const q: Record<string, number> = {};
+    if (b.perDay) q.per_day = Number(b.perDay);
+    if (b.holdMinutes != null && b.holdMinutes !== "") q.hold_minutes = Math.max(0, Number(b.holdMinutes));
+    if (b.minGapMinutes) q.min_gap_minutes = Math.max(0, Number(b.minGapMinutes));
+    out.quotas = q;
+  }
   if ("effectiveAt" in b) out.effective_at = b.effectiveAt || null;
   return out;
 }
@@ -471,13 +507,15 @@ export const adminRoutes = [
   // Automation
   route("get", "/automation", async () => {
     await requirePerm("automation:manage", "Owners");
-    const [rules, sports, sources] = await Promise.all([
+    const [rules, sports, sources, autopost] = await Promise.all([
       bget<BRule[]>("/automation-rules"),
       refSports(),
       refSources(),
+      bget<BAutopost>("/automation/autopost"),
     ]);
     return {
       rules: rules.map(toRule),
+      autopost: toAutopost(autopost),
       sports,
       sources: sources.map((s) => ({ id: s.id, name: s.name, tier: s.tier })),
     };
@@ -494,6 +532,15 @@ export const adminRoutes = [
       ...ruleBody({ minVerifiedClaims: 1, ...b }),
     });
     return toRule(out);
+  }),
+  route("post", "/automation/autopost", async ({ body }) => {
+    await requirePerm("automation:manage", "Owners");
+    const b = (body ?? {}) as Record<string, unknown>;
+    const out = await bpost<BAutopost>("/automation/autopost", {
+      enabled: !!b.enabled,
+      reason: str(b.reason) || null,
+    });
+    return toAutopost(out);
   }),
   route("patch", "/automation/:id", async ({ params, body }) => {
     const b = (body ?? {}) as Record<string, unknown>;

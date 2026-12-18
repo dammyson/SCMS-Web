@@ -150,6 +150,7 @@ export const routes: RouteObject[] = [
           page("activity", "Activity Log", () => import("@/features/activity/ActivityPage")),
           page("analytics", "Analytics", () => import("@/features/analytics/AnalyticsPage")),
           page("health", "Integration Health", () => import("@/features/health/HealthPage")),
+          page("pulls", "Pull Schedule", () => import("@/features/pulls/PullSchedulePage")),
           page("usage", "Usage & Cost", () => import("@/features/usage/UsagePage")),
           {
             path: "dev/components",
